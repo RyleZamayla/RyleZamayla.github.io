@@ -2039,6 +2039,13 @@ html.motion-on .about.reveal-armed.is-in .about__text > :nth-child(3) { animatio
   opacity: 0.8;
 }
 
+/* Screenshots keep their own proportions: the width/height attributes only reserve space,
+   so without height:auto a narrower box would squash the picture. */
+.mock--screenshot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 /* Phone screenshots are tall: keep them phone-sized, and crop list thumbnails to the top. */
 .mock--portrait.mock--full {
   max-width: 300px;
