@@ -44,6 +44,19 @@ export const achievements: Achievement[] = [
     ]
   },
   {
+    "id": "wais-shipped",
+    "quest": "side",
+    "title": "Took a money app from idea to public website",
+    "detail": "WAIS gained home screen widgets, a prepared Excel export, faster history and its own site, 19–30 November 2026.",
+    "source": "Project history",
+    "evidence": [
+      "ws-widgets-android",
+      "ws-widgets-ios",
+      "ws-fast",
+      "ws-landing"
+    ]
+  },
+  {
     "id": "commits",
     "quest": "main",
     "title": "Building and shipping across web, mobile and automation",

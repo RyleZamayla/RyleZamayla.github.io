@@ -23,10 +23,10 @@ export const skills: Skill[] = [
   { id: "resilience", name: "Queues, retries and breakers", group: "Backend", evidence: ["fo-onedrive", "fa-queue", "fa-breaker", "is-weak"], links: ["offline-sync", "concurrency", "m365", "system-links"] },
 
   // Mobile
-  { id: "flutter", name: "Flutter", group: "Mobile", evidence: ["fa-offline", "fa-sync", "fa-signoff", "ws-transactions", "ws-tour"], links: ["offline-sync", "local-first", "push", "charts", "theming", "documents-pdf"] },
+  { id: "flutter", name: "Flutter", group: "Mobile", evidence: ["fa-offline", "fa-sync", "fa-signoff", "ws-transactions", "ws-tour", "ws-calc", "ws-release-id", "ws-widgets-android", "ws-widgets-ios", "ws-goal-link"], links: ["offline-sync", "local-first", "push", "charts", "theming", "documents-pdf"] },
   { id: "offline-sync", name: "Offline-first sync", group: "Mobile", evidence: ["fa-sync", "fa-queue", "fa-audit", "fa-breaker", "is-weak"], links: ["flutter", "local-first", "resilience", "concurrency", "system-links"] },
-  { id: "local-first", name: "Local-first data (SQLite)", group: "Mobile", evidence: ["ws-foundation", "ws-backup", "ws-lock", "tf-persistence"], links: ["flutter", "device-security", "offline-sync", "domain-logic", "python"] },
-  { id: "push", name: "Push notifications", group: "Mobile", evidence: ["fa-push"], links: ["flutter", "system-links"] },
+  { id: "local-first", name: "Local-first data (SQLite)", group: "Mobile", evidence: ["ws-foundation", "ws-backup", "ws-lock", "tf-persistence", "ws-fast", "ws-network-guard"], links: ["flutter", "device-security", "offline-sync", "domain-logic", "python"] },
+  { id: "push", name: "Push notifications", group: "Mobile", evidence: ["fa-push", "ws-quiet"], links: ["flutter", "system-links"] },
 
   // Integrations
   { id: "m365", name: "Microsoft 365 and Graph", group: "Integrations", evidence: ["fo-onedrive", "cp-graph"], links: ["sso", "system-links", "resilience"] },
@@ -44,8 +44,8 @@ export const skills: Skill[] = [
 
   // Frontend
   { id: "vue", name: "Vue", group: "Frontend", evidence: ["fb-presence"], links: ["realtime", "vanilla-ui"] },
-  { id: "vanilla-ui", name: "Dependency-free web UI", group: "Frontend", evidence: ["tt-summaries", "tt-synced-view", "tt-date-filter", "tt-selected-summary", "is-board"], links: ["vue", "livewire", "localisation", "python", "charts"] },
-  { id: "charts", name: "Charts, reports and export", group: "Frontend", evidence: ["ws-stats", "ws-export"], links: ["flutter", "vanilla-ui"] },
+  { id: "vanilla-ui", name: "Dependency-free web UI", group: "Frontend", evidence: ["tt-summaries", "tt-synced-view", "tt-date-filter", "tt-selected-summary", "is-board", "ws-landing", "ws-policy"], links: ["vue", "livewire", "localisation", "python", "charts"] },
+  { id: "charts", name: "Charts, reports and export", group: "Frontend", evidence: ["ws-stats", "ws-export", "ws-workbook"], links: ["flutter", "vanilla-ui"] },
   { id: "localisation", name: "Localisation (English, Bisaya)", group: "Frontend", evidence: ["is-i18n"], links: ["node", "vanilla-ui"] },
   { id: "theming", name: "Theming (dark and light)", group: "Frontend", evidence: ["ws-light"], links: ["flutter", "charts"] },
 
@@ -54,9 +54,9 @@ export const skills: Skill[] = [
   { id: "windows-automation", name: "Windows automation", group: "Tooling", evidence: ["tf-core", "tf-runas", "tf-system"], links: ["python", "scripting"] },
   { id: "simulation", name: "Simulation and test tooling", group: "Tooling", evidence: ["is-sim", "is-admin", "ws-sample"], links: ["node", "testing"] },
   { id: "git", name: "Git internals", group: "Tooling", evidence: ["tt-engine", "tt-find-commit", "tt-hardening", "tt-compact"], links: ["python", "hardening"] },
-  { id: "testing", name: "Automated testing", group: "Tooling", evidence: ["pw-tests", "sw-premiums", "tf-tests", "ws-sample"], links: ["simulation", "domain-logic", "hardening"] },
+  { id: "testing", name: "Automated testing", group: "Tooling", evidence: ["pw-tests", "sw-premiums", "tf-tests", "ws-sample", "ws-quiet"], links: ["simulation", "domain-logic", "hardening"] },
   { id: "concurrency", name: "Concurrency and locking", group: "Tooling", evidence: ["fb-locks", "fa-queue", "sw-tenant"], links: ["realtime", "resilience", "offline-sync"] },
-  { id: "scripting", name: "Shell and launcher scripting", group: "Tooling", evidence: ["tt-launcher"], links: ["python", "windows-automation"] },
+  { id: "scripting", name: "Shell and launcher scripting", group: "Tooling", evidence: ["tt-launcher", "ws-store-art"], links: ["python", "windows-automation"] },
 ];
 
 /*

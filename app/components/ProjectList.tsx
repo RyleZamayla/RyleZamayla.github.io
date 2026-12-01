@@ -23,6 +23,11 @@ export function FeaturedProject({ project }: { project: Project }) {
           <Link viewTransition className="btn" to={`/projects/${project.slug}`}>
             Read the case study
           </Link>
+          {project.website && (
+            <a className="btn btn--quiet" href={project.website.url} target="_blank" rel="noopener">
+              {project.website.label}
+            </a>
+          )}
         </p>
       </div>
       <div className="featured__side">

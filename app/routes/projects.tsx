@@ -14,7 +14,7 @@ export default function Projects() {
   return (
     <div className="wrap page-pad">
       <h1>Projects</h1>
-      <ProjectTabs projects={projects} />
+      <ProjectTabs projects={projects} featureFirst />
     </div>
   );
 }

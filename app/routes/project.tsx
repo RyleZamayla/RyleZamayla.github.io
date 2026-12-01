@@ -56,6 +56,19 @@ export default function ProjectPage({ params }: Route.ComponentProps) {
         </p>
       </header>
 
+      {project.website && (
+        <p className="case__links">
+          <a className="btn" href={project.website.url} target="_blank" rel="noopener">
+            {project.website.label}
+          </a>
+          {project.website.privacyUrl && (
+            <a href={project.website.privacyUrl} target="_blank" rel="noopener">
+              Privacy policy
+            </a>
+          )}
+        </p>
+      )}
+
       <section className="glance-card" aria-labelledby="glance">
         <h2 id="glance" className="sr-only">
           At a glance

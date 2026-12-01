@@ -10,6 +10,336 @@ import type { Project } from "./types.ts";
 
 export const projects: Project[] = [
   {
+    "slug": "wais",
+    "title": "WAIS",
+    "kind": "personal",
+    "tagline": "A private money manager, with its own public website.",
+    "period": "Nov 2026 to now",
+    "problem": "I wanted a money tracker where all my data stays on my own phone, and nothing else I tried would promise that.",
+    "overview": "Tracks spending, income, accounts, budgets, events and savings goals, with home screen widgets and a prepared Excel export. Everything is stored on the device: no account, no server, no ads. It has its own landing page and privacy policy.",
+    "role": "Sole developer",
+    "stack": [
+      "Flutter",
+      "Dart",
+      "Riverpod",
+      "Drift (SQLite)",
+      "fl_chart",
+      "Kotlin and SwiftUI (widgets)"
+    ],
+    "integrations": [
+      "Face ID and fingerprint lock",
+      "Local notifications",
+      "Android and iOS home screen widgets",
+      "Frankfurter exchange rates"
+    ],
+    "stats": [
+      {
+        "value": "3 weeks",
+        "label": "from empty project to release builds and a public website",
+        "source": "Project history, 9–30 Nov 2026"
+      },
+      {
+        "value": "61 ms → 2 ms",
+        "label": "for a widget update on 10,000 entries",
+        "source": "Measured and noted in the project history, 30 Nov 2026"
+      },
+      {
+        "value": "58",
+        "label": "automated test files",
+        "source": "The project's test folder"
+      }
+    ],
+    "phases": [
+      {
+        "title": "Foundations",
+        "period": "9 Nov 2026",
+        "summary": "Database, accounts and transactions on day one.",
+        "milestones": [
+          {
+            "id": "ws-foundation",
+            "title": "Project setup and local database",
+            "date": "2026-11-09",
+            "ref": "c3db0bb",
+            "refKind": "commit",
+            "change": "Navigation shell, theme, database schema and seed data.",
+            "significance": "Data lives on the phone from the first build.",
+            "verification": "commit"
+          },
+          {
+            "id": "ws-accounts",
+            "title": "Accounts and card billing cycles",
+            "date": "2026-11-09",
+            "ref": "3856071",
+            "refKind": "commit",
+            "change": "Accounts and categories, with credit-card billing cycles.",
+            "significance": "Balances come from transactions, not typed-in totals.",
+            "verification": "commit"
+          },
+          {
+            "id": "ws-transactions",
+            "title": "Add and edit transactions",
+            "date": "2026-11-09",
+            "ref": "7d0e623",
+            "refKind": "commit",
+            "change": "A form for entering and editing transactions.",
+            "significance": "The screen everything else builds on.",
+            "verification": "commit"
+          }
+        ]
+      },
+      {
+        "title": "Reports and safety",
+        "period": "10 Nov 2026",
+        "summary": "Charts, export, backup and a lock.",
+        "milestones": [
+          {
+            "id": "ws-stats",
+            "title": "Stats tab with chart and budgets",
+            "date": "2026-11-10",
+            "ref": "5388d21",
+            "refKind": "commit",
+            "change": "Category chart, budget progress and notes views.",
+            "significance": "Shows where the money goes at a glance.",
+            "verification": "commit"
+          },
+          {
+            "id": "ws-export",
+            "title": "Excel and CSV export",
+            "date": "2026-11-10",
+            "ref": "a1b2bd1",
+            "refKind": "commit",
+            "change": "Export transactions to Excel or CSV.",
+            "significance": "The data stays portable.",
+            "verification": "commit"
+          },
+          {
+            "id": "ws-backup",
+            "title": "Backup, restore and reset",
+            "date": "2026-11-10",
+            "ref": "a14250c",
+            "refKind": "commit",
+            "change": "Backup to a zip file, restore from it, or reset.",
+            "significance": "No server means the user owns their backups.",
+            "verification": "commit"
+          },
+          {
+            "id": "ws-lock",
+            "title": "Passcode and biometric lock",
+            "date": "2026-11-10",
+            "ref": "3c71ed2",
+            "refKind": "commit",
+            "change": "Passcode lock with Face ID or fingerprint.",
+            "significance": "Money data stays private on a shared phone.",
+            "verification": "commit"
+          }
+        ]
+      },
+      {
+        "title": "Beyond the basics",
+        "period": "12–14 Nov 2026",
+        "summary": "Events, foreign currency and a guided tour.",
+        "milestones": [
+          {
+            "id": "ws-fx",
+            "title": "Planned events and foreign-currency payments",
+            "date": "2026-11-12",
+            "ref": "b8c9b1d",
+            "refKind": "commit",
+            "change": "Budgeted events, and payments entered in other currencies.",
+            "significance": "Trips and foreign spending are tracked properly.",
+            "verification": "commit"
+          },
+          {
+            "id": "ws-sample",
+            "title": "A full year of sample data",
+            "date": "2026-11-12",
+            "ref": "e8d6a46",
+            "refKind": "commit",
+            "change": "Debug sample data covering every feature.",
+            "significance": "Every screen can be tested with realistic volume.",
+            "verification": "commit"
+          },
+          {
+            "id": "ws-tour",
+            "title": "Interactive app tour",
+            "date": "2026-11-14",
+            "ref": "8ab56f8",
+            "refKind": "commit",
+            "change": "A guided tour, always available under More.",
+            "significance": "New users learn the app inside the app.",
+            "verification": "commit"
+          },
+          {
+            "id": "ws-light",
+            "title": "Light theme",
+            "date": "2026-11-14",
+            "ref": "b5b0a59",
+            "refKind": "commit",
+            "change": "A light theme beside the original dark one.",
+            "significance": "The theme system was ready for it from day one.",
+            "verification": "commit"
+          }
+        ]
+      },
+      {
+        "title": "Everyday speed",
+        "period": "19–24 Nov 2026",
+        "summary": "Faster entry and goals tied to real accounts.",
+        "milestones": [
+          {
+            "id": "ws-calc",
+            "title": "Calculator keypad and formulas",
+            "date": "2026-11-19",
+            "ref": "1560ea0",
+            "refKind": "commit",
+            "change": "Amount fields take formulas such as 120 + 45.50 or 300 ÷ 4.",
+            "significance": "No switching apps to split a bill.",
+            "verification": "commit"
+          },
+          {
+            "id": "ws-goal-link",
+            "title": "Savings goals linked to accounts",
+            "date": "2026-11-24",
+            "ref": "84614c5",
+            "refKind": "commit",
+            "change": "A goal can follow the balance of an account.",
+            "significance": "Progress comes from real money, not a typed-in number.",
+            "verification": "commit"
+          }
+        ]
+      },
+      {
+        "title": "Home screen widgets",
+        "period": "26 Nov 2026",
+        "summary": "Android and iPhone widgets, plus store pictures.",
+        "milestones": [
+          {
+            "id": "ws-widgets-android",
+            "title": "Android home screen widgets",
+            "date": "2026-11-26",
+            "ref": "248eb1a",
+            "refKind": "commit",
+            "change": "Today and streak, month budget, savings goal and quick add.",
+            "significance": "The app hands over finished figures, so the widget code never touches the database.",
+            "verification": "commit"
+          },
+          {
+            "id": "ws-widgets-ios",
+            "title": "iPhone home screen and lock screen widgets",
+            "date": "2026-11-26",
+            "ref": "5f4b589",
+            "refKind": "commit",
+            "change": "A WidgetKit extension sharing figures through an App Group.",
+            "significance": "The same widgets on a second platform, in a second language (SwiftUI).",
+            "verification": "commit"
+          },
+          {
+            "id": "ws-store-art",
+            "title": "Store screenshots and marketing posters",
+            "date": "2026-11-26",
+            "ref": "fea1129",
+            "refKind": "commit",
+            "change": "Scripts that retake screenshots and draw posters from them.",
+            "significance": "Store images are regenerated, not redrawn by hand.",
+            "verification": "commit"
+          }
+        ]
+      },
+      {
+        "title": "Ready for long histories",
+        "period": "27–30 Nov 2026",
+        "summary": "Quiet-account alerts, speed on big data and a prepared workbook.",
+        "milestones": [
+          {
+            "id": "ws-quiet",
+            "title": "Alerts for accounts that have gone quiet",
+            "date": "2026-11-27",
+            "ref": "6c0ae16",
+            "refKind": "commit",
+            "change": "Optional notifications when an account has had no activity for a chosen number of days.",
+            "significance": "Planned by a pure function with its own tests.",
+            "verification": "commit"
+          },
+          {
+            "id": "ws-fast",
+            "title": "One-pass history for 10,000 entries",
+            "date": "2026-11-30",
+            "ref": "17ba4c3",
+            "refKind": "commit",
+            "change": "Replaced repeated scans of every transaction with one pass.",
+            "significance": "Widget update went from 61 ms to 2 ms and milestones from 97 ms to 2 ms on 10,000 entries.",
+            "verification": "commit"
+          },
+          {
+            "id": "ws-workbook",
+            "title": "Prepared Excel workbook export",
+            "date": "2026-11-30",
+            "ref": "819417c",
+            "refKind": "commit",
+            "change": "Exports a workbook with insights, using a small .xlsx writer written for the app.",
+            "significance": "The export is useful on its own, not a bare table.",
+            "verification": "commit"
+          }
+        ]
+      },
+      {
+        "title": "Release and website",
+        "period": "30 Nov 2026",
+        "summary": "A privacy promise the build enforces, and a public site.",
+        "milestones": [
+          {
+            "id": "ws-network-guard",
+            "title": "A test that guards the privacy promise",
+            "date": "2026-11-30",
+            "ref": "07f4e14",
+            "refKind": "commit",
+            "change": "Only the exchange-rate lookup may use the network; a test fails if other code or a tracking package does.",
+            "significance": "The privacy policy stays true as the code changes.",
+            "verification": "commit"
+          },
+          {
+            "id": "ws-release-id",
+            "title": "Android release identity",
+            "date": "2026-11-30",
+            "ref": "fa838d9",
+            "refKind": "commit",
+            "change": "The app is published under its own package name.",
+            "significance": "Release builds are ready for upload.",
+            "verification": "commit"
+          },
+          {
+            "id": "ws-policy",
+            "title": "Privacy policy as a web page",
+            "date": "2026-11-30",
+            "ref": "537a84d",
+            "refKind": "commit",
+            "change": "The policy is published at its own address, for store listings.",
+            "significance": "A plain, public statement of what the app does with data.",
+            "verification": "commit"
+          },
+          {
+            "id": "ws-landing",
+            "title": "Landing page for WAIS",
+            "date": "2026-11-30",
+            "ref": "d133ba5",
+            "refKind": "commit",
+            "change": "A single-page site: features, workbook, screen gallery and privacy section.",
+            "significance": "The product has a public face, live at wais.rlx-dev.com.",
+            "verification": "commit"
+          }
+        ]
+      }
+    ],
+    "sourceNote": "Personal project. Source code is private for now. The website and privacy policy are public.",
+    "sceneSpot": "jar",
+    "outcome": "Ships as a real product: widgets, a prepared Excel workbook, a public website and a privacy policy.",
+    "website": {
+      "url": "https://wais.rlx-dev.com/",
+      "label": "Visit the WAIS website",
+      "privacyUrl": "https://wais.rlx-dev.com/privacy.html"
+    }
+  },
+  {
     "slug": "time-tracker",
     "title": "Git to NetSuite Time Tracker",
     "kind": "personal",
@@ -420,176 +750,6 @@ export const projects: Project[] = [
     "sourceNote": "Personal project. Source code is private for now.",
     "sceneSpot": "clock",
     "outcome": "Repeatable task setup, tested from day one."
-  },
-  {
-    "slug": "wais",
-    "title": "WAIS",
-    "kind": "personal",
-    "tagline": "A private money manager for iPhone and Android.",
-    "period": "Nov 2026 to now",
-    "problem": "I wanted a money tracker where all my data stays on my own phone.",
-    "overview": "Tracks spending, income, accounts, budgets and savings goals. Everything is stored on the device, with no account and no server.",
-    "role": "Sole developer",
-    "stack": [
-      "Flutter",
-      "Dart",
-      "Riverpod",
-      "Drift (SQLite)",
-      "fl_chart"
-    ],
-    "integrations": [
-      "Face ID and fingerprint lock",
-      "Local notifications",
-      "Frankfurter exchange rates"
-    ],
-    "stats": [
-      {
-        "value": "6 days",
-        "label": "from empty project to backup, passcode lock and in-app tour",
-        "source": "Project history, 9–14 Nov 2026"
-      },
-      {
-        "value": "47",
-        "label": "automated test files",
-        "source": "The project's test folder"
-      }
-    ],
-    "phases": [
-      {
-        "title": "Foundations",
-        "period": "9 Nov 2026",
-        "summary": "Database, accounts and transactions on day one.",
-        "milestones": [
-          {
-            "id": "ws-foundation",
-            "title": "Project setup and local database",
-            "date": "2026-11-09",
-            "ref": "c3db0bb",
-            "refKind": "commit",
-            "change": "Navigation shell, theme, database schema and seed data.",
-            "significance": "Data lives on the phone from the first build.",
-            "verification": "commit"
-          },
-          {
-            "id": "ws-accounts",
-            "title": "Accounts and card billing cycles",
-            "date": "2026-11-09",
-            "ref": "3856071",
-            "refKind": "commit",
-            "change": "Accounts and categories, with credit-card billing cycles.",
-            "significance": "Balances come from transactions, not typed-in totals.",
-            "verification": "commit"
-          },
-          {
-            "id": "ws-transactions",
-            "title": "Add and edit transactions",
-            "date": "2026-11-09",
-            "ref": "7d0e623",
-            "refKind": "commit",
-            "change": "A form for entering and editing transactions.",
-            "significance": "The screen everything else builds on.",
-            "verification": "commit"
-          }
-        ]
-      },
-      {
-        "title": "Reports and safety",
-        "period": "10 Nov 2026",
-        "summary": "Charts, export, backup and a lock.",
-        "milestones": [
-          {
-            "id": "ws-stats",
-            "title": "Stats tab with chart and budgets",
-            "date": "2026-11-10",
-            "ref": "5388d21",
-            "refKind": "commit",
-            "change": "Category chart, budget progress and notes views.",
-            "significance": "Shows where the money goes at a glance.",
-            "verification": "commit"
-          },
-          {
-            "id": "ws-export",
-            "title": "Excel and CSV export",
-            "date": "2026-11-10",
-            "ref": "a1b2bd1",
-            "refKind": "commit",
-            "change": "Export transactions to Excel or CSV.",
-            "significance": "The data stays portable.",
-            "verification": "commit"
-          },
-          {
-            "id": "ws-backup",
-            "title": "Backup, restore and reset",
-            "date": "2026-11-10",
-            "ref": "a14250c",
-            "refKind": "commit",
-            "change": "Backup to a zip file, restore from it, or reset.",
-            "significance": "No server means the user owns their backups.",
-            "verification": "commit"
-          },
-          {
-            "id": "ws-lock",
-            "title": "Passcode and biometric lock",
-            "date": "2026-11-10",
-            "ref": "3c71ed2",
-            "refKind": "commit",
-            "change": "Passcode lock with Face ID or fingerprint.",
-            "significance": "Money data stays private on a shared phone.",
-            "verification": "commit"
-          }
-        ]
-      },
-      {
-        "title": "Beyond the basics",
-        "period": "12–14 Nov 2026",
-        "summary": "Events, foreign currency and a guided tour.",
-        "milestones": [
-          {
-            "id": "ws-fx",
-            "title": "Planned events and foreign-currency payments",
-            "date": "2026-11-12",
-            "ref": "b8c9b1d",
-            "refKind": "commit",
-            "change": "Budgeted events, and payments entered in other currencies.",
-            "significance": "Trips and foreign spending are tracked properly.",
-            "verification": "commit"
-          },
-          {
-            "id": "ws-sample",
-            "title": "A full year of sample data",
-            "date": "2026-11-12",
-            "ref": "e8d6a46",
-            "refKind": "commit",
-            "change": "Debug sample data covering every feature.",
-            "significance": "Every screen can be tested with realistic volume.",
-            "verification": "commit"
-          },
-          {
-            "id": "ws-tour",
-            "title": "Interactive app tour",
-            "date": "2026-11-14",
-            "ref": "8ab56f8",
-            "refKind": "commit",
-            "change": "A guided tour, always available under More.",
-            "significance": "New users learn the app inside the app.",
-            "verification": "commit"
-          },
-          {
-            "id": "ws-light",
-            "title": "Light theme",
-            "date": "2026-11-14",
-            "ref": "b5b0a59",
-            "refKind": "commit",
-            "change": "A light theme beside the original dark one.",
-            "significance": "The theme system was ready for it from day one.",
-            "verification": "commit"
-          }
-        ]
-      }
-    ],
-    "sourceNote": "Personal project. Source code is private for now.",
-    "sceneSpot": "jar",
-    "outcome": "Built in six days: local data, backup, passcode lock and a guided tour."
   },
   {
     "slug": "isbogi",
