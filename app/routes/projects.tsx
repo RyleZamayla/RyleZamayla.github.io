@@ -4,7 +4,7 @@ import { pageMeta } from "../lib/meta.ts";
 
 export function meta() {
   return pageMeta({
-    title: "Projects: Joshua Ryle Zamayla Bracho",
+    title: "Projects: RLX",
     description: "Personal and company projects in Laravel, Flutter, Python and Node.js, with development timelines.",
     path: "/projects/",
   });

@@ -1,6 +1,8 @@
 export const profile = {
   name: "Joshua Ryle Zamayla Bracho",
   shortName: "Ryle",
+  /** Short brand shown in browser tabs: RLX stands for Reduce Labor eXperience. */
+  siteName: "RLX",
   tagline: "Web Developer, Mobile App Developer, Systems Integrator",
   intro:
     "A freelance developer for 5+ years, I build business systems end to end: Laravel back ends, Flutter apps that work offline, and integrations with Microsoft 365, Google Maps and NetSuite.",
