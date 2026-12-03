@@ -341,22 +341,25 @@ export const projects: Project[] = [
   },
   {
     "slug": "time-tracker",
-    "title": "Git to NetSuite Time Tracker",
+    "title": "Gitsheet",
     "kind": "personal",
-    "tagline": "Turns my git commits into ready-to-paste NetSuite timesheets.",
+    "tagline": "Turns git commits into ready-to-paste NetSuite timesheets.",
     "period": "Aug 2026 to now",
     "problem": "Logging a month of work in NetSuite took 2–3 days of digging through commits.",
-    "overview": "Scans my repositories, groups my commits by day and project, and writes the timesheet text for me. Runs locally with zero dependencies.",
+    "overview": "Originally the Git to NetSuite Time Tracker, renamed Gitsheet in November. It opens with a short startup screen, finds new repositories and scans them on its own, then groups my commits by day and project and writes the timesheet text. Runs locally with zero dependencies, and has an optional read-only connector so Claude can draft a monthly report.",
     "role": "Sole developer",
     "stack": [
       "Python",
       "Git",
       "Vanilla JavaScript",
-      "Bash"
+      "CSS",
+      "Bash",
+      "MCP (optional server)"
     ],
     "integrations": [
       "AppleScript",
-      "NetSuite"
+      "NetSuite (copy and paste)",
+      "Claude, through a read-only MCP server"
     ],
     "stats": [
       {
@@ -493,6 +496,80 @@ export const projects: Project[] = [
             "change": "Blocks requests from other websites; clean-up is branch-safe.",
             "significance": "Two audit findings fixed before the code goes public.",
             "verification": "tested"
+          }
+        ]
+      },
+      {
+        "title": "Gitsheet 1.0: a redesign and a new name",
+        "period": "6 Nov 2026",
+        "summary": "A new look, a startup screen, and a rename.",
+        "milestones": [
+          {
+            "id": "tt-redesign",
+            "title": "Interface redesign",
+            "date": "2026-11-06",
+            "ref": "1.0.0",
+            "refKind": "build",
+            "change": "Aligned repository table, stats strip, search, filter bar, one-line commits, expand and collapse all, and light and dark themes.",
+            "significance": "A long list of repositories and commits stays quick to scan.",
+            "verification": "code"
+          },
+          {
+            "id": "tt-startup",
+            "title": "Startup screen that gets things ready",
+            "date": "2026-11-06",
+            "ref": "1.0.0",
+            "refKind": "build",
+            "change": "A splash with progress steps loads settings, finds new repositories and scans them, then fades out. Cards rise in one after another, and reduced-motion settings are respected.",
+            "significance": "It opens on today's commits, not an empty page, and new repositories start clean so there is no backlog.",
+            "verification": "code"
+          },
+          {
+            "id": "tt-memos",
+            "title": "Copy several memos at once",
+            "date": "2026-11-06",
+            "ref": "1.0.0",
+            "refKind": "build",
+            "change": "Tick commits or drag across rows, then copy numbered memos with one click or Cmd/Ctrl+C. Selections survive filter and sort changes.",
+            "significance": "A day's entries move into NetSuite in one paste.",
+            "verification": "code"
+          },
+          {
+            "id": "tt-archive",
+            "title": "Pause, archive and restore",
+            "date": "2026-11-06",
+            "ref": "1.0.0",
+            "refKind": "build",
+            "change": "Pausing skips a repository for now. Archiving shelves projects I never track, with Restore and Undo.",
+            "significance": "Nothing is deleted, and the lists stay short.",
+            "verification": "code"
+          },
+          {
+            "id": "tt-shareable",
+            "title": "Code and personal data kept apart",
+            "date": "2026-11-06",
+            "ref": "1.0.0",
+            "refKind": "build",
+            "change": "Code, UI files and personal data now live in separate folders, with atomic saves and a release script that leaves private data out.",
+            "significance": "Safe to hand a copy to another developer.",
+            "verification": "code"
+          }
+        ]
+      },
+      {
+        "title": "Letting Claude read the commits",
+        "period": "27 Nov 2026",
+        "summary": "A read-only connector for monthly reports.",
+        "milestones": [
+          {
+            "id": "tt-mcp",
+            "title": "Read-only MCP server and a monthly report command",
+            "date": "2026-11-27",
+            "ref": "Unreleased, 27 Nov",
+            "refKind": "build",
+            "change": "Four tools let Claude list repositories and read pending or synced commits. A slash command drafts the month's report, with durations left blank.",
+            "significance": "It can never mark anything synced or change state, so the report is safe to generate.",
+            "verification": "code"
           }
         ]
       }

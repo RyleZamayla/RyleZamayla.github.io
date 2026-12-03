@@ -32,7 +32,7 @@ export const skills: Skill[] = [
   { id: "m365", name: "Microsoft 365 and Graph", group: "Integrations", evidence: ["fo-onedrive", "cp-graph"], links: ["sso", "system-links", "resilience"] },
   { id: "maps", name: "Maps (Google Maps, OpenStreetMap)", group: "Integrations", evidence: ["fo-maps", "is-map"], links: ["system-links", "node"] },
   { id: "netsuite", name: "NetSuite", group: "Integrations", evidence: ["fo-reconcile"], links: ["system-links", "domain-logic"] },
-  { id: "mcp", name: "MCP connectors for AI assistants", group: "Integrations", evidence: ["fo-mcp"], links: ["sso", "system-links"] },
+  { id: "mcp", name: "MCP connectors for AI assistants", group: "Integrations", evidence: ["fo-mcp", "tt-mcp"], links: ["sso", "system-links"] },
   { id: "system-links", name: "System-to-system APIs", group: "Integrations", evidence: ["fo-tracking-api", "cp-connection", "cp-feedback", "fo-signoff", "cp-signoff"], links: ["laravel", "m365", "netsuite", "mcp", "documents-pdf", "offline-sync", "push", "resilience", "maps"] },
   { id: "documents-pdf", name: "Sign-off documents and PDFs", group: "Integrations", evidence: ["fa-signoff", "fo-signoff", "cp-signoff"], links: ["system-links", "flutter", "laravel"] },
 
@@ -44,7 +44,7 @@ export const skills: Skill[] = [
 
   // Frontend
   { id: "vue", name: "Vue", group: "Frontend", evidence: ["fb-presence"], links: ["realtime", "vanilla-ui"] },
-  { id: "vanilla-ui", name: "Dependency-free web UI", group: "Frontend", evidence: ["tt-summaries", "tt-synced-view", "tt-date-filter", "tt-selected-summary", "is-board", "ws-landing", "ws-policy"], links: ["vue", "livewire", "localisation", "python", "charts"] },
+  { id: "vanilla-ui", name: "Dependency-free web UI", group: "Frontend", evidence: ["tt-summaries", "tt-synced-view", "tt-date-filter", "tt-selected-summary", "tt-redesign", "tt-startup", "tt-memos", "tt-archive", "is-board", "ws-landing", "ws-policy"], links: ["vue", "livewire", "localisation", "python", "charts"] },
   { id: "charts", name: "Charts, reports and export", group: "Frontend", evidence: ["ws-stats", "ws-export", "ws-workbook"], links: ["flutter", "vanilla-ui"] },
   { id: "localisation", name: "Localisation (English, Bisaya)", group: "Frontend", evidence: ["is-i18n"], links: ["node", "vanilla-ui"] },
   { id: "theming", name: "Theming (dark and light)", group: "Frontend", evidence: ["ws-light"], links: ["flutter", "charts"] },
@@ -56,7 +56,7 @@ export const skills: Skill[] = [
   { id: "git", name: "Git internals", group: "Tooling", evidence: ["tt-engine", "tt-find-commit", "tt-hardening", "tt-compact"], links: ["python", "hardening"] },
   { id: "testing", name: "Automated testing", group: "Tooling", evidence: ["pw-tests", "sw-premiums", "tf-tests", "ws-sample", "ws-quiet"], links: ["simulation", "domain-logic", "hardening"] },
   { id: "concurrency", name: "Concurrency and locking", group: "Tooling", evidence: ["fb-locks", "fa-queue", "sw-tenant"], links: ["realtime", "resilience", "offline-sync"] },
-  { id: "scripting", name: "Shell and launcher scripting", group: "Tooling", evidence: ["tt-launcher", "ws-store-art"], links: ["python", "windows-automation"] },
+  { id: "scripting", name: "Shell and launcher scripting", group: "Tooling", evidence: ["tt-launcher", "tt-shareable", "ws-store-art"], links: ["python", "windows-automation"] },
 ];
 
 /*

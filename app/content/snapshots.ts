@@ -81,11 +81,19 @@ export interface Snapshot {
 export const snapshots: Record<string, Snapshot[]> = {
   "time-tracker": [
     {
+      id: "tt-real-splash",
+      frame: "screenshot",
+      title: "Startup screen",
+      caption: "On launch it loads settings, finds new repositories and scans them before fading into the page.",
+      image: { src: "/snapshots/time-tracker/splash.webp", width: 1000, height: 680 },
+      blocks: [],
+    },
+    {
       id: "tt-real-unsynced",
       frame: "screenshot",
       title: "Unsynced commits",
-      caption: "A day's commits grouped by repository, ticked and ready to log, each with its own copy-ready memo.",
-      image: { src: "/snapshots/time-tracker/unsynced.webp", width: 1600, height: 1975 },
+      caption: "A day's commits grouped by repository, ticked and ready to copy as memos or mark as synced.",
+      image: { src: "/snapshots/time-tracker/unsynced.webp", width: 1600, height: 1755 },
       blocks: [],
     },
     {
@@ -93,23 +101,23 @@ export const snapshots: Record<string, Snapshot[]> = {
       frame: "screenshot",
       title: "Daily summary",
       caption: "One click turns a day of commits into a short, editable summary per repository.",
-      image: { src: "/snapshots/time-tracker/summary.webp", width: 1520, height: 1180 },
+      image: { src: "/snapshots/time-tracker/summary.webp", width: 1600, height: 1163 },
       blocks: [],
     },
     {
       id: "tt-real-synced",
       frame: "screenshot",
       title: "Synced history",
-      caption: "The Synced tab keeps a permanent, read-only record of everything already logged.",
-      image: { src: "/snapshots/time-tracker/synced.webp", width: 1600, height: 1145 },
+      caption: "The Synced tab keeps a permanent record of everything already logged.",
+      image: { src: "/snapshots/time-tracker/synced.webp", width: 1600, height: 673 },
       blocks: [],
     },
     {
       id: "tt-real-overview",
       frame: "screenshot",
       title: "Settings and tracked repositories",
-      caption: "Setup: who to track, where the repositories live, and each one's starting point.",
-      image: { src: "/snapshots/time-tracker/overview.webp", width: 1600, height: 1015 },
+      caption: "Stats at a glance, setup, and each repository's status, baseline and actions. Shown in dark mode, which follows the system theme.",
+      image: { src: "/snapshots/time-tracker/overview.webp", width: 1600, height: 1097 },
       blocks: [],
     },
   ],
@@ -740,7 +748,7 @@ export interface ThumbSpec {
 }
 
 export const thumbs: Record<string, ThumbSpec> = {
-  "time-tracker": { name: "Time Tracker", mark: "TT", headline: "Commits to timesheets.", platform: "Local web app", accent: "#6fd3a6", accent2: "#2f8f78", layout: "window", main: "tt-real-unsynced", chrome: true },
+  "time-tracker": { name: "Gitsheet", mark: "GS", headline: "Commits to timesheets.", platform: "Local web app", accent: "#6fd3a6", accent2: "#2f8f78", layout: "window", main: "tt-real-unsynced", chrome: true },
   sweltrack: { name: "SwelTrack", mark: "ST", headline: "Payroll for Philippine rules.", platform: "Web app", accent: "#7aa8ff", accent2: "#3a56c8", layout: "window", main: "sw-real-payslip", chrome: true },
   taskforge: { name: "TaskForge", mark: "TF", headline: "Scheduled tasks, from JSON.", platform: "Windows", accent: "#b39cff", accent2: "#5b45c4", layout: "stack", main: "tf-real-gui", second: "tf-real-terminal" },
   wais: { name: "WAIS", mark: "W", headline: "Money, kept on your phone.", platform: "iPhone and Android", accent: "#5cc4b8", accent2: "#1f7f86", layout: "phone", main: "ws-real-journal", second: "ws-real-insights" },
