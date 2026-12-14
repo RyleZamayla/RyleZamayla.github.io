@@ -1,7 +1,7 @@
 import type { Project } from "./types.ts";
 
 /*
- * Every statement here comes from the October and November 2026 audits: the time tracker's
+ * Every statement here comes from the October, November and December 2026 audits: the time tracker's
  * source and dated backups, and commit logs exported from each repository.
  * Professional projects use generic titles because their code is private.
  * Keep it skimmable: taglines under ~10 words, one line per milestone field.
@@ -953,6 +953,181 @@ export const projects: Project[] = [
     "sourceNote": "Personal research project. All vehicle data is simulated and three of the four routes are invented test routes. Source code is private for now.",
     "sceneSpot": "arrivals-sign",
     "outcome": "A working pilot with a facilitator panel for repeatable user testing."
+  },
+  {
+    "slug": "systems-health-monitor",
+    "title": "Systems Health Monitor",
+    "kind": "professional",
+    "tagline": "One screen for the health of every in-house system.",
+    "period": "Dec 2026 to now",
+    "problem": "Five in-house systems each kept their own logs and status, so spotting trouble meant checking each one separately.",
+    "overview": "Checks every system each minute: uptime, response time, server load, job queues, certificates and security logs. A short \"needs attention\" list puts the worst problems first, and a \"Report an issue\" button inside each system sends reports here with the page and recent errors attached.",
+    "role": "Developer",
+    "stack": [
+      "Laravel",
+      "Vue 3",
+      "Pinia",
+      "Vue Router"
+    ],
+    "integrations": [
+      "Entra ID sign-in",
+      "Laravel Pulse",
+      "Read-only database access to each system",
+      "Embeddable report widget"
+    ],
+    "stats": [
+      {
+        "value": "5",
+        "label": "systems watched from one screen",
+        "source": "The app's system registry"
+      },
+      {
+        "value": "Every minute",
+        "label": "each system is checked and its logs are read",
+        "source": "The app's schedule"
+      },
+      {
+        "value": "6 days",
+        "label": "from empty project to monitoring, a shared audit standard and access control",
+        "source": "Project history, 9–14 Dec 2026"
+      }
+    ],
+    "phases": [
+      {
+        "title": "One place for every system",
+        "period": "9 Dec 2026",
+        "summary": "Health checks, one log timeline and an issue reporter.",
+        "milestones": [
+          {
+            "id": "hm-registry",
+            "title": "Systems registered from one file",
+            "date": "2026-12-09",
+            "ref": "8fdb345",
+            "refKind": "commit",
+            "change": "Each system's name, address and log source set in one configuration file.",
+            "significance": "Watching another system is configuration, not new code.",
+            "verification": "commit"
+          },
+          {
+            "id": "hm-log-sync",
+            "title": "Every audit log in one timeline",
+            "date": "2026-12-09",
+            "ref": "9b6f0d5",
+            "refKind": "commit",
+            "change": "Reads each system's audit log through a read-only user, one queued job per system.",
+            "significance": "Each table keeps its own bookmark, so retries never duplicate rows and one broken source never blocks the rest.",
+            "verification": "commit"
+          },
+          {
+            "id": "hm-health",
+            "title": "Health checks with honest statuses",
+            "date": "2026-12-09",
+            "ref": "1b0f1e0",
+            "refKind": "commit",
+            "change": "Probes each system and its log sync; one failure means Degraded, two in a row mean Down.",
+            "significance": "A single blip doesn't raise a false alarm.",
+            "verification": "commit"
+          },
+          {
+            "id": "hm-widget",
+            "title": "\"Report an issue\" inside every system",
+            "date": "2026-12-09",
+            "ref": "1d2943d",
+            "refKind": "commit",
+            "change": "A floating button that sends the page, browser details, recent errors and screenshots.",
+            "significance": "Reporters never sign in again, and a shared-secret signature stops them posing as someone else.",
+            "verification": "commit"
+          }
+        ]
+      },
+      {
+        "title": "A shared audit standard",
+        "period": "14 Dec 2026",
+        "summary": "One audit package that every system now runs.",
+        "milestones": [
+          {
+            "id": "hm-audit-chain",
+            "title": "Tamper-evident audit records",
+            "date": "2026-12-14",
+            "ref": "8dfabab",
+            "refKind": "commit",
+            "change": "Each audit row is chained to the one before it with a keyed hash, and checked daily.",
+            "significance": "An altered, removed or inserted row raises a critical alert.",
+            "verification": "commit"
+          },
+          {
+            "id": "hm-audit-record",
+            "title": "The same events recorded everywhere",
+            "date": "2026-12-14",
+            "ref": "4c69b53",
+            "refKind": "commit",
+            "change": "Sign-ins, denied access, downloads and data changes recorded the same way in all five systems.",
+            "significance": "If an action can't be recorded, it doesn't happen.",
+            "verification": "commit"
+          }
+        ]
+      },
+      {
+        "title": "Deeper signals and access",
+        "period": "14 Dec 2026",
+        "summary": "Where time goes, what needs attention, and who sees what.",
+        "milestones": [
+          {
+            "id": "hm-timing",
+            "title": "Where a slow request spends its time",
+            "date": "2026-12-14",
+            "ref": "1c5cdf9",
+            "refKind": "commit",
+            "change": "Each probe is split into DNS lookup, connection, TLS and first-byte time.",
+            "significance": "A slow system points to its cause, not just a number.",
+            "verification": "commit"
+          },
+          {
+            "id": "hm-runtime",
+            "title": "Certificates, queues and server load",
+            "date": "2026-12-14",
+            "ref": "234a475",
+            "refKind": "commit",
+            "change": "After each probe it stores certificate dates, waiting and failed jobs, and each server's CPU, memory and disk.",
+            "significance": "A stopped background worker shows up here first, and the overview never waits on five databases.",
+            "verification": "commit"
+          },
+          {
+            "id": "hm-attention",
+            "title": "A \"needs attention\" list, worst first",
+            "date": "2026-12-14",
+            "ref": "a477f73",
+            "refKind": "commit",
+            "change": "Turns all of the signals into one short list across every system.",
+            "significance": "Limits are settings, and they never change a system's up or down status.",
+            "verification": "commit"
+          },
+          {
+            "id": "hm-access",
+            "title": "Each person sees only their systems",
+            "date": "2026-12-14",
+            "ref": "6eaa481",
+            "refKind": "commit",
+            "change": "Access groups decide which systems, tickets and logs each person can see.",
+            "significance": "Security logs are shared on a need-to-know basis.",
+            "verification": "commit"
+          },
+          {
+            "id": "hm-dark",
+            "title": "Dark mode",
+            "date": "2026-12-14",
+            "ref": "b72414e",
+            "refKind": "commit",
+            "change": "A dark theme alongside the light one, with a refreshed app shell.",
+            "significance": "Easier on the eyes on a screen left open all day.",
+            "verification": "commit"
+          }
+        ]
+      }
+    ],
+    "sourceNote": "Private company codebase. No code or screenshots are shown; descriptions are written from commit history, and the illustrations use invented data.",
+    "sceneSpot": "heartbeat",
+    "outcome": "Five systems watched from one screen, each checked every minute."
   },
   {
     "slug": "field-operations-platform",

@@ -40,7 +40,7 @@ test("commit references look like commit hashes and dates are real", () => {
     if (milestone.refKind === "commit") assert.match(milestone.ref ?? "", /^[0-9a-f]{7,8}$/, `${project.slug}/${milestone.id}`);
     assert.match(milestone.date, /^\d{4}-\d{2}-\d{2}$/);
     assert.ok(!Number.isNaN(Date.parse(milestone.date)), milestone.date);
-    assert.ok(milestone.date >= "2023-01-01" && milestone.date <= "2026-11-30", `${milestone.id} date out of audited range`);
+    assert.ok(milestone.date >= "2023-01-01" && milestone.date <= "2026-12-14", `${milestone.id} date out of audited range`);
   }
 });
 
@@ -55,7 +55,7 @@ test("headline figures are in plain language, never commit counts", () => {
 
 test("no private names leak into public content", () => {
   // Internal repository, product and client names that must never be published.
-  const banned = /taskusgirls|flixio|floorline|procuremate|engagis|luxottica|whistleblow|support-engagis/i;
+  const banned = /taskusgirls|flixio|floorline|procuremate|custodian|overwatch|engagis|luxottica|whistleblow|support-engagis/i;
   const text = JSON.stringify({ projects, skills, achievements, profile, snapshots, thumbs });
   const hit = text.match(banned);
   assert.equal(hit, null, `found "${hit?.[0]}" in content`);

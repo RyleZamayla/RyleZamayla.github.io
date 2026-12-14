@@ -41,6 +41,7 @@ const boxes: Record<Spot, { x: number; y: number; w: number; h: number; name: st
   clock: { x: 56, y: 10, w: 13, h: 13, name: "Wall clock" },
   "arrivals-sign": { x: 79, y: 8, w: 30, h: 17, name: "Arrivals board" },
   jar: { x: 59, y: 62, w: 10, h: 12, name: "Coin jar" },
+  heartbeat: { x: 15, y: 41, w: 34, h: 12, name: "Heartbeat monitor" },
 };
 
 function R(props: { x: number; y: number; w: number; h: number; f: string; className?: string }) {
@@ -298,6 +299,28 @@ function Jar() {
   );
 }
 
+/** A wall-mounted pulse monitor: a flat line with one beat, and a status light. */
+function Heartbeat() {
+  const pulse: [number, number, number][] = [
+    // x, y, height
+    [18, 47, 1], [20, 47, 1], [22, 47, 1], [24, 47, 1],
+    [26, 45, 3], [27, 43, 5], [28, 47, 3], [29, 48, 1],
+    [31, 47, 1], [33, 47, 1], [35, 47, 1], [37, 47, 1],
+  ];
+  return (
+    <g>
+      <R x={15} y={41} w={34} h={12} f={C.edge} />
+      <R x={15} y={41} w={34} h={1} f={C.edgeHi} />
+      <R x={17} y={43} w={30} h={8} f={C.screen} />
+      {pulse.map(([x, y, h]) => (
+        <R key={x} x={x} y={y} w={x === 27 || x === 26 || x === 28 ? 1 : 2} h={h} f={C.mint} />
+      ))}
+      <R x={42} y={44} w={2} h={2} f={C.mint} className="led led--1" />
+      <R x={42} y={48} w={2} h={2} f={C.ember} className="led led--3" />
+    </g>
+  );
+}
+
 const art: Record<Spot, () => React.ReactElement> = {
   board: Board,
   monitor: Monitor,
@@ -309,6 +332,7 @@ const art: Record<Spot, () => React.ReactElement> = {
   clock: Clock,
   "arrivals-sign": ArrivalsSign,
   jar: Jar,
+  heartbeat: Heartbeat,
 };
 
 export function HubScene() {

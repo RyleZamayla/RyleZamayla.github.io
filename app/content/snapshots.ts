@@ -289,6 +289,86 @@ export const snapshots: Record<string, Snapshot[]> = {
       blocks: [],
     },
   ],
+  "systems-health-monitor": [
+    {
+      id: "hm-overview",
+      frame: "browser",
+      title: "health.example/overview",
+      shell: { brand: "Health", nav: ["Overview", "Systems", "Tickets", "Security log", "Hosts", "People"], active: 0, crumb: "Overview", user: "RB" },
+      caption: "The overview: every system's status, uptime and response time, and a short list of what needs attention, worst first.",
+      blocks: [
+        { type: "stats", items: [{ value: "4 / 5", label: "operational" }, { value: "99.94%", label: "uptime, 30 days" }, { value: "212 ms", label: "median response" }, { value: "3", label: "need attention" }] },
+        {
+          type: "split",
+          ratio: "3:2",
+          left: [
+            {
+              type: "rows",
+              rows: [
+                { label: "Ops", meta: "184 ms · 100% today", chip: { text: "Operational", tone: "mint" } },
+                { label: "Procure", meta: "1.9 s · 2 slow probes", chip: { text: "Degraded", tone: "ember" } },
+                { label: "Floor", meta: "142 ms · 100% today", chip: { text: "Operational", tone: "mint" } },
+                { label: "Media", meta: "231 ms · 100% today", chip: { text: "Operational", tone: "mint" } },
+                { label: "Assets", meta: "198 ms · 99.9% today", chip: { text: "Operational", tone: "mint" } },
+              ],
+            },
+          ],
+          right: [
+            {
+              type: "feed",
+              title: "Needs attention",
+              items: [
+                { time: "now", title: "Procure is slow", meta: "Over 2 s on the last two probes", tone: "ember", tag: "Slow" },
+                { time: "today", title: "Certificate expires soon", meta: "Media · 12 days left", tone: "ember", tag: "TLS" },
+                { time: "now", title: "Jobs waiting too long", meta: "Assets · oldest job waiting 9 min", tone: "muted", tag: "Queue" },
+              ],
+            },
+          ],
+        },
+        { type: "grid", cols: 24, cells: ["mint", "mint", "mint", "mint", "mint", "mint", "mint", "mint", "mint", "mint", "mint", "mint", "mint", "mint", "mint", "mint", "mint", "mint", "mint", "mint", "mint", "ember", "ember", "mint"], legend: [{ tone: "mint", text: "Operational" }, { tone: "ember", text: "Degraded" }] },
+      ],
+    },
+    {
+      id: "hm-system",
+      frame: "browser",
+      title: "health.example/systems/procure",
+      shell: { brand: "Health", nav: ["Overview", "Systems", "Tickets", "Security log", "Hosts", "People"], active: 1, crumb: "Systems / Procure", user: "RB" },
+      caption: "One system's page: response time over the day, where each request spends its time, its certificate and its job queue.",
+      blocks: [
+        { type: "tabs", items: ["Overview", "Performance", "Queue", "Setup"], active: 0 },
+        { type: "line", title: "Response time, last 24 hours (ms)", points: [210, 190, 205, 198, 220, 240, 230, 260, 250, 310, 420, 880, 1450, 1920, 1700], from: "00:00", to: "now" },
+        {
+          type: "split",
+          ratio: "1:1",
+          left: [{ type: "kv", items: [{ k: "DNS lookup", v: "4 ms" }, { k: "Connect", v: "11 ms" }, { k: "TLS", v: "23 ms" }, { k: "First byte", v: "1,862 ms", tone: "ember" }] }],
+          right: [{ type: "kv", items: [{ k: "Certificate", v: "Valid · 64 days left", tone: "mint" }, { k: "Jobs waiting", v: "2" }, { k: "Oldest job", v: "40 s" }, { k: "Failed jobs", v: "0", tone: "mint" }] }],
+        },
+      ],
+    },
+    {
+      id: "hm-security",
+      frame: "browser",
+      title: "health.example/security-log",
+      shell: { brand: "Health", nav: ["Overview", "Systems", "Tickets", "Security log", "Hosts", "People"], active: 3, crumb: "Security log", user: "RB" },
+      caption: "Every system's audit log in one timeline, with severity, filters and a quick pivot to everything one person or address did.",
+      blocks: [
+        { type: "filters", search: "Person, address or event", chips: [{ text: "All systems", active: true }, { text: "Warning and up" }, { text: "CSV" }] },
+        {
+          type: "table",
+          head: ["Time", "System", "Event", "Severity"],
+          rows: [
+            ["10:42", "Floor", "Signed in", "Info"],
+            ["10:39", "Procure", "Access denied", "Warning"],
+            ["10:37", "Procure", "Sign-in failed ×5", "High"],
+            ["10:31", "Ops", "Report exported", "Info"],
+            ["10:28", "Assets", "Role assigned", "Notice"],
+          ],
+          highlight: 2,
+        },
+        { type: "banner", tone: "mint", text: "Audit chain verified for all five systems today" },
+      ],
+    },
+  ],
   "field-operations-platform": [
     {
       id: "fo-dashboard",
@@ -753,6 +833,7 @@ export const thumbs: Record<string, ThumbSpec> = {
   taskforge: { name: "TaskForge", mark: "TF", headline: "Scheduled tasks, from JSON.", platform: "Windows", accent: "#b39cff", accent2: "#5b45c4", layout: "stack", main: "tf-real-gui", second: "tf-real-terminal" },
   wais: { name: "WAIS", mark: "W", headline: "Money, kept on your phone.", platform: "iPhone and Android", accent: "#5cc4b8", accent2: "#1f7f86", layout: "phone", main: "ws-real-journal", second: "ws-real-insights" },
   isbogi: { name: "ISBOGI", mark: "IS", headline: "Live van arrivals and seats.", platform: "Mobile web", accent: "#f5c518", accent2: "#1e4fb0", layout: "duo", main: "is-real-panel", second: "is-real-board", chrome: true },
+  "systems-health-monitor": { name: "Health", mark: "HM", headline: "Every system, one screen.", platform: "Web app", accent: "#6fd3a6", accent2: "#1f6f5c", layout: "window", main: "hm-overview" },
   "field-operations-platform": { name: "Field Ops", mark: "FO", headline: "Support, bookings and KPIs.", platform: "Web platform", accent: "#ff9e5e", accent2: "#c2562a", layout: "window", main: "fo-dashboard" },
   "field-technician-app": { name: "Technician", mark: "FT", headline: "Works with no signal.", platform: "Mobile app", accent: "#6fd3a6", accent2: "#2a7f9a", layout: "phone", main: "fa-job", second: "fa-sync" },
   "client-service-portal": { name: "Client Portal", mark: "CP", headline: "Track tickets, get sign-offs.", platform: "Web portal", accent: "#ff8fb1", accent2: "#a83c78", layout: "window", main: "cp-tickets" },

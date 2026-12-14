@@ -14,13 +14,14 @@ export const MAX_LEVEL = 5;
  */
 export const skills: Skill[] = [
   // Backend
-  { id: "laravel", name: "Laravel", group: "Backend", evidence: ["sw-leave", "fo-tracking-api", "cp-tickets", "fb-sso", "sw-billing"], links: ["livewire", "filament", "domain-logic", "system-links", "sso", "hardening"] },
+  { id: "laravel", name: "Laravel", group: "Backend", evidence: ["sw-leave", "fo-tracking-api", "cp-tickets", "fb-sso", "sw-billing", "hm-log-sync"], links: ["livewire", "filament", "domain-logic", "system-links", "sso", "hardening", "monitoring"] },
   { id: "livewire", name: "Livewire", group: "Backend", evidence: ["sw-leave", "sw-schedules"], links: ["laravel", "filament", "vanilla-ui"] },
   { id: "filament", name: "Filament", group: "Backend", evidence: ["cp-tickets", "cp-mfa"], links: ["laravel", "livewire", "access-control"] },
   { id: "domain-logic", name: "Payroll and business rules", group: "Backend", evidence: ["sw-daily-rate", "sw-premiums", "sw-corrections", "fo-kpi", "sw-routing", "ws-accounts", "ws-fx"], links: ["laravel", "testing", "netsuite", "local-first"] },
   { id: "node", name: "Node.js", group: "Backend", evidence: ["is-sim", "is-admin", "is-editor"], links: ["simulation", "maps", "localisation", "realtime"] },
   { id: "realtime", name: "Real-time collaboration", group: "Backend", evidence: ["fb-presence", "fb-locks", "is-sim"], links: ["vue", "concurrency", "node", "access-control"] },
-  { id: "resilience", name: "Queues, retries and breakers", group: "Backend", evidence: ["fo-onedrive", "fa-queue", "fa-breaker", "is-weak"], links: ["offline-sync", "concurrency", "m365", "system-links"] },
+  { id: "resilience", name: "Queues, retries and breakers", group: "Backend", evidence: ["fo-onedrive", "fa-queue", "fa-breaker", "is-weak", "hm-log-sync"], links: ["offline-sync", "concurrency", "m365", "system-links", "monitoring"] },
+  { id: "monitoring", name: "Monitoring and health checks", group: "Backend", evidence: ["hm-registry", "hm-health", "hm-timing", "hm-runtime", "hm-attention"], links: ["laravel", "resilience", "access-control", "system-links", "vue"] },
 
   // Mobile
   { id: "flutter", name: "Flutter", group: "Mobile", evidence: ["fa-offline", "fa-sync", "fa-signoff", "ws-transactions", "ws-tour", "ws-calc", "ws-release-id", "ws-widgets-android", "ws-widgets-ios", "ws-goal-link"], links: ["offline-sync", "local-first", "push", "charts", "theming", "documents-pdf"] },
@@ -33,21 +34,21 @@ export const skills: Skill[] = [
   { id: "maps", name: "Maps (Google Maps, OpenStreetMap)", group: "Integrations", evidence: ["fo-maps", "is-map"], links: ["system-links", "node"] },
   { id: "netsuite", name: "NetSuite", group: "Integrations", evidence: ["fo-reconcile"], links: ["system-links", "domain-logic"] },
   { id: "mcp", name: "MCP connectors for AI assistants", group: "Integrations", evidence: ["fo-mcp", "tt-mcp"], links: ["sso", "system-links"] },
-  { id: "system-links", name: "System-to-system APIs", group: "Integrations", evidence: ["fo-tracking-api", "cp-connection", "cp-feedback", "fo-signoff", "cp-signoff"], links: ["laravel", "m365", "netsuite", "mcp", "documents-pdf", "offline-sync", "push", "resilience", "maps"] },
+  { id: "system-links", name: "System-to-system APIs", group: "Integrations", evidence: ["fo-tracking-api", "cp-connection", "cp-feedback", "fo-signoff", "cp-signoff", "hm-widget"], links: ["laravel", "monitoring", "m365", "netsuite", "mcp", "documents-pdf", "offline-sync", "push", "resilience", "maps"] },
   { id: "documents-pdf", name: "Sign-off documents and PDFs", group: "Integrations", evidence: ["fa-signoff", "fo-signoff", "cp-signoff"], links: ["system-links", "flutter", "laravel"] },
 
   // Security
   { id: "device-security", name: "On-device security (passcode, biometrics)", group: "Security", evidence: ["ws-lock"], links: ["local-first", "access-control"] },
   { id: "sso", name: "Single sign-on with Entra ID", group: "Security", evidence: ["fb-sso", "fo-mcp"], links: ["laravel", "m365", "mcp", "access-control"] },
-  { id: "access-control", name: "Access control and audit trails", group: "Security", evidence: ["pw-access", "pw-audit", "fb-fields", "fb-audit", "cp-mfa"], links: ["sso", "hardening", "filament", "device-security", "realtime"] },
-  { id: "hardening", name: "Security hardening", group: "Security", evidence: ["sw-tenant", "sw-auth", "pw-uploads", "tt-hardening", "fa-release-guard"], links: ["access-control", "testing", "laravel", "git"] },
+  { id: "access-control", name: "Access control and audit trails", group: "Security", evidence: ["pw-access", "pw-audit", "fb-fields", "fb-audit", "cp-mfa", "hm-audit-chain", "hm-audit-record", "hm-access"], links: ["sso", "monitoring", "hardening", "filament", "device-security", "realtime"] },
+  { id: "hardening", name: "Security hardening", group: "Security", evidence: ["sw-tenant", "sw-auth", "pw-uploads", "tt-hardening", "fa-release-guard", "hm-audit-chain", "hm-widget"], links: ["access-control", "testing", "laravel", "git"] },
 
   // Frontend
-  { id: "vue", name: "Vue", group: "Frontend", evidence: ["fb-presence"], links: ["realtime", "vanilla-ui"] },
+  { id: "vue", name: "Vue", group: "Frontend", evidence: ["fb-presence", "hm-attention", "hm-access", "hm-dark"], links: ["realtime", "vanilla-ui", "monitoring", "theming"] },
   { id: "vanilla-ui", name: "Dependency-free web UI", group: "Frontend", evidence: ["tt-summaries", "tt-synced-view", "tt-date-filter", "tt-selected-summary", "tt-redesign", "tt-startup", "tt-memos", "tt-archive", "is-board", "ws-landing", "ws-policy"], links: ["vue", "livewire", "localisation", "python", "charts"] },
   { id: "charts", name: "Charts, reports and export", group: "Frontend", evidence: ["ws-stats", "ws-export", "ws-workbook"], links: ["flutter", "vanilla-ui"] },
   { id: "localisation", name: "Localisation (English, Bisaya)", group: "Frontend", evidence: ["is-i18n"], links: ["node", "vanilla-ui"] },
-  { id: "theming", name: "Theming (dark and light)", group: "Frontend", evidence: ["ws-light"], links: ["flutter", "charts"] },
+  { id: "theming", name: "Theming (dark and light)", group: "Frontend", evidence: ["ws-light", "hm-dark"], links: ["flutter", "charts", "vue"] },
 
   // Tooling
   { id: "python", name: "Python", group: "Tooling", evidence: ["tt-engine", "tt-synced-view", "tf-core"], links: ["git", "windows-automation", "vanilla-ui", "scripting", "local-first"] },

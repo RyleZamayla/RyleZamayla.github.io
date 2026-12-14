@@ -60,7 +60,7 @@ export const achievements: Achievement[] = [
     "id": "commits",
     "quest": "main",
     "title": "Building and shipping across web, mobile and automation",
-    "detail": "Ten projects, from personal apps to today's work systems.",
+    "detail": "Eleven projects, from personal apps to today's work systems.",
     "source": "Project histories",
     "evidence": []
   },
@@ -108,6 +108,14 @@ export const achievements: Achievement[] = [
     "evidence": ["fa-audit", "fa-queue", "fa-breaker", "fa-sync"]
   },
   {
+    "id": "health-monitor",
+    "quest": "main",
+    "title": "Put five systems on one screen",
+    "detail": "Health checks every minute, one security timeline and a shared, tamper-evident audit standard, 9–14 December 2026.",
+    "source": "Commit history",
+    "evidence": ["hm-health", "hm-log-sync", "hm-audit-chain", "hm-attention"]
+  },
+  {
     "id": "harden-day",
     "quest": "main",
     "title": "Hardened an app in a single day",
@@ -127,9 +135,9 @@ export const achievements: Achievement[] = [
     "id": "security",
     "quest": "main",
     "title": "Left every codebase safer than I found it",
-    "detail": "Tenant isolation, stronger passwords, safe uploads, request checks and a release guard, across four projects.",
+    "detail": "Tenant isolation, stronger passwords, safe uploads, request checks, a release guard and tamper-evident audit records, across five projects.",
     "source": "Commit history",
-    "evidence": ["sw-tenant", "sw-auth", "pw-uploads", "tt-hardening", "fa-release-guard"]
+    "evidence": ["sw-tenant", "sw-auth", "pw-uploads", "tt-hardening", "fa-release-guard", "hm-audit-chain"]
   },
   {
     "id": "board",

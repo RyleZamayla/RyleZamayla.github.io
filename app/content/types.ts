@@ -65,7 +65,7 @@ export interface Project {
   /** A public website for the product, when it has one. */
   website?: { url: string; label: string; privacyUrl?: string };
   /** Where this project sits in the landing-page scene. */
-  sceneSpot: "monitor" | "laptop" | "phone" | "rack" | "board" | "tablet" | "notebook" | "clock" | "arrivals-sign" | "jar";
+  sceneSpot: "monitor" | "laptop" | "phone" | "rack" | "board" | "tablet" | "notebook" | "clock" | "arrivals-sign" | "jar" | "heartbeat";
 }
 
 export interface Skill {
