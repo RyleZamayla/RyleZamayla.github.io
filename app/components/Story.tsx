@@ -64,8 +64,8 @@ export function TitleScreen() {
           <p className="title__roles">{profile.tagline}</p>
           <ul className="title__stats" aria-label="At a glance">
             <li className="hstat hstat--mint">
-              <b>{profile.freelanceYears}</b>
-              <span>years freelancing</span>
+              <b>{profile.freelanceSince}</b>
+              <span>freelancing since</span>
             </li>
             <li className="hstat hstat--ember">
               <b>{projects.length}</b>
@@ -132,7 +132,7 @@ export function HubChapter() {
               across the company&rsquo;s operations and making routine work run noticeably smoother.
             </p>
             <p>
-              {profile.freelanceYears} years of freelancing taught me to build what I wish existed.{" "}
+              Freelancing since {profile.freelanceSince} taught me to build what I wish existed.{" "}
               <Link to="/projects/wais">WAIS</Link> keeps my money on my own phone, and{" "}
               <Link to="/projects/isbogi">ISBOGI</Link> is a live van-arrival pilot I built to test with real
               commuters.

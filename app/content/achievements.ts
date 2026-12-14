@@ -15,8 +15,8 @@ export const achievements: Achievement[] = [
   {
     "id": "freelance",
     "quest": "main",
-    "title": "5+ years as a freelance developer",
-    "detail": "Web and mobile software built for clients on a project basis.",
+    "title": "Freelance developer since 2021",
+    "detail": "Web and mobile software built for clients on a project basis, since December 2021.",
     "source": "My own account",
     "evidence": []
   },

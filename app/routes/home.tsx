@@ -7,7 +7,7 @@ import { useStoryPinning } from "../lib/story.ts";
 export function meta() {
   return pageMeta({
     title: `${profile.siteName}: developer portfolio`,
-    description: `${profile.tagline}. Freelance for ${profile.freelanceYears} years. Case studies of Laravel, Flutter, Node and integration work, each backed by its commit or build history.`,
+    description: `${profile.tagline}. Freelancing since ${profile.freelanceSince}. Case studies of Laravel, Flutter, Node and integration work, each backed by its commit or build history.`,
     path: "/",
   });
 }
