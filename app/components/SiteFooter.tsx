@@ -4,10 +4,11 @@ import { projects } from "../content/projects.ts";
 import { formatDate } from "../lib/format.ts";
 
 const explore = [
-  { to: "/#about", label: "About me" },
+  { to: "/#work", label: "Work" },
+  { to: "/#about", label: "About" },
   { to: "/projects", label: "All projects" },
-  { to: "/#skills", label: "Skill tree" },
-  { to: "/#quests", label: "Quest log" },
+  { to: "/#skills", label: "Skills" },
+  { to: "/#highlights", label: "Highlights" },
   { to: "/#contact", label: "Contact" },
 ];
 
@@ -101,10 +102,9 @@ export function SiteFooter() {
             © {year} {profile.name}
           </p>
           <p className="muted">
-            Last updated <time dateTime={__BUILD_DATE__}>{formatDate(__BUILD_DATE__)}</time>. Pixels drawn by hand in
-            SVG.
+            Last updated <time dateTime={__BUILD_DATE__}>{formatDate(__BUILD_DATE__)}</time>. Designed and built by hand.
           </p>
-          <p className="muted footer-hint">Psst: the old 1980s cheat code still works.</p>
+          <p className="footer-hint">Psst: the old 1980s cheat code still works on the home page.</p>
           <button
             type="button"
             className="to-top"
@@ -113,8 +113,7 @@ export function SiteFooter() {
               document.getElementById("main")?.focus({ preventScroll: true });
             }}
           >
-            <span className="to-top__arrow" aria-hidden="true" />
-            Back to top
+            Back to top ↑
           </button>
         </div>
       </div>

@@ -5,7 +5,7 @@ import { CountUp } from "./Reveal";
 import { ProductThumb } from "./ProductThumb";
 import { useReveal } from "../hooks/useReveal.ts";
 
-/** The featured project gets a large panel; the rest read as a level-select list. */
+/** The featured project gets a large panel; the rest read as a list. */
 export function FeaturedProject({ project }: { project: Project }) {
   const stat = project.stats[0];
   return (
@@ -19,7 +19,7 @@ export function FeaturedProject({ project }: { project: Project }) {
         </h3>
         <p>{project.tagline}</p>
         <p className="muted">{project.problem}</p>
-        <p>
+        <p className="actions">
           <Link viewTransition className="btn" to={`/projects/${project.slug}`}>
             Read the case study
           </Link>

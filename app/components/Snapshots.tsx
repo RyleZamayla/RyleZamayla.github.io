@@ -3,19 +3,6 @@ import { getSnapshots, isScreenshot } from "../content/snapshots.ts";
 import { useReveal } from "../hooks/useReveal.ts";
 import { Mockup } from "./Mockup";
 
-/** Small preview of a project's first snapshot, for project lists. Decorative. */
-export function SnapshotThumb({ slug }: { slug: string }) {
-  const first = getSnapshots(slug)[0];
-  if (!first) return null;
-  return (
-    <div className={`thumb thumb--${first.frame}`}>
-      <div className="thumb__inner">
-        <Mockup snapshot={first} size="thumb" />
-      </div>
-    </div>
-  );
-}
-
 /** Case-study gallery: every snapshot full-size, each captioned as an illustration. */
 export function SnapshotGallery({ project }: { project: Project }) {
   const shots = getSnapshots(project.slug);

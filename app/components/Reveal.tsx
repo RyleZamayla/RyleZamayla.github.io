@@ -2,39 +2,11 @@ import { useEffect, useRef, useState } from "react";
 import { useReveal } from "../hooks/useReveal.ts";
 import { motionIsOn } from "../lib/motion.ts";
 
-/** A section whose divider draws across, heading wipes in and content rises as it scrolls into view. */
-export function Band({
-  id,
-  alt = false,
-  labelledBy,
-  children,
-}: {
-  id: string;
-  alt?: boolean;
-  labelledBy: string;
-  children: React.ReactNode;
-}) {
-  const { ref, revealClass } = useReveal<HTMLElement>();
-  return (
-    <section ref={ref} id={id} className={`band${alt ? " band--alt" : ""} ${revealClass}`} aria-labelledby={labelledBy}>
-      <div className="wrap">{children}</div>
-    </section>
-  );
-}
-
-/** Generic wrapper: "rise" moves up into place, "wipe" reveals left to right. */
-export function Reveal({
-  variant = "rise",
-  className = "",
-  children,
-}: {
-  variant?: "rise" | "wipe";
-  className?: string;
-  children: React.ReactNode;
-}) {
+/** Generic wrapper: its content rises into place the first time it scrolls into view. */
+export function Reveal({ className = "", children }: { className?: string; children: React.ReactNode }) {
   const { ref, revealClass } = useReveal<HTMLDivElement>();
   return (
-    <div ref={ref} className={`reveal reveal--${variant} ${className} ${revealClass}`}>
+    <div ref={ref} className={`reveal ${className} ${revealClass}`}>
       {children}
     </div>
   );
@@ -74,7 +46,7 @@ export function CountUp({ value }: { value: string }) {
   );
 }
 
-/** A thin pixel bar along the top of the screen that fills as you scroll. */
+/** A hairline along the top of the screen that fills as you scroll. */
 export function ScrollProgress() {
   const bar = useRef<HTMLSpanElement>(null);
   useEffect(() => {
@@ -83,8 +55,7 @@ export function ScrollProgress() {
       frame = 0;
       const max = document.documentElement.scrollHeight - window.innerHeight;
       const ratio = max > 0 ? Math.min(1, window.scrollY / max) : 0;
-      // Snap to 2% steps so it moves like a pixel meter, not a smooth slider.
-      if (bar.current) bar.current.style.transform = `scaleX(${Math.round(ratio * 50) / 50})`;
+      if (bar.current) bar.current.style.transform = `scaleX(${ratio.toFixed(4)})`;
     }
     function onScroll() {
       if (!frame) frame = requestAnimationFrame(update);

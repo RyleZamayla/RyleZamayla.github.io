@@ -1,25 +1,25 @@
-import { useEffect, useRef, useState } from "react";
-import { Link, NavLink, useLocation } from "react-router";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Link, useLocation } from "react-router";
 import { profile } from "../content/profile.ts";
-import { chapters, useChapterSpy } from "../lib/story.ts";
+import { useSectionSpy, type Section } from "../lib/sections.ts";
 import { MotionToggle } from "./MotionToggle";
 
-const sections = [
+const links = [
+  { to: "/#work", label: "Work" },
   { to: "/#about", label: "About" },
   { to: "/#skills", label: "Skills" },
-  { to: "/#quests", label: "Quest log" },
+  { to: "/#highlights", label: "Highlights" },
   { to: "/#contact", label: "Contact" },
 ];
-
-type Chapter = (typeof chapters)[number];
 
 export function SiteHeader() {
   const header = useRef<HTMLElement>(null);
   const { pathname } = useLocation();
-  const [chapter, setChapter] = useState<Chapter | null>(null);
-  useChapterSpy(pathname === "/", setChapter);
+  const [section, setSection] = useState<Section | null>(null);
+  const onSection = useCallback((s: Section | null) => setSection(s), []);
+  useSectionSpy(pathname === "/", onSection);
 
-  // Tell the page how tall the sticky header is so anchor links land below it.
+  // Tell the page how tall the floating header is so anchor links land below it.
   useEffect(() => {
     const el = header.current;
     if (!el) return;
@@ -30,7 +30,8 @@ export function SiteHeader() {
     return () => ro.disconnect();
   }, []);
 
-  const here = chapter?.nav ?? null;
+  // On a project page, "Work" is where you are.
+  const here = pathname.startsWith("/projects") ? "/#work" : (section?.nav ?? null);
   return (
     <header ref={header} className="site-header">
       <div className="wrap site-header__inner">
@@ -42,12 +43,7 @@ export function SiteHeader() {
         </Link>
         <nav aria-label="Main">
           <ul className="nav">
-            <li>
-              <NavLink to="/projects" end={false} viewTransition className={here === "/projects" ? "is-here" : undefined}>
-                Projects
-              </NavLink>
-            </li>
-            {sections.map((s) => (
+            {links.map((s) => (
               <li key={s.to}>
                 <Link to={s.to} className={here === s.to ? "is-here" : undefined} aria-current={here === s.to ? "location" : undefined}>
                   {s.label}
@@ -56,10 +52,12 @@ export function SiteHeader() {
             ))}
           </ul>
         </nav>
-        <p className="hud-chapter" aria-hidden="true">
-          {chapter && chapter.id !== "start" ? chapter.label : ""}
-        </p>
-        <MotionToggle />
+        <div className="site-header__end">
+          <MotionToggle />
+          <a className="btn btn--sm" href={profile.resume.href} download>
+            Resume
+          </a>
+        </div>
       </div>
     </header>
   );

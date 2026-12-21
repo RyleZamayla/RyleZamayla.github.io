@@ -12,6 +12,7 @@ export function MotionToggle() {
       type="button"
       className="motion-toggle"
       aria-pressed={!on}
+      title={on ? "Pause animations" : "Play animations"}
       onClick={() => {
         setMotion(!on);
         setOn(!on);

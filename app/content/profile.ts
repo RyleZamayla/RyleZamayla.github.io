@@ -24,12 +24,12 @@ export const profile = {
     height: 800,
     alt: "Portrait of Joshua Ryle Zamayla Bracho (AI-generated)",
   },
-  /** The character card in the hub. Everything here is in Ryle's own words. */
+  /** Quick facts on the home page. Everything here is in Ryle's own words. */
   character: [
-    { label: "Class", value: "Systems Integrator" },
-    { label: "Base", value: "Cagayan de Oro" },
-    { label: "Freelance", value: "Since Dec 2021" },
-    { label: "Side skill", value: "Motorcycle teardown and engine builds + PC setups & configurations" },
+    { label: "Role", value: "Systems Integrator" },
+    { label: "Based in", value: "Cagayan de Oro" },
+    { label: "Freelancing", value: "Since Dec 2021" },
+    { label: "Hands-on", value: "Motorcycle teardown and engine builds + PC setups & configurations" },
     { label: "Sports", value: "Badminton, pickleball, table tennis, chess" },
     { label: "Status", value: "Defying the odds of my torn ACL and meniscus, accompanied by mild scoliosis" },
   ],

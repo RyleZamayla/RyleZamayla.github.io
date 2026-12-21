@@ -6,9 +6,9 @@ import { achievements } from "../app/content/achievements.ts";
 import { profile } from "../app/content/profile.ts";
 import { existsSync } from "node:fs";
 import { snapshots, thumbs } from "../app/content/snapshots.ts";
-import { chapters } from "../app/lib/story.ts";
+import { sections } from "../app/lib/sections.ts";
 import { H, W, graphBranches, graphEdges, graphNodes, shortestPath } from "../app/lib/skillGraph.ts";
-import { RARITY_XP, loot, rarityOf } from "../app/lib/loot.ts";
+import { evidenceOf, highlights } from "../app/lib/highlights.ts";
 
 const milestoneIds = new Set<string>();
 for (const { milestone } of allMilestones()) milestoneIds.add(milestone.id);
@@ -102,10 +102,10 @@ test("every screenshot a snapshot or tile points at exists", () => {
     for (const s of shots) if (s.image) assert.ok(existsSync(`public${s.image.src}`), `${s.id}: ${s.image.src} missing`);
 });
 
-test("story chapters have unique ids and the header nav points at real places", () => {
-  const ids = chapters.map((c) => c.id);
+test("home sections have unique ids and the header nav points at real places", () => {
+  const ids = sections.map((c) => c.id);
   assert.equal(new Set(ids).size, ids.length);
-  for (const c of chapters) if (c.nav) assert.match(c.nav, /^\/(#[a-z-]+)?[a-z/]*$/, `${c.id} nav`);
+  for (const c of sections) if (c.nav) assert.equal(c.nav, `/#${c.id}`, `${c.id} nav`);
 });
 
 test("every milestone in the case studies backs at least one skill", () => {
@@ -142,14 +142,13 @@ test("skill web labels never overlap and stay on the canvas", () => {
     }
 });
 
-test("loot rarity comes from evidence, and every quest has what it needs", () => {
-  assert.equal(loot.length, achievements.length);
-  for (const l of loot) {
-    assert.equal(l.rarity, rarityOf(l.achievement));
-    assert.equal(l.xp, RARITY_XP[l.rarity]);
-    assert.equal(l.proof.length, l.achievement.evidence.length, `${l.achievement.id} lost some proof`);
-    if (l.rarity === "legendary") assert.ok(l.achievement.evidence.length >= 4);
-    if (l.rarity === "common") assert.equal(l.achievement.evidence.length, 0);
+test("highlight strength comes from evidence, and every highlight keeps its proof", () => {
+  assert.equal(highlights.length, achievements.length);
+  for (const h of highlights) {
+    assert.equal(h.evidence, evidenceOf(h.achievement));
+    assert.equal(h.proof.length, h.achievement.evidence.length, `${h.achievement.id} lost some proof`);
+    if (h.evidence === "strong") assert.ok(h.achievement.evidence.length >= 4);
+    if (h.evidence === "self") assert.equal(h.achievement.evidence.length, 0);
   }
   const ids = achievements.map((a) => a.id);
   assert.equal(new Set(ids).size, ids.length, "achievement ids must be unique");
