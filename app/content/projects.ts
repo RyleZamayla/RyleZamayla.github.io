@@ -331,7 +331,6 @@ export const projects: Project[] = [
       }
     ],
     "sourceNote": "Personal project. Source code is private for now. The website and privacy policy are public.",
-    "sceneSpot": "jar",
     "outcome": "Ships as a real product: widgets, a prepared Excel workbook, a public website and a privacy policy.",
     "website": {
       "url": "https://wais.rlx-dev.com/",
@@ -575,7 +574,6 @@ export const projects: Project[] = [
       }
     ],
     "sourceNote": "Personal project. The source will be linked here once it is under version control with personal paths removed.",
-    "sceneSpot": "monitor",
     "outcome": "Monthly time logging cut from 2–3 days to 3–4 hours (my estimate)."
   },
   {
@@ -727,7 +725,6 @@ export const projects: Project[] = [
       }
     ],
     "sourceNote": "Personal project. Source code is private for now.",
-    "sceneSpot": "notebook",
     "outcome": "Built from first screen to a full security pass in 12 days."
   },
   {
@@ -825,7 +822,6 @@ export const projects: Project[] = [
       }
     ],
     "sourceNote": "Personal project. Source code is private for now.",
-    "sceneSpot": "clock",
     "outcome": "Repeatable task setup, tested from day one."
   },
   {
@@ -951,7 +947,6 @@ export const projects: Project[] = [
       }
     ],
     "sourceNote": "Personal research project. All vehicle data is simulated and three of the four routes are invented test routes. Source code is private for now.",
-    "sceneSpot": "arrivals-sign",
     "outcome": "A working pilot with a facilitator panel for repeatable user testing."
   },
   {
@@ -1126,7 +1121,6 @@ export const projects: Project[] = [
       }
     ],
     "sourceNote": "Private company codebase. No code or screenshots are shown; descriptions are written from commit history, and the illustrations use invented data.",
-    "sceneSpot": "heartbeat",
     "outcome": "Five systems watched from one screen, each checked every minute."
   },
   {
@@ -1256,7 +1250,6 @@ export const projects: Project[] = [
       }
     ],
     "sourceNote": "Private company codebase. No code or screenshots are shown; descriptions are written from commit history.",
-    "sceneSpot": "rack",
     "outcome": "Now used across company operations, making routine work run more smoothly."
   },
   {
@@ -1389,7 +1382,6 @@ export const projects: Project[] = [
       }
     ],
     "sourceNote": "Private company codebase. No code or screenshots are shown; descriptions are written from commit history.",
-    "sceneSpot": "phone",
     "outcome": "Found a data-format bug and rebuilt sync to be reliable."
   },
   {
@@ -1494,7 +1486,6 @@ export const projects: Project[] = [
       }
     ],
     "sourceNote": "Private company codebase. No code or screenshots are shown; descriptions are written from commit history.",
-    "sceneSpot": "tablet",
     "outcome": "Built from scratch in two months."
   },
   {
@@ -1588,7 +1579,6 @@ export const projects: Project[] = [
       }
     ],
     "sourceNote": "Private company codebase. No code or screenshots are shown; descriptions are written from commit history.",
-    "sceneSpot": "board",
     "outcome": "Sign-in, permissions and audit trail in place in the first week."
   },
   {
@@ -1664,7 +1654,6 @@ export const projects: Project[] = [
       }
     ],
     "sourceNote": "Private company codebase. No code or screenshots are shown; descriptions are written from commit history.",
-    "sceneSpot": "laptop",
     "outcome": "Hardened in one day: access control, audit trail, safe uploads and tests."
   }
 ];
