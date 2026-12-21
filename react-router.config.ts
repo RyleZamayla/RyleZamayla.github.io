@@ -9,6 +9,7 @@ export default {
     return [
       "/",
       "/projects",
+      "/resume",
       ...projects.map((p) => `/projects/${p.slug}`),
       // Short links printed on the resumes.
       ...allMilestones().map(({ milestone }) => `/r/${milestone.id}`),

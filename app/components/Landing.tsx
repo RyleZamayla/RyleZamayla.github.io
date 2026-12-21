@@ -89,12 +89,13 @@ export function Hero() {
             <a className="btn" href="#work">
               View my work
             </a>
-            <a className="btn btn--quiet" href={profile.resume.href} download>
+            <Link className="btn btn--quiet" viewTransition to={profile.resume.href}>
               <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M8 2v8m0 0 3-3m-3 3L5 7M3 13h10" />
+                <path d="M4 2h5l3 3v9H4z" />
+                <path d="M9 2v3h3M6 8.5h4M6 11h4" />
               </svg>
               Resume
-            </a>
+            </Link>
           </p>
         </div>
 
@@ -177,9 +178,9 @@ export function About() {
             <a href={profile.links.github} rel="me">
               GitHub
             </a>
-            <a href={profile.resume.href} download>
+            <Link viewTransition to={profile.resume.href}>
               Resume
-            </a>
+            </Link>
           </p>
         </article>
 

@@ -54,9 +54,9 @@ export function SiteHeader() {
         </nav>
         <div className="site-header__end">
           <MotionToggle />
-          <a className="btn btn--sm" href={profile.resume.href} download>
+          <Link className="btn btn--sm" viewTransition to={profile.resume.href}>
             Resume
-          </a>
+          </Link>
         </div>
       </div>
     </header>

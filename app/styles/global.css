@@ -1292,3 +1292,38 @@ html.motion-on .phase.reveal-armed .milestone {
     font-size: 0.76rem;
   }
 }
+
+/* ---------- Resume page ---------- */
+.resumes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.resumes__card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 28px;
+}
+.resumes__card h2 {
+  margin: 0;
+  font-size: var(--step-2);
+  line-height: 1.25;
+}
+.resumes__card p {
+  margin: 0;
+  color: var(--text-2);
+  line-height: 1.6;
+}
+.resumes__card .actions {
+  margin-top: auto;
+  padding-top: 8px;
+}
+.resumes__note {
+  margin: 28px 0 0;
+  color: var(--text-3);
+  font-size: var(--step--1);
+}

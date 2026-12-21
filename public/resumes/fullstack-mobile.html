@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Joshua Ryle Zamayla Bracho – Full-Stack &amp; Mobile Software Engineer – Resume</title>
+<style>/* One-page A4 resume. Single column, no tables, no images, no icons:
+   applicant tracking systems read it top to bottom as plain text.
+   On screen it shows as a page on a desk with a small toolbar; in print and
+   in the PDF only the page itself is shown. */
+@page { size: A4; margin: 11mm 15mm; }
+* { box-sizing: border-box; }
+:root {
+  --ink: #16202b;
+  --muted: #4b5563; /* 7.6:1 on white */
+  --faint: #6b7280; /* 4.8:1 on white */
+  --accent: #1d4e89; /* 8.0:1 on white */
+  --tint: #f1f5fa;
+  --hair: #cbd5e1;
+}
+body {
+  margin: 0;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 9.6pt;
+  line-height: 1.32;
+  color: var(--ink);
+}
+a { color: var(--accent); text-decoration: none; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+
+/* Header: left-aligned name block with an accent rule underneath. */
+.masthead { padding-bottom: 4pt; margin-bottom: 0; border-bottom: 1.6pt solid var(--accent); }
+h1 { font-size: 21pt; line-height: 1.1; margin: 0; font-weight: 800; letter-spacing: -0.3pt; }
+h1 .alias { font-weight: 400; font-size: 11pt; letter-spacing: 0; color: var(--faint); }
+.title {
+  margin: 2pt 0 3pt;
+  font-size: 9.6pt;
+  font-weight: 700;
+  letter-spacing: 0.3pt;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.contact { margin: 0; color: var(--muted); }
+.contact .sep { color: var(--hair); }
+.ci, .nw { white-space: nowrap; }
+
+/* Section headings: small spaced capitals, then a hairline to the edge. */
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 6pt;
+  margin: 6pt 0 2.5pt;
+  font-size: 9pt;
+  font-weight: 800;
+  letter-spacing: 0.4pt;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+h2::after { content: ""; flex: 1; border-top: 0.6pt solid var(--hair); }
+section > p { margin: 0; }
+
+/* Job line: company, role and dates together on the left. */
+.job {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 6pt;
+  margin: 3.5pt 0 0;
+  font-size: 9.8pt;
+}
+.org { font-weight: 700; }
+.role { font-weight: 400; font-style: italic; color: var(--muted); }
+.role::before { content: "· "; font-style: normal; color: var(--hair); }
+.when {
+  font-size: 8.4pt;
+  font-weight: 600;
+  letter-spacing: 0.3pt;
+  color: var(--faint);
+  white-space: nowrap;
+}
+.when::before { content: "| "; color: var(--hair); font-weight: 400; }
+
+/* Bullets: small accent dots. Drawn in the text flow, never positioned:
+   positioned boxes are written to the PDF after everything else, which
+   scrambles the reading order for applicant tracking systems. */
+ul { margin: 1.2pt 0 0; padding: 0 0 0 10pt; list-style: none; }
+li { margin-bottom: 1.3pt; }
+li::before {
+  content: "";
+  display: inline-block;
+  width: 3.2pt;
+  height: 3.2pt;
+  margin: 0 4.4pt 0.12em -7.6pt;
+  border-radius: 50%;
+  background: var(--accent);
+  vertical-align: middle;
+}
+
+/* Track feature section; the "list" style is one tight line per item. */
+.feature--list li { margin-bottom: 0.6pt; }
+.em { color: var(--faint); }
+
+/* Core stack: a tinted callout. */
+.stack {
+  margin: 4pt 0 0;
+  padding: 2.5pt 6pt;
+  background: var(--tint);
+  border-left: 2pt solid var(--accent);
+  border-radius: 0 3pt 3pt 0;
+}
+
+/* Skills: group label in its own column so the lists line up. */
+/* One grid for all groups: the label column is as wide as this version's longest label. */
+.skills { display: grid; grid-template-columns: max-content 1fr; column-gap: 6pt; row-gap: 1.4pt; }
+.skill { display: contents; }
+.skill b { white-space: nowrap; }
+.skill b { font-weight: 700; color: var(--ink); }
+.school { margin: 0; font-style: italic; color: var(--muted); }
+
+/* Case-study link: a quiet code after each bullet (e.g. "↗ fo-mcp"). Grey and
+   small so it never competes with the text; the key line under the summary
+   says where codes go, so it still works on paper. #6b6b6b is 5.3:1 on white. */
+a.cs {
+  margin-left: 2pt;
+  font-size: 7.4pt;
+  color: #6b6b6b;
+  white-space: nowrap;
+  letter-spacing: 0.1pt;
+}
+a.cs::before { content: "\2197\00a0"; } /* north-east arrow, decorative */
+
+.lead { color: var(--ink); }
+.stack { margin: 2pt 0 0; }
+.dot { color: #9aa3af; }
+.key { margin: 1pt 0 0; font-size: 7.6pt; color: #6b6b6b; }
+
+/* ---------- Screen only: the online reader ----------
+   A dark desk in the site's colours, a sticky bar with a version switcher, and
+   the page scaled up so it reads comfortably. Print and the PDFs never see any
+   of this: the bar is hidden and the sheet prints at its real size. */
+.reader-bar, .skip { display: none; }
+@media screen {
+  html { background: #07080f; }
+  body {
+    min-height: 100vh;
+    padding: 0 0 56px;
+    background:
+      radial-gradient(900px 500px at 12% -10%, rgb(155 140 255 / 0.16), transparent 60%),
+      radial-gradient(800px 500px at 95% 10%, rgb(116 228 192 / 0.10), transparent 60%),
+      #07080f;
+  }
+  .skip {
+    display: block;
+    position: absolute;
+    left: 12px;
+    top: -60px;
+    z-index: 20;
+    padding: 8px 14px;
+    border-radius: 8px;
+    background: #eef0f8;
+    color: #07080f;
+    font: 600 14px/1 system-ui, sans-serif;
+  }
+  .skip:focus { top: 12px; }
+
+  .reader-bar {
+    display: block;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    padding: 12px 16px;
+    background: rgb(7 8 15 / 0.72);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    backdrop-filter: blur(16px) saturate(150%);
+    border-bottom: 1px solid rgb(255 255 255 / 0.08);
+    font: 500 14px/1.2 "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .reader-bar__inner {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+  .brand { display: inline-flex; align-items: center; gap: 10px; color: #eef0f8; flex: none; }
+  .brand__badge {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    font: 700 12px/1 system-ui, sans-serif;
+    color: #fff;
+    background: linear-gradient(135deg, #9b8cff, #5b6cff);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3);
+  }
+  .brand__text { font-weight: 650; }
+  .brand__sub { font-weight: 400; color: #b9bdd4; }
+
+  .versions {
+    display: flex;
+    gap: 4px;
+    margin: 0 auto;
+    padding: 4px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.05);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .versions a {
+    padding: 8px 14px;
+    border-radius: 999px;
+    color: #b9bdd4;
+    white-space: nowrap;
+    transition: background 0.2s, color 0.2s;
+  }
+  .versions a:hover { color: #eef0f8; background: rgb(255 255 255 / 0.06); }
+  .versions a[aria-current="page"] { color: #04140f; background: #74e4c0; font-weight: 600; }
+
+  .reader-actions { display: flex; gap: 8px; flex: none; }
+  .rbtn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 999px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    color: #eef0f8;
+    background: rgb(255 255 255 / 0.07);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.2);
+  }
+  .rbtn:hover { background: rgb(255 255 255 / 0.12); }
+  .rbtn--exit { gap: 6px; padding: 0 14px 0 10px; flex: none; }
+  .rbtn--exit svg { flex: none; }
+  .rbtn--primary { color: #04140f; background: linear-gradient(180deg, #9ff0d6, #74e4c0); box-shadow: none; }
+  .rbtn--primary:hover { background: #74e4c0; }
+  .reader-bar a:focus-visible, .reader-bar button:focus-visible { outline: 2px solid #74e4c0; outline-offset: 2px; }
+
+  .sheet {
+    max-width: 210mm;
+    margin: 32px auto 0;
+    padding: 11mm 15mm;
+    background: #fff;
+    border-radius: 4px;
+    box-shadow: 0 30px 80px -30px rgb(0 0 0 / 0.8), 0 0 0 1px rgb(255 255 255 / 0.06);
+  }
+  .sheet:focus { outline: none; }
+  a.cs:hover { color: var(--accent); text-decoration: underline; }
+}
+/* Big screens: same page, scaled up so 9.6pt type reads like a normal web page. */
+@media screen and (min-width: 1100px) {
+  .sheet { zoom: 1.18; margin-top: 28px; }
+}
+@media screen and (min-width: 1500px) {
+  .sheet { zoom: 1.3; }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .sheet { animation: rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+}
+@media screen and (max-width: 860px) {
+  .reader-bar__inner { flex-wrap: wrap; justify-content: space-between; }
+  .versions { order: 3; flex-basis: 100%; min-width: 0; margin: 0; }
+  .brand__sub { display: none; }
+  .rbtn__label { display: none; }
+  .rbtn--exit { padding: 0 11px; }
+}
+@media screen and (max-width: 640px) {
+  .sheet { margin: 16px 10px 0; padding: 22px 18px; font-size: 10.5pt; overflow-wrap: anywhere; }
+  .ci, .when { white-space: normal; }
+  .reader-bar { padding: 10px 12px; }
+  .brand__text { display: none; }
+  .reader-bar__inner { gap: 10px; }
+  .reader-actions { margin-left: auto; }
+  .versions { position: relative; }
+  .job { flex-direction: column; gap: 0; }
+}
+@media print {
+  .reader-bar, .skip { display: none !important; }
+}
+</style></head>
+<body>
+<a class="skip" href="#resume">Skip to the resume</a>
+<div class="reader-bar">
+<div class="reader-bar__inner">
+<a class="rbtn rbtn--exit" id="exit" href="https://rlx-dev.com/resume" aria-label="Close the reader (Esc)" title="Close the reader (Esc)"><svg viewBox="0 0 16 16" aria-hidden="true" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg><span class="rbtn__label">Back</span></a>
+<a class="brand" href="https://rlx-dev.com/resume" title="All resume versions"><span class="brand__badge" aria-hidden="true">RZ</span><span class="brand__text">Resume<span class="brand__sub"> · Ryle Zamayla</span></span></a>
+<nav class="versions" aria-label="Resume versions">
+<a href="systems-integrator.html">Systems Integrator</a>
+<a href="ai-implementation.html">AI Implementation</a>
+<a href="fullstack-mobile.html" aria-current="page">Full-Stack &amp; Mobile</a>
+</nav>
+<div class="reader-actions">
+<button type="button" class="rbtn" onclick="window.print()">Print</button>
+<a class="rbtn rbtn--primary" href="Bracho_Joshua_Ryle_Resume_fullstack-mobile.pdf" download>Download PDF</a>
+</div>
+</div>
+</div>
+<main class="sheet" id="resume" tabindex="-1">
+<header class="masthead">
+<h1>Joshua Ryle Zamayla Bracho <span class="alias">(Ryle Zamayla)</span></h1>
+<p class="title">Full-Stack &amp; Mobile Software Engineer</p>
+<p class="contact"><span class="ci"><a href="mailto:joshuaryle4107@gmail.com">joshuaryle4107@gmail.com</a></span><span class="sep"> | </span><span class="ci">(+63) 952 398 3799</span><span class="sep"> | </span><span class="ci">Cagayan de Oro, Philippines</span><span class="sep"> | </span><span class="ci"><a href="https://rlx-dev.com">rlx-dev.com</a></span></p>
+</header>
+<section><h2>Summary</h2><p><span class="nw">Full-stack</span> and mobile engineer who owns features from database to phone: Laravel and Vue platforms, <span class="nw">offline-first</span> Flutter apps, and the security work (SSO, audit trails, tenant isolation) that lets them run in production. Building software since December 2021.</p>
+<p class="stack"><b>Core stack:</b> Laravel<span class="dot"> · </span>Livewire<span class="dot"> · </span>Filament<span class="dot"> · </span>Vue 3<span class="dot"> · </span>Flutter<span class="dot"> · </span>Drift / SQLite<span class="dot"> · </span>GitHub Actions</p>
+<p class="key">↗ codes open the case study at rlx-dev.com/r/&lt;code&gt;</p></section>
+<section><h2>Products Shipped</h2>
+<ul class="feature"><li><b class="lead">WAIS (Flutter, Riverpod, Drift, Kotlin, SwiftUI).</b> Offline money app with native home screen widgets and 58 test files; widget update cut from 61 ms to 2 ms on 10,000 entries. <a class="cs" href="https://rlx-dev.com/projects/wais#ws-fast" aria-label="Case study: WAIS, One-pass history for 10,000 entries (rlx-dev.com/r/ws-fast)" title="Case study: WAIS, One-pass history for 10,000 entries">ws-fast</a></li><li><b class="lead">SwelTrack (Laravel, Livewire, Alpine.js).</b> <span class="nw">Multi-tenant</span> HR and payroll for Philippine rules (SSS, PhilHealth, <span class="nw">Pag-IBIG</span>, BIR): tested premium rules, <span class="nw">per-company</span> isolation, <span class="nw">duplicate-run</span> protection. <a class="cs" href="https://rlx-dev.com/projects/sweltrack#sw-tenant" aria-label="Case study: SwelTrack, Tenant isolation and duplicate-run protection (rlx-dev.com/r/sw-tenant)" title="Case study: SwelTrack, Tenant isolation and duplicate-run protection">sw-tenant</a></li><li><b class="lead">Gitsheet (Python, JavaScript).</b> <span class="nw">Zero-dependency</span> local web app that turns git history into NetSuite timesheets; monthly logging cut from 2–3 days to 3–4 hours (my estimate). <a class="cs" href="https://rlx-dev.com/projects/time-tracker#tt-engine" aria-label="Case study: Gitsheet, Commit engine and sync state (rlx-dev.com/r/tt-engine)" title="Case study: Gitsheet, Commit engine and sync state">tt-engine</a></li></ul>
+</section>
+<section><h2>Experience</h2>
+<h3 class="job"><span class="org">Engagis Inc.</span><span class="role">Systems Support &amp; Integration Analyst</span><span class="when">Sep 2025 – Present</span></h3>
+<ul><li><b class="lead">Operations platform.</b> Develop the Laravel / Livewire platform behind tickets, deployments and bookings: a technician tracking API, retrying OneDrive uploads and <span class="nw">sign-off</span> PDFs rendered once. <a class="cs" href="https://rlx-dev.com/projects/field-operations-platform#fo-tracking-api" aria-label="Case study: Field Operations &amp; Support Platform, Technician tracking API (rlx-dev.com/r/fo-tracking-api)" title="Case study: Field Operations &amp; Support Platform, Technician tracking API">fo-tracking-api</a></li><li><b class="lead">Offline-first mobile.</b> Rebuilt Flutter / Drift sync after finding a <span class="nw">data-format</span> drift: an ordered queue instead of polling, a circuit breaker and a <span class="nw">release-build</span> guard. <a class="cs" href="https://rlx-dev.com/projects/field-technician-app#fa-queue" aria-label="Case study: Field Technician Mobile App, Queued sync instead of polling (rlx-dev.com/r/fa-queue)" title="Case study: Field Technician Mobile App, Queued sync instead of polling">fa-queue</a></li><li><b class="lead">Tamper-evident audit.</b> Designed a shared audit standard for five systems: <span class="nw">hash-chained</span> records checked daily, so any altered, removed or inserted row raises a critical alert. <a class="cs" href="https://rlx-dev.com/projects/systems-health-monitor#hm-audit-chain" aria-label="Case study: Systems Health Monitor, Tamper-evident audit records (rlx-dev.com/r/hm-audit-chain)" title="Case study: Systems Health Monitor, Tamper-evident audit records">hm-audit-chain</a></li><li><b class="lead">Client portal.</b> Built a Laravel / Filament portal from scratch: <span class="nw">two-factor</span> accounts, ticket tracking and <span class="nw">sign-off</span> downloads, linked to the operations platform. <a class="cs" href="https://rlx-dev.com/projects/client-service-portal#cp-mfa" aria-label="Case study: Client Service Portal, User administration with two-factor sign-in (rlx-dev.com/r/cp-mfa)" title="Case study: Client Service Portal, User administration with two-factor sign-in">cp-mfa</a></li><li><b class="lead">Real-time collaboration.</b> Built live edit locks and presence for a shared Laravel / Vue planning board, and fixed a <span class="nw">lock-contention</span> bug that blocked other zones. <a class="cs" href="https://rlx-dev.com/projects/floor-planning-board#fb-locks" aria-label="Case study: Production Floor Planning Board, Lock contention fix (rlx-dev.com/r/fb-locks)" title="Case study: Production Floor Planning Board, Lock contention fix">fb-locks</a></li><li><b class="lead">Security hardening.</b> Added <span class="nw">permission-based</span> access, an audit trail, unguessable file uploads and fast SQLite tests in GitHub Actions to a Laravel / Livewire procurement app. <a class="cs" href="https://rlx-dev.com/projects/procurement-workflow#pw-access" aria-label="Case study: Procurement Pricing Workflow, Permission-based access control (rlx-dev.com/r/pw-access)" title="Case study: Procurement Pricing Workflow, Permission-based access control">pw-access</a></li></ul>
+<h3 class="job"><span class="org">Cerebro Diagnostic System</span><span class="role">Mid Level Developer</span><span class="when">Aug 2024 – Aug 2025</span></h3><ul><li>Refactored legacy code, ran unit and functional testing and mentored OJT trainees; managed MySQL, SQL Server and Interbase integration.</li></ul>
+<h3 class="job"><span class="org">USTP Cagayan de Oro</span><span class="role">IT Instructor</span><span class="when">Aug 2024 – Jun 2025</span></h3><ul><li>Taught Systems Integration &amp; Architecture, Web Systems and Programming 1.</li></ul>
+<h3 class="job"><span class="org">Freelance</span><span class="role">Web &amp; Mobile Developer</span><span class="when">Dec 2021 – Present</span></h3>
+<ul><li>Web and mobile software for clients on a project basis, plus the products above.</li></ul>
+</section>
+<section><h2>Skills</h2>
+<div class="skills">
+<p class="skill"><b>Languages:</b> <span>PHP<span class="dot"> · </span>Dart<span class="dot"> · </span>Python<span class="dot"> · </span>JavaScript<span class="dot"> · </span>TypeScript<span class="dot"> · </span>Kotlin<span class="dot"> · </span>SwiftUI<span class="dot"> · </span>SQL<span class="dot"> · </span>Bash<span class="dot"> · </span>PowerShell</span></p>
+<p class="skill"><b>Backend:</b> <span>Laravel<span class="dot"> · </span>Livewire<span class="dot"> · </span>Filament<span class="dot"> · </span>Node.js<span class="dot"> · </span>Payroll &amp; business rules<span class="dot"> · </span>Real-time collaboration</span></p>
+<p class="skill"><b>Mobile:</b> <span>Flutter<span class="dot"> · </span>Offline-first sync<span class="dot"> · </span>SQLite / local-first data<span class="dot"> · </span>Push notifications<span class="dot"> · </span>Biometric &amp; passcode lock</span></p>
+<p class="skill"><b>Front end:</b> <span>Vue 3<span class="dot"> · </span>Dependency-free JavaScript UI<span class="dot"> · </span>Charts &amp; Excel export<span class="dot"> · </span>Dark / light theming</span></p>
+<p class="skill"><b>Quality &amp; security:</b> <span>Automated testing<span class="dot"> · </span>Concurrency &amp; locking<span class="dot"> · </span>Security hardening<span class="dot"> · </span>Access control &amp; audit trails<span class="dot"> · </span>Entra ID single sign-on</span></p>
+</div>
+</section>
+<section><h2>Education &amp; Certifications</h2>
+<h3 class="job"><span class="org">BS Information Technology, Information Systems (Cum Laude)</span><span class="when">2020 – 2024</span></h3>
+<p class="school">University of Science and Technology of Southern Philippines</p>
+<p>Certifications: TOPCIT Level 2 · Google I/O Extended 2024</p>
+</section>
+</main>
+<script>
+// Centre the current version in the tab strip without scrolling the page itself.
+(() => {
+  const strip = document.querySelector(".versions");
+  const tab = strip?.querySelector("[aria-current]");
+  if (tab) strip.scrollLeft = tab.offsetLeft - (strip.clientWidth - tab.offsetWidth) / 2;
+})();
+// Leaving the reader. Switching versions replaces the current page instead of
+// adding to history, so Back always leaves in one step. Where the visitor came
+// from is remembered for the tab: if it was a page on this site, Back returns
+// there (keeping its scroll position); otherwise it goes to the resume page.
+(() => {
+  const KEY = "resume-reader-from-site";
+  const exit = document.getElementById("exit");
+  // Served from a site (live or local preview): stay on that site.
+  if (location.protocol.startsWith("http")) exit.href = new URL("/resume", location.origin).href;
+  // Plain string checks: this script sits inside a template literal, which eats regex backslashes.
+  const isReader = (u) => {
+    const path = new URL(u).pathname;
+    return path.includes("/resumes/") && path.endsWith(".html");
+  };
+  let from = null;
+  try { from = document.referrer ? new URL(document.referrer) : null; } catch {}
+  if (!from || !isReader(from.href)) {
+    // Entered the reader just now: note whether it was from this site.
+    sessionStorage.setItem(KEY, from && from.origin === location.origin ? "1" : "0");
+  }
+  const cameFromSite = sessionStorage.getItem(KEY) === "1";
+
+  for (const tab of document.querySelectorAll(".versions a")) {
+    tab.addEventListener("click", (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; // new tab/window: leave alone
+      e.preventDefault();
+      location.replace(tab.href);
+    });
+  }
+
+  const close = (e) => {
+    e?.preventDefault();
+    if (cameFromSite) history.back();
+    else location.href = exit.href;
+  };
+  exit.addEventListener("click", close);
+  addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !e.defaultPrevented) close(e);
+  });
+})();
+</script>
+</body></html>

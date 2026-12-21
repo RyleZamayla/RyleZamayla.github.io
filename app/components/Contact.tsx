@@ -36,7 +36,7 @@ export function Contact() {
           Have something that needs building?
         </h2>
         <p className="lede reveal-item" style={{ "--i": 2 } as React.CSSProperties}>
-          If something here looks like what you need, let&rsquo;s talk. The one-page resume is the short version.
+          If something here looks like what you need, let&rsquo;s talk. Each one-page resume is the short version.
         </p>
         <p className="actions reveal-item" style={{ "--i": 3 } as React.CSSProperties}>
           <button type="button" className="btn" onClick={copyEmail}>
@@ -46,9 +46,9 @@ export function Contact() {
             </svg>
             {status.kind === "copied" ? "Email copied" : "Copy my email"}
           </button>
-          <a className="btn btn--quiet" href={profile.resume.href} download>
-            Download resume
-          </a>
+          <Link className="btn btn--quiet" viewTransition to={profile.resume.href}>
+            Resumes
+          </Link>
           <Link className="btn btn--quiet" viewTransition to="/projects">
             All projects
           </Link>

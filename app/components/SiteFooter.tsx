@@ -85,9 +85,9 @@ export function SiteFooter() {
               <Link to="/#contact">Email me</Link>
             </li>
             <li>
-              <a href={profile.resume.href} download>
+              <Link viewTransition to={profile.resume.href}>
                 {profile.resume.label}
-              </a>
+              </Link>
             </li>
             <li>
               <a href={`${profile.links.github}/RyleZamayla.github.io`}>Source for this site</a>

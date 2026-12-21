@@ -16,8 +16,8 @@ export const profile = {
   },
   /** When Ryle started freelancing (December 2021), as shown on the site. */
   freelanceSince: "2021",
-  /** One-page resume, served from public/. */
-  resume: { href: "/Bracho_Joshua_Ryle_Resume.pdf", label: "Resume (PDF)" },
+  /** The resume page: four one-page versions (see app/content/resumes.ts). */
+  resume: { href: "/resume", label: "Resume" },
   avatar: {
     src: "/profile.webp",
     width: 640,

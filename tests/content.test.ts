@@ -4,6 +4,7 @@ import { projects, allMilestones } from "../app/content/projects.ts";
 import { skills, skillGroups, secretSkills, MAX_LEVEL } from "../app/content/skills.ts";
 import { achievements } from "../app/content/achievements.ts";
 import { profile } from "../app/content/profile.ts";
+import { resumeFiles, resumeVersions } from "../app/content/resumes.ts";
 import { existsSync } from "node:fs";
 import { snapshots, thumbs } from "../app/content/snapshots.ts";
 import { sections } from "../app/lib/sections.ts";
@@ -87,9 +88,16 @@ test("every project has a product tile whose devices exist", () => {
   for (const key of Object.keys(thumbs)) assert.ok(projects.some((p) => p.slug === key), `tile for unknown project ${key}`);
 });
 
-test("the resume is published and linked from the profile", () => {
-  assert.match(profile.resume.href, /^\/[\w.-]+\.pdf$/);
-  assert.ok(existsSync(`public${profile.resume.href}`), "resume PDF missing from public/");
+test("every resume version is published and linked from the profile", () => {
+  assert.equal(profile.resume.href, "/resume");
+  assert.equal(new Set(resumeVersions.map((v) => v.id)).size, resumeVersions.length);
+  for (const v of resumeVersions) {
+    const files = resumeFiles(v.id);
+    assert.ok(existsSync(`public${files.pdf}`), `${v.id} PDF missing: run npm run resume -- --publish`);
+    assert.ok(existsSync(`public${files.html}`), `${v.id} web version missing: run npm run resume -- --publish`);
+  }
+  // The old single-file address stays, for links already shared.
+  assert.ok(existsSync("public/Bracho_Joshua_Ryle_Resume.pdf"));
 });
 
 test("the portrait is published and has alt text", () => {

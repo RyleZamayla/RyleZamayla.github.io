@@ -121,11 +121,16 @@ Easter egg: the Konami code on the home page opens "Everything, connected".
 
 ## Resume
 
-The one-page resume lives at `public/Bracho_Joshua_Ryle_Resume.pdf` and is
-linked from the header, the hero, the contact panel and the footer (`profile.resume`).
-It is a public file, so it contains whatever contact details are printed on it.
-Replace the file when the resume changes and keep its project list in step
-with `app/content/projects.ts`.
+The site offers three one-page resumes at `/resume`, one per target role (Systems
+Integrator, AI Implementation, Full-Stack & Mobile), as tagged PDFs and as web pages
+with a version switcher. The header, hero, contact panel and footer link to that page
+(`profile.resume`). The first version is also copied to
+`public/Bracho_Joshua_Ryle_Resume.pdf`, so the old address keeps working.
+
+They are built from the site's own data with `npm run resume -- --publish`; see
+`resume/README.md`. Every item ends with a short code that opens its case study at
+`/r/<milestone>`, so links still work from a printed copy. The published files are
+public, so they contain whatever contact details are printed on them.
 
 ## Deployment
 
