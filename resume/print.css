@@ -1,0 +1,278 @@
+/* One-page A4 resume. Single column, no tables, no images, no icons:
+   applicant tracking systems read it top to bottom as plain text.
+   On screen it shows as a page on a desk with a small toolbar; in print and
+   in the PDF only the page itself is shown. */
+@page { size: A4; margin: 11mm 15mm; }
+* { box-sizing: border-box; }
+:root {
+  --ink: #16202b;
+  --muted: #4b5563; /* 7.6:1 on white */
+  --faint: #6b7280; /* 4.8:1 on white */
+  --accent: #1d4e89; /* 8.0:1 on white */
+  --tint: #f1f5fa;
+  --hair: #cbd5e1;
+}
+body {
+  margin: 0;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 9.6pt;
+  line-height: 1.32;
+  color: var(--ink);
+}
+a { color: var(--accent); text-decoration: none; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+
+/* Header: left-aligned name block with an accent rule underneath. */
+.masthead { padding-bottom: 4pt; margin-bottom: 0; border-bottom: 1.6pt solid var(--accent); }
+h1 { font-size: 21pt; line-height: 1.1; margin: 0; font-weight: 800; letter-spacing: -0.3pt; }
+h1 .alias { font-weight: 400; font-size: 11pt; letter-spacing: 0; color: var(--faint); }
+.title {
+  margin: 2pt 0 3pt;
+  font-size: 9.6pt;
+  font-weight: 700;
+  letter-spacing: 0.3pt;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.contact { margin: 0; color: var(--muted); }
+.contact .sep { color: var(--hair); }
+.ci, .nw { white-space: nowrap; }
+
+/* Section headings: small spaced capitals, then a hairline to the edge. */
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 6pt;
+  margin: 6pt 0 2.5pt;
+  font-size: 9pt;
+  font-weight: 800;
+  letter-spacing: 0.4pt;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+h2::after { content: ""; flex: 1; border-top: 0.6pt solid var(--hair); }
+section > p { margin: 0; }
+
+/* Job line: company, role and dates together on the left. */
+.job {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 6pt;
+  margin: 3.5pt 0 0;
+  font-size: 9.8pt;
+}
+.org { font-weight: 700; }
+.role { font-weight: 400; font-style: italic; color: var(--muted); }
+.role::before { content: "· "; font-style: normal; color: var(--hair); }
+.when {
+  font-size: 8.4pt;
+  font-weight: 600;
+  letter-spacing: 0.3pt;
+  color: var(--faint);
+  white-space: nowrap;
+}
+.when::before { content: "| "; color: var(--hair); font-weight: 400; }
+
+/* Bullets: small accent dots. Drawn in the text flow, never positioned:
+   positioned boxes are written to the PDF after everything else, which
+   scrambles the reading order for applicant tracking systems. */
+ul { margin: 1.2pt 0 0; padding: 0 0 0 10pt; list-style: none; }
+li { margin-bottom: 1.3pt; }
+li::before {
+  content: "";
+  display: inline-block;
+  width: 3.2pt;
+  height: 3.2pt;
+  margin: 0 4.4pt 0.12em -7.6pt;
+  border-radius: 50%;
+  background: var(--accent);
+  vertical-align: middle;
+}
+
+/* Track feature section; the "list" style is one tight line per item. */
+.feature--list li { margin-bottom: 0.6pt; }
+.em { color: var(--faint); }
+
+/* Core stack: a tinted callout. */
+.stack {
+  margin: 4pt 0 0;
+  padding: 2.5pt 6pt;
+  background: var(--tint);
+  border-left: 2pt solid var(--accent);
+  border-radius: 0 3pt 3pt 0;
+}
+
+/* Skills: group label in its own column so the lists line up. */
+/* One grid for all groups: the label column is as wide as this version's longest label. */
+.skills { display: grid; grid-template-columns: max-content 1fr; column-gap: 6pt; row-gap: 1.4pt; }
+.skill { display: contents; }
+.skill b { white-space: nowrap; }
+.skill b { font-weight: 700; color: var(--ink); }
+.school { margin: 0; font-style: italic; color: var(--muted); }
+
+/* Case-study link: a quiet code after each bullet (e.g. "↗ fo-mcp"). Grey and
+   small so it never competes with the text; the key line under the summary
+   says where codes go, so it still works on paper. #6b6b6b is 5.3:1 on white. */
+a.cs {
+  margin-left: 2pt;
+  font-size: 7.4pt;
+  color: #6b6b6b;
+  white-space: nowrap;
+  letter-spacing: 0.1pt;
+}
+a.cs::before { content: "\2197\00a0"; } /* north-east arrow, decorative */
+
+.lead { color: var(--ink); }
+.stack { margin: 2pt 0 0; }
+.dot { color: #9aa3af; }
+.key { margin: 1pt 0 0; font-size: 7.6pt; color: #6b6b6b; }
+
+/* ---------- Screen only: the online reader ----------
+   A dark desk in the site's colours, a sticky bar with a version switcher, and
+   the page scaled up so it reads comfortably. Print and the PDFs never see any
+   of this: the bar is hidden and the sheet prints at its real size. */
+.reader-bar, .skip { display: none; }
+@media screen {
+  html { background: #07080f; }
+  body {
+    min-height: 100vh;
+    padding: 0 0 56px;
+    background:
+      radial-gradient(900px 500px at 12% -10%, rgb(155 140 255 / 0.16), transparent 60%),
+      radial-gradient(800px 500px at 95% 10%, rgb(116 228 192 / 0.10), transparent 60%),
+      #07080f;
+  }
+  .skip {
+    display: block;
+    position: absolute;
+    left: 12px;
+    top: -60px;
+    z-index: 20;
+    padding: 8px 14px;
+    border-radius: 8px;
+    background: #eef0f8;
+    color: #07080f;
+    font: 600 14px/1 system-ui, sans-serif;
+  }
+  .skip:focus { top: 12px; }
+
+  .reader-bar {
+    display: block;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    padding: 12px 16px;
+    background: rgb(7 8 15 / 0.72);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    backdrop-filter: blur(16px) saturate(150%);
+    border-bottom: 1px solid rgb(255 255 255 / 0.08);
+    font: 500 14px/1.2 "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .reader-bar__inner {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+  .brand { display: inline-flex; align-items: center; gap: 10px; color: #eef0f8; flex: none; }
+  .brand__badge {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    font: 700 12px/1 system-ui, sans-serif;
+    color: #fff;
+    background: linear-gradient(135deg, #9b8cff, #5b6cff);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3);
+  }
+  .brand__text { font-weight: 650; }
+  .brand__sub { font-weight: 400; color: #b9bdd4; }
+
+  .versions {
+    display: flex;
+    gap: 4px;
+    margin: 0 auto;
+    padding: 4px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.05);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .versions a {
+    padding: 8px 14px;
+    border-radius: 999px;
+    color: #b9bdd4;
+    white-space: nowrap;
+    transition: background 0.2s, color 0.2s;
+  }
+  .versions a:hover { color: #eef0f8; background: rgb(255 255 255 / 0.06); }
+  .versions a[aria-current="page"] { color: #04140f; background: #74e4c0; font-weight: 600; }
+
+  .reader-actions { display: flex; gap: 8px; flex: none; }
+  .rbtn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 999px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    color: #eef0f8;
+    background: rgb(255 255 255 / 0.07);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.2);
+  }
+  .rbtn:hover { background: rgb(255 255 255 / 0.12); }
+  .rbtn--exit { gap: 6px; padding: 0 14px 0 10px; flex: none; }
+  .rbtn--exit svg { flex: none; }
+  .rbtn--primary { color: #04140f; background: linear-gradient(180deg, #9ff0d6, #74e4c0); box-shadow: none; }
+  .rbtn--primary:hover { background: #74e4c0; }
+  .reader-bar a:focus-visible, .reader-bar button:focus-visible { outline: 2px solid #74e4c0; outline-offset: 2px; }
+
+  .sheet {
+    max-width: 210mm;
+    margin: 32px auto 0;
+    padding: 11mm 15mm;
+    background: #fff;
+    border-radius: 4px;
+    box-shadow: 0 30px 80px -30px rgb(0 0 0 / 0.8), 0 0 0 1px rgb(255 255 255 / 0.06);
+  }
+  .sheet:focus { outline: none; }
+  a.cs:hover { color: var(--accent); text-decoration: underline; }
+}
+/* Big screens: same page, scaled up so 9.6pt type reads like a normal web page. */
+@media screen and (min-width: 1100px) {
+  .sheet { zoom: 1.18; margin-top: 28px; }
+}
+@media screen and (min-width: 1500px) {
+  .sheet { zoom: 1.3; }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .sheet { animation: rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+}
+@media screen and (max-width: 860px) {
+  .reader-bar__inner { flex-wrap: wrap; justify-content: space-between; }
+  .versions { order: 3; flex-basis: 100%; min-width: 0; margin: 0; }
+  .brand__sub { display: none; }
+  .rbtn__label { display: none; }
+  .rbtn--exit { padding: 0 11px; }
+}
+@media screen and (max-width: 640px) {
+  .sheet { margin: 16px 10px 0; padding: 22px 18px; font-size: 10.5pt; overflow-wrap: anywhere; }
+  .ci, .when { white-space: normal; }
+  .reader-bar { padding: 10px 12px; }
+  .brand__text { display: none; }
+  .reader-bar__inner { gap: 10px; }
+  .reader-actions { margin-left: auto; }
+  .versions { position: relative; }
+  .job { flex-direction: column; gap: 0; }
+}
+@media print {
+  .reader-bar, .skip { display: none !important; }
+}

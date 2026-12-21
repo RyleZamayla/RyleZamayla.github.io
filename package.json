@@ -7,7 +7,8 @@
     "build": "react-router build && node scripts/postbuild.mjs",
     "preview": "node scripts/serve.mjs",
     "typecheck": "react-router typegen && tsc",
-    "test": "node --experimental-strip-types --no-warnings --test tests/content.test.ts"
+    "test": "node --experimental-strip-types --no-warnings --test tests/content.test.ts",
+    "resume": "node --experimental-strip-types --no-warnings resume/build.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "5.2.8",
