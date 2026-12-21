@@ -4,5 +4,6 @@ export default [
   index("routes/home.tsx"),
   route("projects", "routes/projects.tsx"),
   route("projects/:slug", "routes/project.tsx"),
+  route("r/:id", "routes/short-link.tsx"),
   route("*", "routes/not-found.tsx"),
 ] satisfies RouteConfig;
