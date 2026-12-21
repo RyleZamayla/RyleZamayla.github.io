@@ -6,15 +6,15 @@ import { profile } from "../content/profile.ts";
 import { formatDate } from "../lib/format.ts";
 import { H, HUB, W, graphBranches, graphEdges, graphNodes, neighborsOf, nearestInDirection, nodeById, shortestPath, type BranchName, type GNode } from "../lib/skillGraph.ts";
 import { useReveal } from "../hooks/useReveal.ts";
-import { PixelIcon, type PixelIconName } from "./PixelIcon";
-import { GarageVault } from "./GarageEgg";
+import { SkillGlobe } from "./SkillGlobe";
 
 /*
- * The skill web. Every skill is a star with a level (one verified milestone =
- * one level), and lines join skills that were used together. It is meant to be
- * played with: hover to light up a skill's connections, click for the proof,
- * trace a path between any two skills, ask for a surprise, or explore every
- * skill to unlock the hidden Garage branch.
+ * The skill web. Every skill is a point of light coloured by its branch and
+ * sized by its level (one verified milestone = one level), and lines join
+ * skills that were used together. Hover to light up a skill's connections,
+ * click for the proof, trace a path between any two skills, ask for a
+ * surprise, or explore every skill to unlock the hidden Hobbies branch and the
+ * connected view.
  */
 const pct = (v: number, total: number) => `${((v / total) * 100).toFixed(2)}%`;
 const hasMilestoneIndex = new Map(allMilestones().map((m) => [m.milestone.id, m]));
@@ -107,10 +107,10 @@ export function SkillTree() {
     setNote("");
   };
 
-  // The reward: the page dims and a garage door waits to be cranked open.
+  // The reward: the page frosts over and the connected view waits behind the glass.
   useEffect(() => {
     if (!unlocked) return;
-    setNote("Secret branch unlocked: the Garage door is waiting.");
+    setNote("Hidden branch unlocked: Hobbies.");
     setVault(true);
   }, [unlocked]);
 
@@ -151,10 +151,9 @@ export function SkillTree() {
   const verified = new Set(skills.flatMap((s) => s.evidence)).size;
 
   return (
-    <div className={`skillweb ${revealClass}`} ref={ref}>
+    <div className={`skillweb glass ${revealClass}`} ref={ref}>
       <div className="gtools">
         <p className="gtools__stat">
-          <span className="gem gem--3" aria-hidden="true" />
           <span>
             <b>{skills.length}</b> skills in <b>{skillGroups.length}</b> branches, powered by <b>{verified}</b> verified milestones. One
             level = one milestone, up to {MAX_LEVEL}.
@@ -177,11 +176,11 @@ export function SkillTree() {
           <span style={{ width: `${(explored / skills.length) * 100}%` }} />
         </span>
         <span className="gprogress__text">
-          {unlocked ? "Secret branch unlocked" : `Explored ${explored}/${skills.length}. Visit them all to unlock something.`}
+          {unlocked ? "Hidden branch unlocked" : `Explored ${explored} of ${skills.length}. Visit them all to unlock something.`}
         </span>
         {unlocked && (
-          <button type="button" className="gbtn" onClick={() => setVault(true)}>
-            Re-enter the Garage
+          <button type="button" className="gbtn gbtn--gold" onClick={() => setVault(true)}>
+            See it all connected
           </button>
         )}
       </div>
@@ -193,16 +192,24 @@ export function SkillTree() {
           !note && (
             <div className="gdock__hint">
               <p>Hover a skill to see what it connects to. Click one for the proof behind it. Arrow keys travel the web.</p>
-              <ul className="glegend" aria-label="Level colours">
-                {[1, 2, 3, 4, 5].map((l) => (
-                  <li key={l}>
-                    <span className={`gem gem--${l}`} aria-hidden="true" /> Level {l}
-                    {l === MAX_LEVEL ? " (max)" : ""}
-                  </li>
-                ))}
+              <ul className="glegend" aria-label="How to read the web">
                 <li>
-                  <span className="gem gem--s" aria-hidden="true" /> Self-reported
+                  <span className="glegend__sizes" aria-hidden="true">
+                    {[1, 3, 5].map((l) => (
+                      <span key={l} className={`gdot gdot--${l}`} />
+                    ))}
+                  </span>
+                  Bigger means more levels (1 to {MAX_LEVEL})
                 </li>
+                <li>
+                  <span className="glegend__pips" aria-hidden="true">
+                    <i className="is-full" />
+                    <i className="is-full" />
+                    <i />
+                  </span>
+                  One pip per verified milestone
+                </li>
+                <li>Colour shows the branch</li>
               </ul>
             </div>
           )
@@ -212,7 +219,7 @@ export function SkillTree() {
       <div className="constellation" ref={wrap} onKeyDown={onKeyDown} role="group" aria-label="Skill web">
         <svg className="gedges" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true" focusable="false">
           {graphBranches
-            .filter((b) => b.name !== "Garage" || unlocked)
+            .filter((b) => b.name !== "Hobbies" || unlocked)
             .map((b) => (
               <line key={`h-${b.name}`} className={`gspoke gspoke--hub${focusBranch && focusBranch !== b.name ? " is-dim" : ""}`} x1={HUB.x} y1={HUB.y} x2={b.x} y2={b.y} />
             ))}
@@ -234,17 +241,17 @@ export function SkillTree() {
 
         <div className="ghub" style={{ "--x": pct(HUB.x, W), "--y": pct(HUB.y, H) } as React.CSSProperties}>
           <img src={profile.avatar.src} alt="" width="72" height="90" loading="lazy" />
-          <span>Player 0</span>
+          <span>{profile.shortName}</span>
         </div>
 
-        {([...skillGroups, "Garage"] as BranchName[]).map((g) => {
+        {([...skillGroups, "Hobbies"] as BranchName[]).map((g) => {
           const b = graphBranches.find((x) => x.name === g)!;
-          const secretBranch = g === "Garage";
+          const secretBranch = g === "Hobbies";
           if (secretBranch && !unlocked) return null;
           return (
             <div key={g} className={`gbranch${focusBranch && focusBranch !== g ? " is-dim" : ""}${secretBranch ? " is-secret" : ""}`} data-branch={g}>
               <button type="button" className="gbranch__label" aria-pressed={focusBranch === g} style={{ "--x": pct(b.x, W), "--y": pct(b.y, H) } as React.CSSProperties} onClick={() => setFocusBranch((cur) => (cur === g ? null : g))}>
-                {!secretBranch && <PixelIcon name={g as PixelIconName} size={18} />}
+                <span className="gbranch__dot" aria-hidden="true" />
                 {g}
               </button>
               {spokeIds(g).map((id) => {
@@ -267,7 +274,7 @@ export function SkillTree() {
                     onFocus={() => setHoverId(id)}
                     onBlur={() => setHoverId(null)}
                   >
-                    <span className={`gem gem--${n.secret ? "s" : n.level}`} aria-hidden="true" />
+                    <span className={`gdot gdot--${n.secret ? "s" : n.level}`} aria-hidden="true" />
                     <span className="gnode__text">
                       <span className="gnode__name">{n.name}</span>
                       {!n.secret && (
@@ -278,13 +285,7 @@ export function SkillTree() {
                         </span>
                       )}
                     </span>
-                    {isSel && (
-                      <span className="sparks" key={sparkKey} aria-hidden="true">
-                        {Array.from({ length: 8 }, (_, i) => (
-                          <i key={i} style={{ "--a": `${i * 45}deg` } as React.CSSProperties} />
-                        ))}
-                      </span>
-                    )}
+                    {isSel && <span className="gripple" key={sparkKey} aria-hidden="true" />}
                   </button>
                 );
               })}
@@ -292,7 +293,7 @@ export function SkillTree() {
           );
         })}
       </div>
-      {vault && <GarageVault onClose={closeVault} />}
+      {vault && <SkillGlobe onClose={closeVault} />}
     </div>
   );
 }
@@ -303,12 +304,12 @@ function SkillCard({ node, onClose, onPick, visible }: { node: GNode; onClose: (
   const projectCount = new Set(evidence.map((e) => e.project.slug)).size;
   const worksWith = neighborsOf(node.id).map((id) => nodeById(id)!).filter(visible);
   return (
-    <aside className="gcard" aria-label={`${node.name}: details`}>
+    <aside className="gcard" data-branch={node.branch} aria-label={`${node.name}: details`}>
       <button type="button" className="gcard__close" onClick={onClose} aria-label="Close details">
         ×
       </button>
       <header className="gcard__head">
-        <span className={`gem gem--lg gem--${node.secret ? "s" : node.level} unlock-gem`} aria-hidden="true" />
+        <span className={`gdot gdot--lg gdot--${node.secret ? "s" : node.level}`} aria-hidden="true" />
         <div>
           <h3>{node.name}</h3>
           {node.secret ? (
@@ -323,11 +324,11 @@ function SkillCard({ node, onClose, onPick, visible }: { node: GNode; onClose: (
       <div className="gcard__proof">
         {node.secret ? (
           <p className="gcard__secret">
-            This one lives in the Garage: I do it for fun, so there&rsquo;s no repository to point at. Ask me about it.
+            This one&rsquo;s a hobby: I do it for fun, so there&rsquo;s no repository to point at. Ask me about it.
           </p>
         ) : (
           <>
-            <p className="gcard__label">Unlocked by</p>
+            <p className="gcard__label">Backed by</p>
             <ul className="gcard__list">
               {evidence.map((e) => (
                 <li key={e.milestone.id}>

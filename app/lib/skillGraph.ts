@@ -11,7 +11,7 @@ export const W = 1000;
 export const H = 640;
 export const HUB = { x: 500, y: 326 };
 
-export type BranchName = SkillGroup | "Garage";
+export type BranchName = SkillGroup | "Hobbies";
 export interface GNode {
   id: string;
   name: string;
@@ -37,7 +37,7 @@ export interface GBranch {
 const ISLAND: Record<BranchName, { x: number; y: number }> = {
   Backend: { x: 172, y: 160 }, Mobile: { x: 500, y: 150 }, Integrations: { x: 828, y: 160 },
   Tooling: { x: 172, y: 490 }, Frontend: { x: 500, y: 498 }, Security: { x: 828, y: 490 },
-  Garage: { x: 820, y: 326 },
+  Hobbies: { x: 820, y: 326 },
 };
 const RX = 104;
 const RY = 98;
@@ -56,15 +56,15 @@ function place(branch: BranchName, ids: { id: string; name: string; level: numbe
   const ordered = [...ids].sort((a, b) => b.level - a.level || a.name.localeCompare(b.name));
   const n = ordered.length;
   return ordered.map((s, i) => {
-    // Garage is a short row beside the hub; every other island is a ring.
-    const a = branch === "Garage" ? Math.PI * (i === 0 ? 1 : 0) : -Math.PI / 2 + (i * 2 * Math.PI) / n;
-    const spread = branch === "Garage" ? 112 : 1;
+    // Hobbies is a short row beside the hub; every other island is a ring.
+    const a = branch === "Hobbies" ? Math.PI * (i === 0 ? 1 : 0) : -Math.PI / 2 + (i * 2 * Math.PI) / n;
+    const spread = branch === "Hobbies" ? 112 : 1;
     const box = labelBox(s.name, !s.secret);
     return {
       ...s,
       branch,
-      x: c.x + (branch === "Garage" ? Math.cos(a) * spread : Math.cos(a) * RX),
-      y: c.y + (branch === "Garage" ? 0 : Math.sin(a) * RY),
+      x: c.x + (branch === "Hobbies" ? Math.cos(a) * spread : Math.cos(a) * RX),
+      y: c.y + (branch === "Hobbies" ? 0 : Math.sin(a) * RY),
       w: box.w,
       h: box.h,
     };
@@ -75,10 +75,10 @@ const nodes: GNode[] = [
   ...skillGroups.flatMap((g) =>
     place(g, skills.filter((s) => s.group === g).map((s) => ({ id: s.id, name: s.name, level: Math.min(s.evidence.length, MAX_LEVEL), secret: false }))),
   ),
-  ...place("Garage", secretSkills.map((s) => ({ id: s.id, name: s.name, level: 0, secret: true }))),
+  ...place("Hobbies", secretSkills.map((s) => ({ id: s.id, name: s.name, level: 0, secret: true }))),
 ];
 
-const branches: GBranch[] = ([...skillGroups, "Garage"] as BranchName[]).map((name) => ({ name, x: ISLAND[name].x, y: ISLAND[name].y, w: 100, h: 30 }));
+const branches: GBranch[] = ([...skillGroups, "Hobbies"] as BranchName[]).map((name) => ({ name, x: ISLAND[name].x, y: ISLAND[name].y, w: 100, h: 30 }));
 
 /** A few passes nudge apart any labels that still touch. Fixed iteration count: fully deterministic. */
 function relax() {

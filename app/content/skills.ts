@@ -61,7 +61,7 @@ export const skills: Skill[] = [
 ];
 
 /*
- * The hidden "Garage" branch, unlocked by exploring every skill above. These
+ * The hidden "Hobbies" branch, unlocked by exploring every skill above. These
  * are self-reported hobbies, so they have no case study behind them and the
  * page says so. They are kept apart from `skills` so the evidence rules above
  * stay strict.
@@ -72,6 +72,6 @@ export interface SecretSkill {
   links: string[];
 }
 export const secretSkills: SecretSkill[] = [
-  { id: "garage-moto", name: "Motorcycle teardown and engine builds", links: ["garage-pc"] },
-  { id: "garage-pc", name: "PC setups and configurations", links: ["garage-moto", "windows-automation"] },
+  { id: "hobby-moto", name: "Motorcycle teardown and engine builds", links: ["hobby-pc"] },
+  { id: "hobby-pc", name: "PC setups and configurations", links: ["hobby-moto", "windows-automation"] },
 ];
