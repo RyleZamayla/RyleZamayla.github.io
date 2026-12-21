@@ -79,8 +79,8 @@ export const achievements: Achievement[] = [
   {
     "id": "sweltrack",
     "quest": "side",
-    "title": "Built SwelTrack's core in twelve days",
-    "detail": "Leave, time records, payroll rules, billing and a security pass, 1–12 July 2026.",
+    "title": "Built multi-tenant payroll for Philippine rules",
+    "detail": "Laravel and Livewire: tested holiday and rest-day premiums, policy-based authorisation, tenant isolation and duplicate-run protection.",
     "source": "Commit history",
     "evidence": [
       "sw-leave",

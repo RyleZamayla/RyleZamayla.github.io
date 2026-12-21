@@ -594,9 +594,9 @@ export const projects: Project[] = [
     "integrations": [],
     "stats": [
       {
-        "value": "12 days",
-        "label": "from first screen to a full security pass",
-        "source": "Project history, Jul 2026"
+        "value": "Per company",
+        "label": "data isolation, with duplicate payroll runs blocked",
+        "source": "The app's security hardening"
       },
       {
         "value": "4",
@@ -725,7 +725,7 @@ export const projects: Project[] = [
       }
     ],
     "sourceNote": "Personal project. Source code is private for now.",
-    "outcome": "Built from first screen to a full security pass in 12 days."
+    "outcome": "Multi-tenant payroll with tested premium rules, policy-based access and per-company data isolation."
   },
   {
     "slug": "taskforge",
