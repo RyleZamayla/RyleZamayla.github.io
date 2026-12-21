@@ -1,8 +1,8 @@
 # rylezamayla.github.io
 
-Joshua Ryle Zamayla Bracho's developer portfolio: a pixel-art hub page plus
-readable, shareable case-study pages. Every project claim links back to the
-commit or build that supports it.
+Joshua Ryle Zamayla Bracho's developer portfolio: one scrolling landing page
+in frosted glass, plus readable, shareable case-study pages. Every project
+claim links back to the commit or build that supports it.
 
 ## Stack
 
@@ -11,13 +11,10 @@ commit or build that supports it.
   fully static, direct links and refreshes work on GitHub Pages, and search
   engines see each page's full text.
 - TypeScript throughout. No backend, database or runtime git access.
-- Fonts are self-hosted: Jersey 10 (pixel headings), Inter (body) and
-  JetBrains Mono (labels and code), all under the SIL Open Font License.
-- All pixel art is hand-drawn SVG: the project desk in `HubScene.tsx`, the
-  title-screen workstation in `TitleScene.tsx`, and small sprites (motorcycles,
-  chess pieces, rackets, PC, chest, campfire) from character maps in
-  `app/lib/sprites.ts`. The portrait on the character card is a real image
-  (`public/profile.webp`), not pixel art.
+- Fonts are self-hosted: Inter (headings and body) and JetBrains Mono (small
+  labels and code), both under the SIL Open Font License.
+- No pixel art: icons are simple inline SVG line drawings, and the portrait
+  is a real image (`public/profile.webp`).
 
 ## Running it
 
@@ -36,52 +33,69 @@ npm run preview    # serve build/client the way GitHub Pages does (port 4173)
 
 | Path | What it is |
 | --- | --- |
-| `app/content/` | All site content: projects, milestones, skills, quest log, profile. Edit here, not in components. |
+| `app/content/` | All site content: projects, milestones, skills, highlights (`achievements.ts`), profile. Edit here, not in components. |
 | `app/components/` | Presentation only. |
-| `app/routes/` | Pages: hub, project index, project case study, not-found. |
+| `app/routes/` | Pages: home, project index, project case study, not-found. |
 | `tests/content.test.ts` | Fails the build if a skill or achievement points at a milestone that doesn't exist, commit counts stop adding up, an internal name leaks into content, or the email address is stored whole. |
 | `scripts/postbuild.mjs` | Copies React Router's SPA fallback to `404.html` so unknown URLs get a styled 404. |
 | `scripts/serve.mjs` | Local server that mimics GitHub Pages for checking a build. |
 
-## The story (home page)
+## The home page
 
-The home page is a scroll-driven story in chapters: title screen, I the hub,
-II side quests, III the main quest, IV skill tree, V loot, then a save point.
-Chapters II and III cycle through the personal and company projects.
+One continuous scroll in six sections (`app/components/Landing.tsx`): the
+hero, About, Work, Skills, Highlights and Contact. Their ids (`top`, `about`,
+`work`, `skills`, `highlights`, `contact`) are listed in `app/lib/sections.ts`,
+which also drives the header's "you are here" highlight.
 
-On a screen at least 900 x 620 with animations on, `<html>` gets
-`story-pinned` and each chapter becomes a tall track with a full-height stage
-that sticks while you scroll (`app/lib/story.ts`). The hook publishes progress
-to CSS as `--p` and `--sp` and marks the active step, so every visual is plain
-CSS. Everywhere else (phones, short screens, reduced motion, animations
-paused) nothing is pinned and every step simply shows, one after another.
+### The look
 
-- `data-step-i` marks a step inside a chapter; `data-pip-i` marks progress pips.
-- Tabbing into a hidden step scrolls to it, so keyboard use never lands on
-  something invisible.
-- The pin class is set by an inline script before first paint, so the page does
-  not jump when it loads.
-- Content is all in the static HTML; the effects only enhance it.
-- Chapter ids (`about`, `side-quests`, `main-quest`, `skills`, `quests`,
-  `contact`) double as the header's "you are here" label and nav highlight.
+Dark ink with slow, blurred light drifting behind it (`.aurora` in
+`root.tsx`), and every surface a frosted pane on top (`.glass`: translucent
+fill, `backdrop-filter` blur, a hairline edge). Visitors who ask their system
+for less transparency get solid panes instead. Styles live in three files:
 
-### The skill web and the loot
+- `app/styles/global.css`: tokens, glass, header, footer, buttons and the
+  projects and case-study pages.
+- `app/styles/home.css`: the home page, the skill web and its connected view.
+- `app/styles/illustrations.css`: the invented app screens for company
+  projects and the product tiles in project lists.
+
+Content is all in the static HTML. Sections rise into place as they arrive
+(`useReveal`), but only once JavaScript is running and motion is on, so
+nothing is ever stuck invisible.
+
+### The skill web and its hidden view
 
 - `app/content/skills.ts`: every skill, its verified milestones (one level
   each, up to 5) and `links` to the skills it was used with. A test fails if
   any milestone backs no skill, so new work can't be added without the tree
-  noticing. `secretSkills` are self-reported hobbies for the hidden Garage
+  noticing. `secretSkills` are self-reported hobbies for the hidden Hobbies
   branch and are kept apart from the evidence rules.
 - `app/lib/skillGraph.ts`: lays the web out deterministically (branch islands,
   no overlapping labels, tested), finds paths between skills and arrow-key
-  neighbours. `SkillTree.tsx` is the interface: hover, click, trace a path,
-  surprise me, explore everything to unlock the Garage.
-- `app/lib/loot.ts`: a quest's rarity is how many verified milestones back it
-  (none = common, 1-2 rare, 3 epic, 4+ legendary), and XP follows rarity.
-  `QuestLog.tsx` adds filters, sorting, expandable proof and the chest.
+  neighbours. `SkillTree.tsx` is the interface: each skill is coloured by its
+  branch and sized by its level; hover, click, trace a path, surprise me.
+- Visit every skill (or type the Konami code anywhere on the home page) to
+  unlock the Hobbies branch and open "Everything, connected"
+  (`SkillGlobe.tsx`): the page frosts over, you wipe the glass
+  clear (or press "Clear the glass", or Enter), and behind it the whole web
+  turns slowly as a globe, with the two hobby skills glowing gold at its core.
+  Drag to turn it, click a skill (or press Space) to send a signal along its
+  links. Every link a signal crosses stays lit, so you can see what's left,
+  and draws the next stroke of a 3D coffee cup inside the globe (the outline
+  lives in `cupLines()`). Light all 66 and the skills fold onto the cup. The globe also sends quiet signals of its
+  own while you watch, and those don't count.
+- Sound is on by default (muting is remembered in localStorage) and synthesised in the browser by
+  `app/lib/globeAudio.ts`, so there are no audio files: a soft pad, a glass
+  squeak while wiping, a tuned chime per skill, and air that rises as the globe
+  spins.
 
-Styles for all of this live in `app/styles/story.css`, loaded after
-`global.css`, which also gives every page the glass-and-glow theme.
+### Highlights
+
+`app/lib/highlights.ts` attaches each achievement's milestones. How strongly a
+highlight is backed is simply how many milestones point at it (none =
+self-reported, 1-2, 3, or 4+). `Highlights.tsx` adds filters, sorting and
+expandable proof.
 
 ## Animation
 
@@ -92,24 +106,23 @@ choice, falling back to their system's reduced-motion setting. The header's
 Scroll-triggered effects (`app/hooks/useReveal.ts`) only hide content once
 JavaScript is running and motion is on, so nothing is ever stuck invisible.
 
-Easter eggs: pet the cat on the desk, and try the Konami code.
+Easter egg: the Konami code on the home page opens "Everything, connected".
 
 ## Adding a project
 
 1. Add a `Project` object to `app/content/projects.ts` with its phases and
    milestones. Give each milestone a unique `id` and an honest `verification`.
-2. Give it a `sceneSpot` (the object on the desk that links to it).
-3. Add its snapshots to `app/content/snapshots.ts`. Personal projects use real
+2. Add its snapshots to `app/content/snapshots.ts`. Personal projects use real
    screenshots (images in `public/snapshots/<slug>/`); company projects use
    illustrations built from blocks, never real screens.
-4. Add a product tile for the project lists to `thumbs` in the same file.
-5. Point any relevant skills in `app/content/skills.ts` at its milestone ids.
-6. Run `npm test`. Pre-rendering picks the new page up automatically.
+3. Add a product tile for the project lists to `thumbs` in the same file.
+4. Point any relevant skills in `app/content/skills.ts` at its milestone ids.
+5. Run `npm test`. Pre-rendering picks the new page up automatically.
 
 ## Resume
 
 The one-page resume lives at `public/Bracho_Joshua_Ryle_Resume.pdf` and is
-linked from the hero, the contact terminal and the footer (`profile.resume`).
+linked from the header, the hero, the contact panel and the footer (`profile.resume`).
 It is a public file, so it contains whatever contact details are printed on it.
 Replace the file when the resume changes and keep its project list in step
 with `app/content/projects.ts`.
