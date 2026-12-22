@@ -5,12 +5,12 @@
 @page { size: A4; margin: 11mm 15mm; }
 * { box-sizing: border-box; }
 :root {
-  --ink: #16202b;
-  --muted: #4b5563; /* 7.6:1 on white */
-  --faint: #6b7280; /* 4.8:1 on white */
-  --accent: #1d4e89; /* 8.0:1 on white */
-  --tint: #f1f5fa;
-  --hair: #cbd5e1;
+  --ink: #24262b; /* the jacket */
+  --muted: #54525a; /* 7.7:1 on white */
+  --faint: #716c72; /* 5.1:1 on white */
+  --accent: #7d1128; /* the backdrop; 10.6:1 on white */
+  --tint: #faf4f4;
+  --hair: #dccfd1;
 }
 body {
   margin: 0;
@@ -125,7 +125,7 @@ a.cs::before { content: "\2197\00a0"; } /* north-east arrow, decorative */
 
 .lead { color: var(--ink); }
 .stack { margin: 2pt 0 0; }
-.dot { color: #9aa3af; }
+.dot { color: #a89fa2; }
 .key { margin: 1pt 0 0; font-size: 7.6pt; color: #6b6b6b; }
 
 /* ---------- CV: the same page design, with room for several pages ---------- */
