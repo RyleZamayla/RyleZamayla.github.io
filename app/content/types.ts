@@ -38,7 +38,7 @@ export interface Phase {
 export interface Stat {
   value: string;
   label: string;
-  /** Where the number comes from, shown next to it. */
+  /** Where the number comes from. Shown on the featured card; any caveat a reader needs belongs in the label. */
   source: string;
 }
 

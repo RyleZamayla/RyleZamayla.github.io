@@ -73,7 +73,7 @@ export default function ProjectPage({ params }: Route.ComponentProps) {
         <h2 id="glance" className="sr-only">
           At a glance
         </h2>
-        <dl>
+        <dl className="glance-card__facts">
           <div>
             <dt>The problem</dt>
             <dd>{project.problem}</dd>
@@ -98,10 +98,7 @@ export default function ProjectPage({ params }: Route.ComponentProps) {
               <div key={s.label} className="stat">
                 <dt>{s.label}</dt>
                 <dd>
-                  <span className="stat__value">
-                    <CountUp value={s.value} />
-                  </span>
-                  <span className="muted small">{s.source}</span>
+                  <CountUp value={s.value} />
                 </dd>
               </div>
             ))}

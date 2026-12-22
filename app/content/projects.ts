@@ -34,19 +34,19 @@ export const projects: Project[] = [
     ],
     "stats": [
       {
-        "value": "3 weeks",
-        "label": "from empty project to release builds and a public website",
-        "source": "Project history, 9–30 Nov 2026"
-      },
-      {
         "value": "61 ms → 2 ms",
-        "label": "for a widget update on 10,000 entries",
-        "source": "Measured and noted in the project history, 30 Nov 2026"
+        "label": "to update the home screen widgets with 10,000 entries saved",
+        "source": "Measured on 30 Nov 2026"
       },
       {
         "value": "58",
         "label": "automated test files",
         "source": "The project's test folder"
+      },
+      {
+        "value": "1",
+        "label": "online lookup allowed, for exchange rates; a test fails if anything else tries",
+        "source": "The network guard test"
       }
     ],
     "phases": [
@@ -363,13 +363,18 @@ export const projects: Project[] = [
     "stats": [
       {
         "value": "2–3 days → 3–4 hours",
-        "label": "to log a month of work in NetSuite",
+        "label": "to log a month of work in NetSuite, by my own estimate",
         "source": "My own estimate, before and after the tool"
       },
       {
         "value": "0",
-        "label": "third-party packages",
+        "label": "third-party packages, only Python and plain browser JavaScript",
         "source": "Python standard library and plain browser JavaScript"
+      },
+      {
+        "value": "4",
+        "label": "read-only tools that let Claude draft the monthly report",
+        "source": "The MCP server"
       }
     ],
     "phases": [
@@ -447,7 +452,7 @@ export const projects: Project[] = [
       {
         "title": "History and control",
         "period": "2 Sep 2026",
-        "summary": "Three builds in one day, each verified.",
+        "summary": "Three builds, each verified.",
         "milestones": [
           {
             "id": "tt-selected-summary",
@@ -594,14 +599,19 @@ export const projects: Project[] = [
     "integrations": [],
     "stats": [
       {
-        "value": "Per company",
-        "label": "data isolation, with duplicate payroll runs blocked",
-        "source": "The app's security hardening"
-      },
-      {
         "value": "4",
         "label": "government remittances tracked: SSS, PhilHealth, Pag-IBIG and BIR",
         "source": "The app's payroll dashboard"
+      },
+      {
+        "value": "2",
+        "label": "kinds of premium pay pinned down by tests: holiday and rest day",
+        "source": "The app's test suite"
+      },
+      {
+        "value": "1",
+        "label": "approved path for correcting a time record, always audited",
+        "source": "The time-record corrections module"
       }
     ],
     "phases": [
@@ -745,14 +755,19 @@ export const projects: Project[] = [
     ],
     "stats": [
       {
-        "value": "2 days",
-        "label": "to build and test",
-        "source": "Project history, Apr 2026"
+        "value": "1",
+        "label": "JSON profile defines each task, from creation to removal",
+        "source": "How the tool is designed"
       },
       {
         "value": "0",
         "label": "duplicate tasks when a profile is applied again",
         "source": "How the tool is designed"
+      },
+      {
+        "value": "0",
+        "label": "passwords stored for tasks that run as SYSTEM",
+        "source": "The SYSTEM account fallback"
       }
     ],
     "phases": [
@@ -856,7 +871,7 @@ export const projects: Project[] = [
       },
       {
         "value": "0",
-        "label": "installed packages needed to run it",
+        "label": "packages to install before it runs",
         "source": "Node.js built-ins; the map library is bundled"
       }
     ],
@@ -977,14 +992,14 @@ export const projects: Project[] = [
         "source": "The app's system registry"
       },
       {
-        "value": "Every minute",
-        "label": "each system is checked and its logs are read",
+        "value": "1 minute",
+        "label": "between checks of every system and its logs",
         "source": "The app's schedule"
       },
       {
-        "value": "6 days",
-        "label": "from empty project to monitoring, a shared audit standard and access control",
-        "source": "Project history, 9–14 Dec 2026"
+        "value": "2",
+        "label": "failed checks in a row before a system counts as down, so a blip raises no alarm",
+        "source": "The health check rules"
       }
     ],
     "phases": [
@@ -1146,14 +1161,14 @@ export const projects: Project[] = [
     ],
     "stats": [
       {
-        "value": "1 year+",
-        "label": "in continuous development",
-        "source": "Project history, Oct 2025 to now"
+        "value": "4",
+        "label": "major integrations: Microsoft 365, Entra ID, Google Maps and NetSuite",
+        "source": "Project history"
       },
       {
-        "value": "4",
-        "label": "major integrations: Microsoft 365, Entra ID, Google Maps, NetSuite",
-        "source": "Project history"
+        "value": "1",
+        "label": "PDF render per sign-off, stored for every later view",
+        "source": "The sign-off module"
       }
     ],
     "phases": [
@@ -1273,9 +1288,19 @@ export const projects: Project[] = [
     ],
     "stats": [
       {
-        "value": "1 year+",
-        "label": "in continuous development",
-        "source": "Project history, Oct 2025 to now"
+        "value": "0",
+        "label": "signal needed to scan a job, add photos or collect a sign-off",
+        "source": "The app's offline mode"
+      },
+      {
+        "value": "1",
+        "label": "first-in, first-out queue keeps every sync in order",
+        "source": "The sync queue"
+      },
+      {
+        "value": "0",
+        "label": "development settings allowed in a release build",
+        "source": "The release build guard"
       }
     ],
     "phases": [
@@ -1404,9 +1429,14 @@ export const projects: Project[] = [
     ],
     "stats": [
       {
-        "value": "2 months",
-        "label": "from scratch to linked with the operations platform",
-        "source": "Project history, Aug – Oct 2026"
+        "value": "2-factor",
+        "label": "sign-in, on accounts approved by an administrator",
+        "source": "User administration"
+      },
+      {
+        "value": "0",
+        "label": "separate email services: mail goes through the company's Microsoft 365",
+        "source": "The Microsoft Graph integration"
       }
     ],
     "phases": [
@@ -1486,7 +1516,7 @@ export const projects: Project[] = [
       }
     ],
     "sourceNote": "Private company codebase. No code or screenshots are shown; descriptions are written from commit history.",
-    "outcome": "Built from scratch in two months."
+    "outcome": "Clients check their own tickets and download completed sign-offs, behind two-factor sign-in."
   },
   {
     "slug": "floor-planning-board",
@@ -1507,9 +1537,19 @@ export const projects: Project[] = [
     ],
     "stats": [
       {
-        "value": "1 week",
-        "label": "to sign-in, permissions and an audit trail",
-        "source": "Project history, Jul 2026"
+        "value": "Every request",
+        "label": "checked against Microsoft Entra ID sign-in",
+        "source": "The sign-in middleware"
+      },
+      {
+        "value": "Every save",
+        "label": "checked field by field for permission",
+        "source": "The field-level permissions"
+      },
+      {
+        "value": "Every change",
+        "label": "logged to the real user, even during impersonation",
+        "source": "The audit log"
       }
     ],
     "phases": [
@@ -1579,7 +1619,7 @@ export const projects: Project[] = [
       }
     ],
     "sourceNote": "Private company codebase. No code or screenshots are shown; descriptions are written from commit history.",
-    "outcome": "Sign-in, permissions and audit trail in place in the first week."
+    "outcome": "Teams share one board but change only what they own, and every change is logged to a real person."
   },
   {
     "slug": "procurement-workflow",
@@ -1599,9 +1639,19 @@ export const projects: Project[] = [
     ],
     "stats": [
       {
-        "value": "1 day",
-        "label": "hardening pass: access control, audit trail, safe uploads, tests",
-        "source": "Project history, Sep 2026"
+        "value": "1",
+        "label": "source for every role and permission",
+        "source": "The access control setup"
+      },
+      {
+        "value": "1",
+        "label": "audit trail across the app, tracing each change to a person",
+        "source": "The audit trail"
+      },
+      {
+        "value": "0",
+        "label": "database servers needed to run the tests in CI",
+        "source": "The test setup, on SQLite"
       }
     ],
     "phases": [
@@ -1654,7 +1704,7 @@ export const projects: Project[] = [
       }
     ],
     "sourceNote": "Private company codebase. No code or screenshots are shown; descriptions are written from commit history.",
-    "outcome": "Hardened in one day: access control, audit trail, safe uploads and tests."
+    "outcome": "Permission-based access, a full audit trail, safer uploads and automated tests in CI."
   }
 ];
 
