@@ -2,6 +2,7 @@ import { Link } from "react-router";
 import { profile } from "../content/profile.ts";
 import { projects } from "../content/projects.ts";
 import { formatDate } from "../lib/format.ts";
+import { MotionToggle } from "./MotionToggle";
 
 const explore = [
   { to: "/#work", label: "Work" },
@@ -105,16 +106,19 @@ export function SiteFooter() {
             Last updated <time dateTime={__BUILD_DATE__}>{formatDate(__BUILD_DATE__)}</time>. Designed and built by hand.
           </p>
           <p className="footer-hint">Psst: the old 1980s cheat code still works on the home page.</p>
-          <button
-            type="button"
-            className="to-top"
-            onClick={() => {
-              window.scrollTo({ top: 0 });
-              document.getElementById("main")?.focus({ preventScroll: true });
-            }}
-          >
-            Back to top ↑
-          </button>
+          <div className="footer-bar__actions">
+            <MotionToggle />
+            <button
+              type="button"
+              className="to-top"
+              onClick={() => {
+                window.scrollTo({ top: 0 });
+                document.getElementById("main")?.focus({ preventScroll: true });
+              }}
+            >
+              Back to top ↑
+            </button>
+          </div>
         </div>
       </div>
     </footer>

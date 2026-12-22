@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router";
 import { profile } from "../content/profile.ts";
 import { useSectionSpy, type Section } from "../lib/sections.ts";
-import { MotionToggle } from "./MotionToggle";
 
 const links = [
   { to: "/#work", label: "Work" },
@@ -53,7 +52,6 @@ export function SiteHeader() {
           </ul>
         </nav>
         <div className="site-header__end">
-          <MotionToggle />
           <Link className="btn btn--sm" viewTransition to={profile.resume.href}>
             Resume
           </Link>

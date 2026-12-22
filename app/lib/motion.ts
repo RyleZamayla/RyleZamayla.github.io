@@ -2,7 +2,7 @@
  * One switch controls every animation on the site: the class "motion-on" on
  * <html>. It's set before first paint by an inline script (so nothing flickers)
  * from the visitor's saved choice, falling back to their system setting.
- * The header's pause button flips it and remembers the choice.
+ * The footer's pause button flips it and remembers the choice.
  */
 export const MOTION_KEY = "motion";
 

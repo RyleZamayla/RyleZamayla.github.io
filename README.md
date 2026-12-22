@@ -102,7 +102,7 @@ expandable proof.
 
 Every animation is gated on one class, `motion-on`, on `<html>`. An inline
 script in `app/root.tsx` sets it before first paint from the visitor's saved
-choice, falling back to their system's reduced-motion setting. The header's
+choice, falling back to their system's reduced-motion setting. The footer's
 "Pause animations" button flips it and remembers the choice (WCAG 2.2.2).
 Scroll-triggered effects (`app/hooks/useReveal.ts`) only hide content once
 JavaScript is running and motion is on, so nothing is ever stuck invisible.

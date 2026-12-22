@@ -470,50 +470,6 @@ html.motion-on .aurora i:nth-child(3) {
   gap: 8px;
   flex: none;
 }
-.motion-toggle {
-  display: inline-grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  color: var(--text-2);
-  background: rgb(255 255 255 / 0.05);
-  box-shadow: inset 0 0 0 1px var(--glass-line);
-  cursor: pointer;
-  transition: color 0.2s, background 0.2s;
-}
-.motion-toggle:hover {
-  color: var(--text);
-  background: rgb(255 255 255 / 0.1);
-}
-.motion-toggle--placeholder {
-  visibility: hidden;
-}
-.motion-toggle__icon {
-  position: relative;
-  width: 10px;
-  height: 11px;
-}
-.motion-toggle__icon.is-pause {
-  border-inline: 3px solid currentColor;
-}
-.motion-toggle__icon.is-play {
-  width: 0;
-  height: 0;
-  margin-left: 3px;
-  border-block: 6px solid transparent;
-  border-left: 9px solid currentColor;
-}
-.motion-toggle__label {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
 @media (max-width: 780px) {
   .site-header__inner {
     display: grid;
@@ -659,8 +615,14 @@ html.motion-on .aurora i:nth-child(3) {
   font-size: 0.74rem;
   opacity: 0.75;
 }
-.to-top {
+.footer-bar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   margin-left: auto;
+}
+.to-top,
+.motion-toggle {
   padding: 7px 14px;
   border: 0;
   border-radius: 999px;
@@ -671,9 +633,28 @@ html.motion-on .aurora i:nth-child(3) {
   box-shadow: inset 0 0 0 1px var(--glass-line);
   cursor: pointer;
 }
-.to-top:hover {
+.to-top:hover,
+.motion-toggle:hover {
   color: var(--text);
   background: rgb(255 255 255 / 0.1);
+}
+
+.motion-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.motion-toggle--placeholder {
+  visibility: hidden;
+}
+.motion-toggle__icon.is-pause {
+  width: 8px;
+  height: 9px;
+  border-inline: 2.5px solid currentColor;
+}
+.motion-toggle__icon.is-play {
+  border-block: 5px solid transparent;
+  border-left: 8px solid currentColor;
 }
 
 /* ---------- Reveal on scroll: a soft rise and focus ---------- */
