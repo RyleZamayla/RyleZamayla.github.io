@@ -1289,6 +1289,10 @@ html.motion-on .phase.reveal-armed .milestone {
   gap: 12px;
   padding: 28px;
 }
+/* The CV covers every role, so it spans the row under the resumes. */
+.resumes__card--wide {
+  grid-column: 1 / -1;
+}
 .resumes__card h2 {
   margin: 0;
   font-size: var(--step-2);

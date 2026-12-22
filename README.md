@@ -34,7 +34,7 @@ npm run preview    # serve build/client the way GitHub Pages does (port 4173)
 | Path | What it is |
 | --- | --- |
 | `app/content/` | All site content: projects, milestones, skills, highlights (`achievements.ts`), profile. Edit here, not in components. |
-| `app/content/certifications.ts` | Credly badges, shown under About and printed on every resume. Add one here (image in `public/badges/`), then run `npm run resume -- --publish`. |
+| `app/content/certifications.ts` | Credly badges, shown under About and printed on every resume and the CV. Add one here (image in `public/badges/`), then run `npm run resume -- --publish`. |
 | `app/components/` | Presentation only. |
 | `app/routes/` | Pages: home, project index, project case study, not-found. |
 | `tests/content.test.ts` | Fails the build if a skill or achievement points at a milestone that doesn't exist, commit counts stop adding up, an internal name leaks into content, or the email address is stored whole. |
@@ -124,7 +124,7 @@ Easter egg: the Konami code on the home page opens "Everything, connected".
 
 The site offers three one-page resumes at `/resume`, one per target role (Systems
 Integrator, AI Implementation, Full-Stack & Mobile), as tagged PDFs and as web pages
-with a version switcher. The header, hero, contact panel and footer link to that page
+with a version switcher, plus a full curriculum vitae in the same design. The header, hero, contact panel and footer link to that page
 (`profile.resume`). The first version is also copied to
 `public/Bracho_Joshua_Ryle_Resume.pdf`, so the old address keeps working.
 
