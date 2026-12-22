@@ -1,8 +1,10 @@
 import type { CSSProperties, ReactNode } from "react";
 import { Link } from "react-router";
+import { badgeUrl, certifications } from "../content/certifications.ts";
 import { profile } from "../content/profile.ts";
 import { projects } from "../content/projects.ts";
 import { skills } from "../content/skills.ts";
+import { formatDate } from "../lib/format.ts";
 import { highlights } from "../lib/highlights.ts";
 import type { Project } from "../content/types.ts";
 import { useReveal } from "../hooks/useReveal.ts";
@@ -184,7 +186,29 @@ export function About() {
           </p>
         </article>
 
-        <article className="bento__card bento__card--off glass reveal-item" style={vars({ "--i": 2 })}>
+        <article className="bento__card bento__card--certs glass reveal-item" style={vars({ "--i": 2 })}>
+          <p className="card-label">Certifications</p>
+          <h3>Badges you can check.</h3>
+          <ul className="certs" role="list">
+            {certifications.map((c) => (
+              <li key={c.id}>
+                <a href={badgeUrl(c)}>
+                  <img src={c.image} width={320} height={320} alt="" loading="lazy" />
+                  <span className="certs__text">
+                    <b>{c.title}</b>
+                    <span>{c.issuer}</span>
+                    <span>
+                      Issued <time dateTime={c.issued}>{formatDate(c.issued)}</time>
+                    </span>
+                    <span className="certs__verify">Verify on Credly</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </article>
+
+        <article className="bento__card bento__card--off glass reveal-item" style={vars({ "--i": 3 })}>
           <div className="off__text">
             <p className="card-label">Off the clock</p>
             <h3>Pull requests out, pistons in.</h3>
