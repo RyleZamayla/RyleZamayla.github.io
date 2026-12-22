@@ -40,7 +40,7 @@ Systems integrator who makes business systems talk to each other reliably: Micro
 
 *Aug 2024 – Aug 2025*
 
-- Integrated MySQL, SQL Server and Interbase databases and ran DNS, SSL and SMS gateway setups; refactored legacy code.
+- Integrated MySQL, SQL Server and Interbase; ran DNS, SSL and SMS gateway setups; refactored legacy code.
 
 ### USTP Cagayan de Oro — IT Instructor
 
@@ -69,4 +69,5 @@ Systems integrator who makes business systems talk to each other reliably: Micro
 
 **BS Information Technology, Information Systems (Cum Laude)** — University of Science and Technology of Southern Philippines, 2020 – 2024
 
-Certifications: TOPCIT Level 2 · Google I/O Extended 2024
+- **Cisco Networking Academy:** [CyberOps Associate (2024)](https://www.credly.com/badges/b9a0770b-00a8-4c95-8635-820d223b5c40/public_url) · [CCNA: Enterprise Networking, Security, and Automation (2023)](https://www.credly.com/badges/5b090311-5993-40a0-9400-57bf1b4446db/public_url) · [CCNA: Introduction to Networks (2022)](https://www.credly.com/badges/bbc61659-01a6-4f4d-9943-d37730fc786c/public_url)
+- **Other:** TOPCIT Level 2 · Google I/O Extended 2024

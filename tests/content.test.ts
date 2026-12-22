@@ -3,9 +3,10 @@ import assert from "node:assert/strict";
 import { projects, allMilestones } from "../app/content/projects.ts";
 import { skills, skillGroups, secretSkills, MAX_LEVEL } from "../app/content/skills.ts";
 import { achievements } from "../app/content/achievements.ts";
+import { badgeUrl, certifications } from "../app/content/certifications.ts";
 import { profile } from "../app/content/profile.ts";
 import { resumeFiles, resumeVersions } from "../app/content/resumes.ts";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { snapshots, thumbs } from "../app/content/snapshots.ts";
 import { sections } from "../app/lib/sections.ts";
 import { H, W, graphBranches, graphEdges, graphNodes, shortestPath } from "../app/lib/skillGraph.ts";
@@ -98,6 +99,18 @@ test("every resume version is published and linked from the profile", () => {
   }
   // The old single-file address stays, for links already shared.
   assert.ok(existsSync("public/Bracho_Joshua_Ryle_Resume.pdf"));
+});
+
+test("every certification has its badge image, a real date and a Credly link", () => {
+  assert.equal(new Set(certifications.map((c) => c.credlyId)).size, certifications.length);
+  for (const c of certifications) {
+    assert.ok(existsSync(`public${c.image}`), `${c.id}: ${c.image} missing`);
+    assert.match(c.issued, /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(!Number.isNaN(Date.parse(c.issued)), c.issued);
+    assert.match(badgeUrl(c), /^https:\/\/www\.credly\.com\/badges\/[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}\/public_url$/);
+    // The resumes print from the same list; this catches a forgotten --publish.
+    for (const v of resumeVersions) assert.ok(readFileSync(`public${resumeFiles(v.id).html}`, "utf8").includes(badgeUrl(c)), `${v.id} resume lacks ${c.id}: run npm run resume -- --publish`);
+  }
 });
 
 test("the portrait is published and has alt text", () => {

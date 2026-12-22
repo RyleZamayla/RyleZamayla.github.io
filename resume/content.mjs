@@ -17,6 +17,7 @@
  *    reader can skim the left edge, then at most two lines of detail.
  */
 
+import { badgeUrl, certifications as badges } from "../app/content/certifications.ts";
 import { resumeVersions } from "../app/content/resumes.ts";
 
 /** Shared header and history. Fill the empty fields; empty ones are left off the page. */
@@ -45,7 +46,7 @@ export const earlierRoles = [
     period: "Aug 2024 – Aug 2025",
     // One line per track, each told from that track's angle (all from your current resume).
     bullets: {
-      "systems-integrator": ["Integrated MySQL, SQL Server and Interbase databases and ran DNS, SSL and SMS gateway setups; refactored legacy code."],
+      "systems-integrator": ["Integrated MySQL, SQL Server and Interbase; ran DNS, SSL and SMS gateway setups; refactored legacy code."],
       "ai-implementation": ["Brought AI tooling into the development workflow, backed by unit and functional testing; managed MySQL, SQL Server and Interbase integration."],
       "fullstack-mobile": ["Refactored legacy code, ran unit and functional testing and mentored OJT trainees; managed MySQL, SQL Server and Interbase integration."],
     },
@@ -72,7 +73,14 @@ export const education = {
   period: "2020 – 2024",
 };
 
-export const certifications = ["TOPCIT Level 2", "Google I/O Extended 2024"];
+/** Credly badges come from the site's own list; the groups print one after the other. */
+export const certifications = [
+  {
+    issuer: "Cisco Networking Academy",
+    items: badges.map((b) => ({ text: `${b.title} (${b.issued.slice(0, 4)})`, href: badgeUrl(b) })),
+  },
+  { issuer: "Other", items: [{ text: "TOPCIT Level 2" }, { text: "Google I/O Extended 2024" }] },
+];
 
 /* ------------------------------------------------------------------------- */
 /* Bullets: bold lead + action, system/stack and verified outcome.            */

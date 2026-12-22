@@ -143,7 +143,9 @@ function markdown(t) {
   L.push(`- **Languages:** ${content.languages.join(", ")}`);
   for (const [group, ids] of t.skills) L.push(`- **${group}:** ${ids.map(skillName).join(" · ")}`);
   L.push("", "## Education & Certifications", "", `**${content.education.degree}** — ${content.education.school}, ${content.education.period}`, "");
-  L.push(`Certifications: ${content.certifications.join(" · ")}`, "");
+  for (const g of content.certifications)
+    L.push(`- **${g.issuer}:** ${g.items.map((c) => (c.href ? `[${c.text}](${c.href})` : c.text)).join(" · ")}`);
+  L.push("");
   return L.join("\n");
 }
 
@@ -217,7 +219,9 @@ ${t.skills.map(([g, ids]) => `<p class="skill"><b>${esc(g)}:</b> <span>${ids.map
 <section><h2>Education &amp; Certifications</h2>
 <h3 class="job"><span class="org">${esc(content.education.degree)}</span><span class="when">${esc(content.education.period)}</span></h3>
 <p class="school">${esc(content.education.school)}</p>
-<p>Certifications: ${esc(content.certifications.join(" · "))}</p>
+<p>${content.certifications
+  .map((g) => `<b>${esc(g.issuer)}:</b> ${g.items.map((c) => (c.href ? `<a href="${esc(c.href)}">${esc(c.text)}</a>` : esc(c.text))).join('<span class="dot"> · </span>')}`)
+  .join('<span class="dot"> | </span>')}</p>
 </section>
 </main>
 <script>

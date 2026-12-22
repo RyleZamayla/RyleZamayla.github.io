@@ -36,7 +36,8 @@ Each version is its own pitch, not a reshuffle:
 
 ## Editing
 
-Change `content.mjs`, never the generated `.md` files. The build stops if:
+Change `content.mjs`, never the generated `.md` files. Credly badges are the exception: they come from
+`app/content/certifications.ts`, shared with the home page. The build stops if:
 
 - a bullet points at a project or milestone that doesn't exist on the site,
 - a track lists fewer than 12 or more than 22 skills, or one twice,
