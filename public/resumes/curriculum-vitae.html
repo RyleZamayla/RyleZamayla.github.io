@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Joshua Ryle Zamayla Bracho – Curriculum Vitae</title>
+<style>/* One-page A4 resumes, and the CV over several pages. Single column, no tables, no images, no icons:
+   applicant tracking systems read it top to bottom as plain text.
+   On screen it shows as a page on a desk with a small toolbar; in print and
+   in the PDF only the page itself is shown. */
+@page { size: A4; margin: 11mm 15mm; }
+* { box-sizing: border-box; }
+:root {
+  --ink: #16202b;
+  --muted: #4b5563; /* 7.6:1 on white */
+  --faint: #6b7280; /* 4.8:1 on white */
+  --accent: #1d4e89; /* 8.0:1 on white */
+  --tint: #f1f5fa;
+  --hair: #cbd5e1;
+}
+body {
+  margin: 0;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 9.6pt;
+  line-height: 1.32;
+  color: var(--ink);
+}
+a { color: var(--accent); text-decoration: none; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+
+/* Header: left-aligned name block with an accent rule underneath. */
+.masthead { padding-bottom: 4pt; margin-bottom: 0; border-bottom: 1.6pt solid var(--accent); }
+h1 { font-size: 21pt; line-height: 1.1; margin: 0; font-weight: 800; letter-spacing: -0.3pt; }
+h1 .alias { font-weight: 400; font-size: 11pt; letter-spacing: 0; color: var(--faint); }
+.title {
+  margin: 2pt 0 3pt;
+  font-size: 9.6pt;
+  font-weight: 700;
+  letter-spacing: 0.3pt;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.contact { margin: 0; color: var(--muted); }
+.contact .sep { color: var(--hair); }
+.ci, .nw { white-space: nowrap; }
+
+/* Section headings: small spaced capitals, then a hairline to the edge. */
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 6pt;
+  margin: 6pt 0 2.5pt;
+  font-size: 9pt;
+  font-weight: 800;
+  letter-spacing: 0.4pt;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+h2::after { content: ""; flex: 1; border-top: 0.6pt solid var(--hair); }
+section > p { margin: 0; }
+
+/* Job line: company, role and dates together on the left. */
+.job {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 6pt;
+  margin: 3.5pt 0 0;
+  font-size: 9.8pt;
+}
+.org { font-weight: 700; }
+.role { font-weight: 400; font-style: italic; color: var(--muted); }
+.role::before { content: "· "; font-style: normal; color: var(--hair); }
+.when {
+  font-size: 8.4pt;
+  font-weight: 600;
+  letter-spacing: 0.3pt;
+  color: var(--faint);
+  white-space: nowrap;
+}
+.when::before { content: "| "; color: var(--hair); font-weight: 400; }
+
+/* Bullets: small accent dots. Drawn in the text flow, never positioned:
+   positioned boxes are written to the PDF after everything else, which
+   scrambles the reading order for applicant tracking systems. */
+ul { margin: 1.2pt 0 0; padding: 0 0 0 10pt; list-style: none; }
+li { margin-bottom: 1.3pt; }
+li::before {
+  content: "";
+  display: inline-block;
+  width: 3.2pt;
+  height: 3.2pt;
+  margin: 0 4.4pt 0.12em -7.6pt;
+  border-radius: 50%;
+  background: var(--accent);
+  vertical-align: middle;
+}
+
+/* Track feature section; the "list" style is one tight line per item. */
+.feature--list li { margin-bottom: 0.6pt; }
+.em { color: var(--faint); }
+
+/* Core stack: a tinted callout. */
+.stack {
+  margin: 4pt 0 0;
+  padding: 2.5pt 6pt;
+  background: var(--tint);
+  border-left: 2pt solid var(--accent);
+  border-radius: 0 3pt 3pt 0;
+}
+
+/* Skills: group label in its own column so the lists line up. */
+/* One grid for all groups: the label column is as wide as this version's longest label. */
+.skills { display: grid; grid-template-columns: max-content 1fr; column-gap: 6pt; row-gap: 1.4pt; }
+.skill { display: contents; }
+.skill b { white-space: nowrap; }
+.skill b { font-weight: 700; color: var(--ink); }
+.school { margin: 0; font-style: italic; color: var(--muted); }
+
+/* Case-study link: a quiet code after each bullet (e.g. "↗ fo-mcp"). Grey and
+   small so it never competes with the text; the key line under the summary
+   says where codes go, so it still works on paper. #6b6b6b is 5.3:1 on white. */
+a.cs {
+  margin-left: 2pt;
+  font-size: 7.4pt;
+  color: #6b6b6b;
+  white-space: nowrap;
+  letter-spacing: 0.1pt;
+}
+a.cs::before { content: "\2197\00a0"; } /* north-east arrow, decorative */
+
+.lead { color: var(--ink); }
+.stack { margin: 2pt 0 0; }
+.dot { color: #9aa3af; }
+.key { margin: 1pt 0 0; font-size: 7.6pt; color: #6b6b6b; }
+
+/* ---------- CV: the same page design, with room for several pages ---------- */
+@page cv {
+  margin: 12mm 15mm 14mm;
+  @bottom-left { content: "Joshua Ryle Zamayla Bracho · Curriculum Vitae"; font: 7.6pt "Helvetica Neue", Helvetica, Arial, sans-serif; color: #6b6b6b; }
+  @bottom-right { content: counter(page) " / " counter(pages); font: 7.6pt "Helvetica Neue", Helvetica, Arial, sans-serif; color: #6b6b6b; }
+}
+.cv { page: cv; }
+.cv h2 { margin-top: 9pt; }
+.cv .job { margin-top: 5pt; }
+.cv .project { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 6pt; margin: 4.5pt 0 0; font-size: 9.6pt; }
+.uses { margin: 0; font-size: 8.4pt; color: var(--muted); }
+/* Headings stay with what follows, and no bullet is split across pages. */
+.cv h2, .cv h3, .cv h4, .cv .uses, .cv .school { break-after: avoid; }
+.cv li, .cv .job, .cv .project, .cv .stack, .refs { break-inside: avoid; }
+.cv ul > li:first-child:not(:last-child) { break-after: avoid; }
+
+/* ---------- Screen only: the online reader ----------
+   A dark desk in the site's colours, a sticky bar with a version switcher, and
+   the page scaled up so it reads comfortably. Print and the PDFs never see any
+   of this: the bar is hidden and the sheet prints at its real size. */
+.reader-bar, .skip { display: none; }
+@media screen {
+  html { background: #07080f; }
+  body {
+    min-height: 100vh;
+    padding: 0 0 56px;
+    background:
+      radial-gradient(900px 500px at 12% -10%, rgb(155 140 255 / 0.16), transparent 60%),
+      radial-gradient(800px 500px at 95% 10%, rgb(116 228 192 / 0.10), transparent 60%),
+      #07080f;
+  }
+  .skip {
+    display: block;
+    position: absolute;
+    left: 12px;
+    top: -60px;
+    z-index: 20;
+    padding: 8px 14px;
+    border-radius: 8px;
+    background: #eef0f8;
+    color: #07080f;
+    font: 600 14px/1 system-ui, sans-serif;
+  }
+  .skip:focus { top: 12px; }
+
+  .reader-bar {
+    display: block;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    padding: 12px 16px;
+    background: rgb(7 8 15 / 0.72);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    backdrop-filter: blur(16px) saturate(150%);
+    border-bottom: 1px solid rgb(255 255 255 / 0.08);
+    font: 500 14px/1.2 "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .reader-bar__inner {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+  .brand { display: inline-flex; align-items: center; gap: 10px; color: #eef0f8; flex: none; }
+  .brand__badge {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    font: 700 12px/1 system-ui, sans-serif;
+    color: #fff;
+    background: linear-gradient(135deg, #9b8cff, #5b6cff);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3);
+  }
+  .brand__text { font-weight: 650; }
+  .brand__sub { font-weight: 400; color: #b9bdd4; }
+
+  .versions {
+    display: flex;
+    gap: 4px;
+    margin: 0 auto;
+    padding: 4px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.05);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .versions a {
+    padding: 8px 14px;
+    border-radius: 999px;
+    color: #b9bdd4;
+    white-space: nowrap;
+    transition: background 0.2s, color 0.2s;
+  }
+  .versions a:hover { color: #eef0f8; background: rgb(255 255 255 / 0.06); }
+  .versions a[aria-current="page"] { color: #04140f; background: #74e4c0; font-weight: 600; }
+
+  .reader-actions { display: flex; gap: 8px; flex: none; }
+  .rbtn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 999px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    color: #eef0f8;
+    background: rgb(255 255 255 / 0.07);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.2);
+  }
+  .rbtn:hover { background: rgb(255 255 255 / 0.12); }
+  .rbtn--exit { gap: 6px; padding: 0 14px 0 10px; flex: none; }
+  .rbtn--exit svg { flex: none; }
+  .rbtn--primary { color: #04140f; background: linear-gradient(180deg, #9ff0d6, #74e4c0); box-shadow: none; }
+  .rbtn--primary:hover { background: #74e4c0; }
+  .reader-bar a:focus-visible, .reader-bar button:focus-visible { outline: 2px solid #74e4c0; outline-offset: 2px; }
+
+  .sheet {
+    max-width: 210mm;
+    margin: 32px auto 0;
+    padding: 11mm 15mm;
+    background: #fff;
+    border-radius: 4px;
+    box-shadow: 0 30px 80px -30px rgb(0 0 0 / 0.8), 0 0 0 1px rgb(255 255 255 / 0.06);
+  }
+  .sheet:focus { outline: none; }
+  a.cs:hover { color: var(--accent); text-decoration: underline; }
+}
+/* Big screens: same page, scaled up so 9.6pt type reads like a normal web page. */
+@media screen and (min-width: 1100px) {
+  .sheet { zoom: 1.18; margin-top: 28px; }
+}
+@media screen and (min-width: 1500px) {
+  .sheet { zoom: 1.3; }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .sheet { animation: rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+}
+@media screen and (max-width: 860px) {
+  .reader-bar__inner { flex-wrap: wrap; justify-content: space-between; }
+  .versions { order: 3; flex-basis: 100%; min-width: 0; margin: 0; }
+  .brand__sub { display: none; }
+  .rbtn__label { display: none; }
+  .rbtn--exit { padding: 0 11px; }
+}
+@media screen and (max-width: 640px) {
+  .sheet { margin: 16px 10px 0; padding: 22px 18px; font-size: 10.5pt; overflow-wrap: anywhere; }
+  .ci, .when { white-space: normal; }
+  .reader-bar { padding: 10px 12px; }
+  .brand__text { display: none; }
+  .reader-bar__inner { gap: 10px; }
+  .reader-actions { margin-left: auto; }
+  .versions { position: relative; }
+  .job { flex-direction: column; gap: 0; }
+}
+@media print {
+  .reader-bar, .skip { display: none !important; }
+}
+</style></head>
+<body class="cv">
+<a class="skip" href="#resume">Skip to the CV</a>
+<div class="reader-bar">
+<div class="reader-bar__inner">
+<a class="rbtn rbtn--exit" id="exit" href="https://rlx-dev.com/resume" aria-label="Close the reader (Esc)" title="Close the reader (Esc)"><svg viewBox="0 0 16 16" aria-hidden="true" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg><span class="rbtn__label">Back</span></a>
+<a class="brand" href="https://rlx-dev.com/resume" title="All resume versions and the CV"><span class="brand__badge" aria-hidden="true">RZ</span><span class="brand__text">Resume<span class="brand__sub"> · Ryle Zamayla</span></span></a>
+<nav class="versions" aria-label="Resume versions and CV">
+<a href="systems-integrator.html">Systems Integrator</a>
+<a href="ai-implementation.html">AI Implementation</a>
+<a href="fullstack-mobile.html">Full-Stack &amp; Mobile</a>
+<a href="curriculum-vitae.html" aria-current="page">Full CV</a>
+</nav>
+<div class="reader-actions">
+<button type="button" class="rbtn" onclick="window.print()">Print</button>
+<a class="rbtn rbtn--primary" href="Bracho_Joshua_Ryle_Curriculum_Vitae.pdf" download>Download PDF</a>
+</div>
+</div>
+</div>
+<main class="sheet" id="resume" tabindex="-1">
+<header class="masthead">
+<h1>Joshua Ryle Zamayla Bracho <span class="alias">(Ryle Zamayla)</span></h1>
+<p class="title">Curriculum Vitae</p>
+<p class="contact"><span class="ci"><a href="mailto:joshuaryle4107@gmail.com">joshuaryle4107@gmail.com</a></span><span class="sep"> | </span><span class="ci">(+63) 952 398 3799</span><span class="sep"> | </span><span class="ci">Cagayan de Oro, Philippines</span><span class="sep"> | </span><span class="ci"><a href="https://rlx-dev.com">rlx-dev.com</a></span></p>
+</header>
+<section><h2>Profile</h2><p><span class="nw">Full-stack</span> and mobile developer and systems integrator. I build Laravel and Vue platforms, <span class="nw">offline-first</span> Flutter apps, and the integrations between them and Microsoft 365, Entra ID, NetSuite and Google Maps, with access control, audit trails and automated tests built in. Freelancing since December 2021, a former IT instructor, and a Cum Laude graduate in Information Technology.</p>
+<p class="stack"><b>Core stack:</b> Laravel<span class="dot"> · </span>Livewire<span class="dot"> · </span>Vue 3<span class="dot"> · </span>Flutter<span class="dot"> · </span>Python<span class="dot"> · </span>Microsoft Graph<span class="dot"> · </span>Entra ID SSO<span class="dot"> · </span>NetSuite<span class="dot"> · </span>MCP</p>
+<p class="key">↗ codes open the case study at rlx-dev.com/r/&lt;code&gt;</p></section>
+<section><h2>Professional Experience</h2>
+<h3 class="job"><span class="org">Engagis Inc.</span><span class="role">Systems Support &amp; Integration Analyst</span><span class="when">Sep 2025 – Present</span></h3>
+<p>Develop, integrate and support six business systems, from the operations platform to the app technicians use on site.</p>
+<h4 class="project"><a class="org" href="https://rlx-dev.com/projects/field-operations-platform">Field Operations &amp; Support Platform</a><span class="when">Oct 2025 – Present</span></h4>
+<p class="uses">Laravel<span class="dot"> · </span>Livewire<span class="dot"> · </span>Alpine.js</p>
+<ul><li><b class="lead">Microsoft 365.</b> Moved OneDrive / SharePoint uploads into background jobs that retry on failure. <a class="cs" href="https://rlx-dev.com/projects/field-operations-platform#fo-onedrive" aria-label="Case study: Field Operations &amp; Support Platform, Background uploads to OneDrive (rlx-dev.com/r/fo-onedrive)" title="Case study: Field Operations &amp; Support Platform, Background uploads to OneDrive">fo-onedrive</a></li><li><b class="lead">NetSuite.</b> Matched projects to their NetSuite records, so operations and finance see the same job. <a class="cs" href="https://rlx-dev.com/projects/field-operations-platform#fo-reconcile" aria-label="Case study: Field Operations &amp; Support Platform, Project reconciliation with NetSuite (rlx-dev.com/r/fo-reconcile)" title="Case study: Field Operations &amp; Support Platform, Project reconciliation with NetSuite">fo-reconcile</a></li><li><b class="lead">Google Maps.</b> Cached Distance Matrix <span class="nw">travel-time</span> lookups, which cut billed API calls. <a class="cs" href="https://rlx-dev.com/projects/field-operations-platform#fo-maps" aria-label="Case study: Field Operations &amp; Support Platform, Cheaper travel-time lookups (rlx-dev.com/r/fo-maps)" title="Case study: Field Operations &amp; Support Platform, Cheaper travel-time lookups">fo-maps</a></li><li><b class="lead">AI access, done safely.</b> MCP connector behind Entra ID, so assistants see data only as a <span class="nw">signed-in</span> user. <a class="cs" href="https://rlx-dev.com/projects/field-operations-platform#fo-mcp" aria-label="Case study: Field Operations &amp; Support Platform, MCP connector secured with Entra ID (rlx-dev.com/r/fo-mcp)" title="Case study: Field Operations &amp; Support Platform, MCP connector secured with Entra ID">fo-mcp</a></li><li><b class="lead">Digital sign-off.</b> Built <span class="nw">sign-off</span> templates, stored signatures and PDFs that are rendered only once. <a class="cs" href="https://rlx-dev.com/projects/field-operations-platform#fo-signoff" aria-label="Case study: Field Operations &amp; Support Platform, Sign-off templates and PDFs (rlx-dev.com/r/fo-signoff)" title="Case study: Field Operations &amp; Support Platform, Sign-off templates and PDFs">fo-signoff</a></li><li><b class="lead">Mobile API.</b> Added a dedicated tracking API so the technician app can report job progress. <a class="cs" href="https://rlx-dev.com/projects/field-operations-platform#fo-tracking-api" aria-label="Case study: Field Operations &amp; Support Platform, Technician tracking API (rlx-dev.com/r/fo-tracking-api)" title="Case study: Field Operations &amp; Support Platform, Technician tracking API">fo-tracking-api</a></li><li><b class="lead">KPI scoring.</b> Reworked how support KPIs are synced and scored, so service reports stay consistent. <a class="cs" href="https://rlx-dev.com/projects/field-operations-platform#fo-kpi" aria-label="Case study: Field Operations &amp; Support Platform, KPI scoring rework (rlx-dev.com/r/fo-kpi)" title="Case study: Field Operations &amp; Support Platform, KPI scoring rework">fo-kpi</a></li></ul>
+<h4 class="project"><a class="org" href="https://rlx-dev.com/projects/field-technician-app">Field Technician Mobile App</a><span class="when">Oct 2025 – Present</span></h4>
+<p class="uses">Flutter<span class="dot"> · </span>Dart<span class="dot"> · </span>Drift</p>
+<ul><li><b class="lead">Root-cause audit.</b> Found that app and server data formats had drifted apart, a silent <span class="nw">data-loss</span> risk. <a class="cs" href="https://rlx-dev.com/projects/field-technician-app#fa-audit" aria-label="Case study: Field Technician Mobile App, Found a critical sync bug (rlx-dev.com/r/fa-audit)" title="Case study: Field Technician Mobile App, Found a critical sync bug">fa-audit</a></li><li><b class="lead">Ordered sync.</b> Replaced a polling lock with a <span class="nw">first-in</span>, <span class="nw">first-out</span> queue, so changes sync in order. <a class="cs" href="https://rlx-dev.com/projects/field-technician-app#fa-queue" aria-label="Case study: Field Technician Mobile App, Queued sync instead of polling (rlx-dev.com/r/fa-queue)" title="Case study: Field Technician Mobile App, Queued sync instead of polling">fa-queue</a></li><li><b class="lead">Circuit breaker.</b> Sync pauses when the server keeps failing, sparing the server and the battery. <a class="cs" href="https://rlx-dev.com/projects/field-technician-app#fa-breaker" aria-label="Case study: Field Technician Mobile App, Circuit breaker for the server (rlx-dev.com/r/fa-breaker)" title="Case study: Field Technician Mobile App, Circuit breaker for the server">fa-breaker</a></li><li><b class="lead">Offline sign-off.</b> Templates are stored on the phone, so clients can sign with no signal. <a class="cs" href="https://rlx-dev.com/projects/field-technician-app#fa-signoff" aria-label="Case study: Field Technician Mobile App, Sign-off templates stored on the device (rlx-dev.com/r/fa-signoff)" title="Case study: Field Technician Mobile App, Sign-off templates stored on the device">fa-signoff</a></li><li><b class="lead">Push notifications.</b> Firebase Cloud Messaging alerts technicians to new jobs. <a class="cs" href="https://rlx-dev.com/projects/field-technician-app#fa-push" aria-label="Case study: Field Technician Mobile App, Push notifications (rlx-dev.com/r/fa-push)" title="Case study: Field Technician Mobile App, Push notifications">fa-push</a></li><li><b class="lead">Release guard.</b> Release builds refuse development settings, so a misconfigured app never ships. <a class="cs" href="https://rlx-dev.com/projects/field-technician-app#fa-release-guard" aria-label="Case study: Field Technician Mobile App, Release build guard (rlx-dev.com/r/fa-release-guard)" title="Case study: Field Technician Mobile App, Release build guard">fa-release-guard</a></li></ul>
+<h4 class="project"><a class="org" href="https://rlx-dev.com/projects/systems-health-monitor">Systems Health Monitor</a><span class="when">Dec 2026 – Present</span></h4>
+<p class="uses">Laravel<span class="dot"> · </span>Vue 3<span class="dot"> · </span>Pinia<span class="dot"> · </span>Vue Router</p>
+<ul><li><b class="lead">Health checks.</b> Probes five systems every minute, timing DNS, connection, TLS and first byte. <a class="cs" href="https://rlx-dev.com/projects/systems-health-monitor#hm-timing" aria-label="Case study: Systems Health Monitor, Where a slow request spends its time (rlx-dev.com/r/hm-timing)" title="Case study: Systems Health Monitor, Where a slow request spends its time">hm-timing</a></li><li><b class="lead">Signals into action.</b> Ranks uptime, queue, certificate and log signals in one <span class="nw">worst-first</span> list. <a class="cs" href="https://rlx-dev.com/projects/systems-health-monitor#hm-attention" aria-label="Case study: Systems Health Monitor, A &quot;needs attention&quot; list, worst first (rlx-dev.com/r/hm-attention)" title="Case study: Systems Health Monitor, A &quot;needs attention&quot; list, worst first">hm-attention</a></li><li><b class="lead">Tamper-evident audit.</b> <span class="nw">Hash-chained</span> audit records are checked daily; an altered, removed or inserted row raises a critical alert. <a class="cs" href="https://rlx-dev.com/projects/systems-health-monitor#hm-audit-chain" aria-label="Case study: Systems Health Monitor, Tamper-evident audit records (rlx-dev.com/r/hm-audit-chain)" title="Case study: Systems Health Monitor, Tamper-evident audit records">hm-audit-chain</a></li><li><b class="lead">One security timeline.</b> Reads every system's audit log through a <span class="nw">read-only</span> user, with a bookmark per table so retries never duplicate rows. <a class="cs" href="https://rlx-dev.com/projects/systems-health-monitor#hm-log-sync" aria-label="Case study: Systems Health Monitor, Every audit log in one timeline (rlx-dev.com/r/hm-log-sync)" title="Case study: Systems Health Monitor, Every audit log in one timeline">hm-log-sync</a></li><li><b class="lead">Issue reporting.</b> A signed widget inside each system sends the page, recent errors and screenshots. <a class="cs" href="https://rlx-dev.com/projects/systems-health-monitor#hm-widget" aria-label="Case study: Systems Health Monitor, &quot;Report an issue&quot; inside every system (rlx-dev.com/r/hm-widget)" title="Case study: Systems Health Monitor, &quot;Report an issue&quot; inside every system">hm-widget</a></li></ul>
+<h4 class="project"><a class="org" href="https://rlx-dev.com/projects/client-service-portal">Client Service Portal</a><span class="when">Aug 2026 – Present</span></h4>
+<p class="uses">Laravel<span class="dot"> · </span>Filament</p>
+<ul><li><b class="lead">Controlled accounts.</b> Built user approval and <span class="nw">two-factor</span> <span class="nw">sign-in</span> for client accounts. <a class="cs" href="https://rlx-dev.com/projects/client-service-portal#cp-mfa" aria-label="Case study: Client Service Portal, User administration with two-factor sign-in (rlx-dev.com/r/cp-mfa)" title="Case study: Client Service Portal, User administration with two-factor sign-in">cp-mfa</a></li><li><b class="lead">Self-service tickets.</b> Clients follow tickets, get notifications and download completed <span class="nw">sign-offs.</span> <a class="cs" href="https://rlx-dev.com/projects/client-service-portal#cp-tickets" aria-label="Case study: Client Service Portal, Ticket tracking (rlx-dev.com/r/cp-tickets)" title="Case study: Client Service Portal, Ticket tracking">cp-tickets</a></li><li><b class="lead">Health-checked link.</b> The API link to the operations platform reports its status, never failing silently. <a class="cs" href="https://rlx-dev.com/projects/client-service-portal#cp-connection" aria-label="Case study: Client Service Portal, Health-checked platform connection (rlx-dev.com/r/cp-connection)" title="Case study: Client Service Portal, Health-checked platform connection">cp-connection</a></li><li><b class="lead">Feedback automation.</b> Client feedback becomes work items for the operations team. <a class="cs" href="https://rlx-dev.com/projects/client-service-portal#cp-feedback" aria-label="Case study: Client Service Portal, Feedback forwarded to the operations team (rlx-dev.com/r/cp-feedback)" title="Case study: Client Service Portal, Feedback forwarded to the operations team">cp-feedback</a></li><li><b class="lead">Email.</b> Sends mail through Microsoft Graph, using the company's own Microsoft 365. <a class="cs" href="https://rlx-dev.com/projects/client-service-portal#cp-graph" aria-label="Case study: Client Service Portal, Email through Microsoft Graph (rlx-dev.com/r/cp-graph)" title="Case study: Client Service Portal, Email through Microsoft Graph">cp-graph</a></li></ul>
+<h4 class="project"><a class="org" href="https://rlx-dev.com/projects/floor-planning-board">Production Floor Planning Board</a><span class="when">Jul 2026 – Present</span></h4>
+<p class="uses">Laravel<span class="dot"> · </span>Vue</p>
+<ul><li><b class="lead">Single sign-on.</b> Entra ID <span class="nw">sign-in</span>, checked on every request; access follows company groups. <a class="cs" href="https://rlx-dev.com/projects/floor-planning-board#fb-sso" aria-label="Case study: Production Floor Planning Board, Entra ID sign-in (rlx-dev.com/r/fb-sso)" title="Case study: Production Floor Planning Board, Entra ID sign-in">fb-sso</a></li><li><b class="lead">Field-level permissions.</b> Every save is checked field by field, so teams change only what they own. <a class="cs" href="https://rlx-dev.com/projects/floor-planning-board#fb-fields" aria-label="Case study: Production Floor Planning Board, Field-level permissions (rlx-dev.com/r/fb-fields)" title="Case study: Production Floor Planning Board, Field-level permissions">fb-fields</a></li><li><b class="lead">Locks and presence.</b> Fixed a lock bug that blocked other zones; the board shows who is editing. <a class="cs" href="https://rlx-dev.com/projects/floor-planning-board#fb-locks" aria-label="Case study: Production Floor Planning Board, Lock contention fix (rlx-dev.com/r/fb-locks)" title="Case study: Production Floor Planning Board, Lock contention fix">fb-locks</a></li><li><b class="lead">Accountable support.</b> The audit log records the real user, even during impersonation. <a class="cs" href="https://rlx-dev.com/projects/floor-planning-board#fb-audit" aria-label="Case study: Production Floor Planning Board, Audit log that understands impersonation (rlx-dev.com/r/fb-audit)" title="Case study: Production Floor Planning Board, Audit log that understands impersonation">fb-audit</a></li></ul>
+<h4 class="project"><a class="org" href="https://rlx-dev.com/projects/procurement-workflow">Procurement Pricing Workflow</a><span class="when">May – Sep 2026</span></h4>
+<p class="uses">Laravel<span class="dot"> · </span>Livewire</p>
+<ul><li><b class="lead">Access control.</b> Roles and permissions are defined in one repeatable source. <a class="cs" href="https://rlx-dev.com/projects/procurement-workflow#pw-access" aria-label="Case study: Procurement Pricing Workflow, Permission-based access control (rlx-dev.com/r/pw-access)" title="Case study: Procurement Pricing Workflow, Permission-based access control">pw-access</a></li><li><b class="lead">Audit trail.</b> One trail across the whole app, so every change traces to a person. <a class="cs" href="https://rlx-dev.com/projects/procurement-workflow#pw-audit" aria-label="Case study: Procurement Pricing Workflow, General audit trail (rlx-dev.com/r/pw-audit)" title="Case study: Procurement Pricing Workflow, General audit trail">pw-audit</a></li><li><b class="lead">Safer uploads.</b> Random file names and permission checks keep files from the wrong user. <a class="cs" href="https://rlx-dev.com/projects/procurement-workflow#pw-uploads" aria-label="Case study: Procurement Pricing Workflow, Safer file uploads (rlx-dev.com/r/pw-uploads)" title="Case study: Procurement Pricing Workflow, Safer file uploads">pw-uploads</a></li><li><b class="lead">Automated tests.</b> Fast SQLite tests run in GitHub Actions without a database server. <a class="cs" href="https://rlx-dev.com/projects/procurement-workflow#pw-tests" aria-label="Case study: Procurement Pricing Workflow, Fast automated tests (rlx-dev.com/r/pw-tests)" title="Case study: Procurement Pricing Workflow, Fast automated tests">pw-tests</a></li></ul>
+<h3 class="job"><span class="org">Cerebro Diagnostic System</span><span class="role">Mid Level Developer</span><span class="when">Aug 2024 – Aug 2025</span></h3><ul><li>Managed MySQL, SQL Server and Interbase integration; set up DNS, SSL and SMS gateways.</li><li>Refactored legacy code, ran unit and functional testing, and brought AI tooling into development.</li><li>Mentored <span class="nw">on-the-job</span> trainees.</li></ul>
+<h3 class="job"><span class="org">USTP Cagayan de Oro</span><span class="role">IT Instructor</span><span class="when">Aug 2024 – Jun 2025</span></h3><ul><li>Taught Systems Integration &amp; Architecture, Web Systems and Programming 1.</li></ul>
+<h3 class="job"><span class="org">Freelance</span><span class="role">Web &amp; Mobile Developer</span><span class="when">Dec 2021 – Present</span></h3>
+<p>Web and mobile software for clients on a project basis, plus the products below.</p>
+</section>
+<section><h2>Own Products</h2>
+<h4 class="project"><a class="org" href="https://rlx-dev.com/projects/wais">WAIS</a><span class="when">Nov 2026 – Present</span></h4>
+<p class="uses">Flutter<span class="dot"> · </span>Dart<span class="dot"> · </span>Riverpod<span class="dot"> · </span>Drift (SQLite)<span class="dot"> · </span>fl_chart<span class="dot"> · </span>Kotlin and SwiftUI (widgets)</p>
+<ul><li><b class="lead">Performance.</b> Replaced repeated scans: widget updates went from 61 ms to 2 ms on 10,000 entries. <a class="cs" href="https://rlx-dev.com/projects/wais#ws-fast" aria-label="Case study: WAIS, One-pass history for 10,000 entries (rlx-dev.com/r/ws-fast)" title="Case study: WAIS, One-pass history for 10,000 entries">ws-fast</a></li><li><b class="lead">Native widgets.</b> Home screen widgets in Kotlin (Android) and SwiftUI (iOS), fed by the Flutter app. <a class="cs" href="https://rlx-dev.com/projects/wais#ws-widgets-ios" aria-label="Case study: WAIS, iPhone home screen and lock screen widgets (rlx-dev.com/r/ws-widgets-ios)" title="Case study: WAIS, iPhone home screen and lock screen widgets">ws-widgets-ios</a></li><li><b class="lead">Private by design.</b> Everything stays on the phone, behind a passcode, Face ID or fingerprint lock. <a class="cs" href="https://rlx-dev.com/projects/wais#ws-lock" aria-label="Case study: WAIS, Passcode and biometric lock (rlx-dev.com/r/ws-lock)" title="Case study: WAIS, Passcode and biometric lock">ws-lock</a></li><li><b class="lead">Guarded promise.</b> A test fails if anything but exchange rates uses the network; 58 test files. <a class="cs" href="https://rlx-dev.com/projects/wais#ws-network-guard" aria-label="Case study: WAIS, A test that guards the privacy promise (rlx-dev.com/r/ws-network-guard)" title="Case study: WAIS, A test that guards the privacy promise">ws-network-guard</a></li><li><b class="lead">Excel export.</b> Exports a workbook with insights, using a small .xlsx writer built for the app. <a class="cs" href="https://rlx-dev.com/projects/wais#ws-workbook" aria-label="Case study: WAIS, Prepared Excel workbook export (rlx-dev.com/r/ws-workbook)" title="Case study: WAIS, Prepared Excel workbook export">ws-workbook</a></li></ul>
+<h4 class="project"><a class="org" href="https://rlx-dev.com/projects/sweltrack">SwelTrack</a><span class="when">Jul 2026</span></h4>
+<p class="uses">Laravel<span class="dot"> · </span>Livewire<span class="dot"> · </span>Alpine.js<span class="dot"> · </span>Tom Select</p>
+<ul><li><b class="lead">Tenant isolation.</b> Keeps each company's data separate and blocks duplicate payroll runs. <a class="cs" href="https://rlx-dev.com/projects/sweltrack#sw-tenant" aria-label="Case study: SwelTrack, Tenant isolation and duplicate-run protection (rlx-dev.com/r/sw-tenant)" title="Case study: SwelTrack, Tenant isolation and duplicate-run protection">sw-tenant</a></li><li><b class="lead">Tested pay rules.</b> Holiday and <span class="nw">rest-day</span> premiums, with SSS, PhilHealth, <span class="nw">Pag-IBIG</span> and BIR remittances. <a class="cs" href="https://rlx-dev.com/projects/sweltrack#sw-premiums" aria-label="Case study: SwelTrack, Tested holiday and rest-day premiums (rlx-dev.com/r/sw-premiums)" title="Case study: SwelTrack, Tested holiday and rest-day premiums">sw-premiums</a></li><li><b class="lead">Audited corrections.</b> <span class="nw">Time-record</span> changes follow one priced, approved path. <a class="cs" href="https://rlx-dev.com/projects/sweltrack#sw-corrections" aria-label="Case study: SwelTrack, Priced time-record corrections (rlx-dev.com/r/sw-corrections)" title="Case study: SwelTrack, Priced time-record corrections">sw-corrections</a></li></ul>
+<h4 class="project"><a class="org" href="https://rlx-dev.com/projects/time-tracker">Gitsheet</a><span class="when">Aug 2026 – Present</span></h4>
+<p class="uses">Python<span class="dot"> · </span>Git<span class="dot"> · </span>Vanilla JavaScript<span class="dot"> · </span>CSS<span class="dot"> · </span>Bash<span class="dot"> · </span>MCP (optional server)</p>
+<ul><li><b class="lead">Commit engine.</b> Turns git history into NetSuite timesheets; monthly logging cut from 2–3 days to 3–4 hours (my estimate). <a class="cs" href="https://rlx-dev.com/projects/time-tracker#tt-engine" aria-label="Case study: Gitsheet, Commit engine and sync state (rlx-dev.com/r/tt-engine)" title="Case study: Gitsheet, Commit engine and sync state">tt-engine</a></li><li><b class="lead">Read-only MCP server.</b> Four tools let Claude read pending or logged work and draft the monthly report, without changing anything. <a class="cs" href="https://rlx-dev.com/projects/time-tracker#tt-mcp" aria-label="Case study: Gitsheet, Read-only MCP server and a monthly report command (rlx-dev.com/r/tt-mcp)" title="Case study: Gitsheet, Read-only MCP server and a monthly report command">tt-mcp</a></li><li><b class="lead">Hardening.</b> Blocks requests from other websites, with no <span class="nw">third-party</span> packages to patch. <a class="cs" href="https://rlx-dev.com/projects/time-tracker#tt-hardening" aria-label="Case study: Gitsheet, Request checks and a branch-safe clean-up (rlx-dev.com/r/tt-hardening)" title="Case study: Gitsheet, Request checks and a branch-safe clean-up">tt-hardening</a></li></ul>
+<h4 class="project"><a class="org" href="https://rlx-dev.com/projects/isbogi">ISBOGI</a><span class="when">Nov 2026</span></h4>
+<p class="uses">Node.js<span class="dot"> · </span>Vanilla JavaScript<span class="dot"> · </span>Leaflet</p>
+<ul><li><b class="lead">Simulated fleet.</b> Node.js server with no installed packages simulates vans and seats on four routes. <a class="cs" href="https://rlx-dev.com/projects/isbogi#is-sim" aria-label="Case study: ISBOGI, Simulated fleet and API (rlx-dev.com/r/is-sim)" title="Case study: ISBOGI, Simulated fleet and API">is-sim</a></li><li><b class="lead">Live map.</b> Leaflet and OpenStreetMap, with an offline sketch and <span class="nw">stale-data</span> warnings. <a class="cs" href="https://rlx-dev.com/projects/isbogi#is-map" aria-label="Case study: ISBOGI, Live map with an offline fallback (rlx-dev.com/r/is-map)" title="Case study: ISBOGI, Live map with an offline fallback">is-map</a></li><li><b class="lead">User-study controls.</b> <span class="nw">PIN-protected</span> panel runs six repeatable test scenarios. <a class="cs" href="https://rlx-dev.com/projects/isbogi#is-admin" aria-label="Case study: ISBOGI, Facilitator panel with test scenarios (rlx-dev.com/r/is-admin)" title="Case study: ISBOGI, Facilitator panel with test scenarios">is-admin</a></li></ul>
+<h4 class="project"><a class="org" href="https://rlx-dev.com/projects/taskforge">TaskForge</a><span class="when">Apr 2026</span></h4>
+<p class="uses">Python</p>
+<ul><li><b class="lead">Profile engine.</b> Turns JSON profiles into Windows scheduled tasks, with no duplicates on <span class="nw">re-run.</span> <a class="cs" href="https://rlx-dev.com/projects/taskforge#tf-core" aria-label="Case study: TaskForge, Modular profile engine (rlx-dev.com/r/tf-core)" title="Case study: TaskForge, Modular profile engine">tf-core</a></li><li><b class="lead">Unit tests.</b> Behaviour is pinned down by tests before it touches a real machine. <a class="cs" href="https://rlx-dev.com/projects/taskforge#tf-tests" aria-label="Case study: TaskForge, Unit test suite from day one (rlx-dev.com/r/tf-tests)" title="Case study: TaskForge, Unit test suite from day one">tf-tests</a></li></ul>
+</section>
+<section><h2>Technical Skills</h2>
+<div class="skills">
+<p class="skill"><b>Languages:</b> <span>PHP<span class="dot"> · </span>Dart<span class="dot"> · </span>Python<span class="dot"> · </span>JavaScript<span class="dot"> · </span>TypeScript<span class="dot"> · </span>Kotlin<span class="dot"> · </span>SwiftUI<span class="dot"> · </span>SQL<span class="dot"> · </span>Bash<span class="dot"> · </span>PowerShell<span class="dot"> · </span>Java</span></p>
+<p class="skill"><b>Backend:</b> <span>Laravel<span class="dot"> · </span>Livewire<span class="dot"> · </span>Filament<span class="dot"> · </span>Payroll &amp; business rules<span class="dot"> · </span>Node.js<span class="dot"> · </span><span class="nw">Real-time</span> collaboration<span class="dot"> · </span>Queues &amp; circuit breakers<span class="dot"> · </span>Monitoring &amp; health checks</span></p>
+<p class="skill"><b>Mobile:</b> <span>Flutter<span class="dot"> · </span><span class="nw">Offline-first</span> sync<span class="dot"> · </span>SQLite / <span class="nw">local-first</span> data<span class="dot"> · </span>Push notifications</span></p>
+<p class="skill"><b>Integrations:</b> <span>Microsoft 365 &amp; Graph<span class="dot"> · </span>Google Maps &amp; OpenStreetMap<span class="dot"> · </span>NetSuite<span class="dot"> · </span>MCP connectors<span class="dot"> · </span>REST / <span class="nw">system-to-system</span> APIs<span class="dot"> · </span>PDF &amp; digital <span class="nw">sign-off</span></span></p>
+<p class="skill"><b>Security:</b> <span>Biometric &amp; passcode lock<span class="dot"> · </span>Entra ID single <span class="nw">sign-on</span><span class="dot"> · </span>Access control &amp; audit trails<span class="dot"> · </span>Security hardening</span></p>
+<p class="skill"><b>Front end:</b> <span>Vue 3<span class="dot"> · </span><span class="nw">Dependency-free</span> JavaScript UI<span class="dot"> · </span>Charts &amp; Excel export<span class="dot"> · </span>Localisation (English, Bisaya)<span class="dot"> · </span>Dark / light theming</span></p>
+<p class="skill"><b>Tooling:</b> <span>Python<span class="dot"> · </span>Windows automation<span class="dot"> · </span>Simulation &amp; test tooling<span class="dot"> · </span>Git internals<span class="dot"> · </span>Automated testing<span class="dot"> · </span>Concurrency &amp; locking<span class="dot"> · </span>Shell scripting</span></p>
+<p class="skill"><b>Databases:</b> <span>MySQL<span class="dot"> · </span>SQL Server<span class="dot"> · </span>SQLite<span class="dot"> · </span>Interbase<span class="dot"> · </span>Firebase</span></p>
+<p class="skill"><b>Also used:</b> <span>Tailwind CSS<span class="dot"> · </span>Bootstrap<span class="dot"> · </span>Premiere Pro<span class="dot"> · </span>Canva</span></p>
+</div>
+</section>
+<section><h2>Education</h2>
+<h3 class="job"><span class="org">BS Information Technology, Information Systems (Cum Laude)</span><span class="when">2020 – 2024</span></h3>
+<p class="school">University of Science and Technology of Southern Philippines</p>
+<ul><li>ISDA Scholar; Dean's Lister in the first semester of 2020–2021, 2021–2022 and 2023–2024</li></ul>
+<h3 class="job"><span class="org">Senior High School, Humanities and Social Sciences</span><span class="when">2018 – 2020</span></h3><p class="school">Immannuel Mission International School</p><ul><li>Valedictorian; Academic Excellence Award; Student Leader Award</li></ul>
+<h3 class="job"><span class="org">Technical-Vocational, Computer Programming</span><span class="when">2014 – 2018</span></h3><p class="school">Bukidnon National School of Home Industries</p>
+</section>
+<section><h2>Certifications</h2>
+<ul><li><a href="https://www.credly.com/badges/b9a0770b-00a8-4c95-8635-820d223b5c40/public_url">CyberOps Associate</a> <span class="em">— Cisco Networking Academy, Feb 2024</span></li><li><a href="https://www.credly.com/badges/5b090311-5993-40a0-9400-57bf1b4446db/public_url">CCNA: Enterprise Networking, Security, and Automation</a> <span class="em">— Cisco Networking Academy, Aug 2023</span></li><li><a href="https://www.credly.com/badges/bbc61659-01a6-4f4d-9943-d37730fc786c/public_url">CCNA: Introduction to Networks</a> <span class="em">— Cisco Networking Academy, Jul 2022</span></li><li>TOPCIT Level 2</li><li>Google I/O Extended 2024</li></ul>
+</section>
+<section><h2>Academic Projects</h2>
+<h3 class="job"><span class="org">FacilityEase, reservations and room analytics</span><span class="role">Lead Developer, Database &amp; UI/UX Designer</span><span class="when">Jan 2024</span></h3><ul><li>Led the team behind the university's first online reservation platform, with QR scanning and room utilisation reports.</li></ul>
+<h3 class="job"><span class="org">Cagayan Education Supplies POS</span><span class="role">Web Developer</span><span class="when">Jun 2023</span></h3><ul><li>Built a <span class="nw">web-based</span> <span class="nw">point-of-sale</span> system in <span class="nw">object-oriented</span> PHP with three teammates, for paperless transactions.</li></ul>
+<h3 class="job"><span class="org">Queueing system for the USTP IT faculty</span><span class="role">Front-End Mobile Developer</span><span class="when">Jun 2023</span></h3><ul><li>Set up the mobile app and built its interface on <span class="nw">real-time</span> data shared by web, mobile and IoT devices.</li></ul>
+<h3 class="job"><span class="org">USTP SITE TechTalks</span><span class="role">Project Head, Script Writer &amp; Proofreader</span><span class="when">Dec 2022</span></h3><ul><li>Led a Society of Information Technology Enthusiasts team reporting technology news to the student body.</li></ul>
+</section>
+<section><h2>Pre-Professional Experience</h2>
+<ul><li><b class="lead">Web development.</b> Worked with <span class="nw">front-end</span> teams on microservice and monolith systems; handled site design, content, branding and logos.</li><li><b class="lead">Mobile development.</b> Project head and lead programmer of a <span class="nw">Twitter-style</span> app in Flutter and Firebase.</li><li><b class="lead">Video and layout.</b> Freelance editing and layout design in Premiere Pro and Canva.</li><li><b class="lead">Tutoring.</b> Personalised lessons for junior and senior high school students.</li></ul>
+</section>
+<section class="refs"><h2>References</h2>
+<h3 class="job"><span class="org">Angelica N. Salera</span><span class="role">Mid-Level Developer, Wela Online Corp.</span></h3>
+<p><a href="mailto:angelica@wela.online">angelica@wela.online</a></p>
+<h3 class="job"><span class="org">Niño Niel B. Iroq</span><span class="role">Senior Lead Developer, Syntactics Inc.</span></h3>
+<p><a href="mailto:niel@syntacticsinc.com">niel@syntacticsinc.com</a></p>
+<h3 class="job"><span class="org">Czar Jazer P. Macarambon</span><span class="role">Administrative Officer III, City Scholarship Office</span></h3>
+<p><a href="mailto:czarjazermacarambon@gmail.com">czarjazermacarambon@gmail.com</a></p>
+</section>
+</main>
+<script>
+// Centre the current version in the tab strip without scrolling the page itself.
+(() => {
+  const strip = document.querySelector(".versions");
+  const tab = strip?.querySelector("[aria-current]");
+  if (tab) strip.scrollLeft = tab.offsetLeft - (strip.clientWidth - tab.offsetWidth) / 2;
+})();
+// Leaving the reader. Switching versions replaces the current page instead of
+// adding to history, so Back always leaves in one step. Where the visitor came
+// from is remembered for the tab: if it was a page on this site, Back returns
+// there (keeping its scroll position); otherwise it goes to the resume page.
+(() => {
+  const KEY = "resume-reader-from-site";
+  const exit = document.getElementById("exit");
+  // Served from a site (live or local preview): stay on that site.
+  if (location.protocol.startsWith("http")) exit.href = new URL("/resume", location.origin).href;
+  // Plain string checks: this script sits inside a template literal, which eats regex backslashes.
+  const isReader = (u) => {
+    const path = new URL(u).pathname;
+    return path.includes("/resumes/") && path.endsWith(".html");
+  };
+  let from = null;
+  try { from = document.referrer ? new URL(document.referrer) : null; } catch {}
+  if (!from || !isReader(from.href)) {
+    // Entered the reader just now: note whether it was from this site.
+    sessionStorage.setItem(KEY, from && from.origin === location.origin ? "1" : "0");
+  }
+  const cameFromSite = sessionStorage.getItem(KEY) === "1";
+
+  for (const tab of document.querySelectorAll(".versions a")) {
+    tab.addEventListener("click", (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return; // new tab/window: leave alone
+      e.preventDefault();
+      location.replace(tab.href);
+    });
+  }
+
+  const close = (e) => {
+    e?.preventDefault();
+    if (cameFromSite) history.back();
+    else location.href = exit.href;
+  };
+  exit.addEventListener("click", close);
+  addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !e.defaultPrevented) close(e);
+  });
+})();
+</script>
+</body></html>

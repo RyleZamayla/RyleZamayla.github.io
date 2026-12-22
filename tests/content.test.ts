@@ -5,7 +5,9 @@ import { skills, skillGroups, secretSkills, MAX_LEVEL } from "../app/content/ski
 import { achievements } from "../app/content/achievements.ts";
 import { badgeUrl, certifications } from "../app/content/certifications.ts";
 import { profile } from "../app/content/profile.ts";
-import { resumeFiles, resumeVersions } from "../app/content/resumes.ts";
+import { cv, resumeDocuments, resumeFiles } from "../app/content/resumes.ts";
+// @ts-ignore: plain JavaScript shared with the resume builder
+import { references } from "../resume/cv-content.mjs";
 import { existsSync, readFileSync } from "node:fs";
 import { snapshots, thumbs } from "../app/content/snapshots.ts";
 import { sections } from "../app/lib/sections.ts";
@@ -89,16 +91,25 @@ test("every project has a product tile whose devices exist", () => {
   for (const key of Object.keys(thumbs)) assert.ok(projects.some((p) => p.slug === key), `tile for unknown project ${key}`);
 });
 
-test("every resume version is published and linked from the profile", () => {
+test("every resume version and the CV is published and linked from the profile", () => {
   assert.equal(profile.resume.href, "/resume");
-  assert.equal(new Set(resumeVersions.map((v) => v.id)).size, resumeVersions.length);
-  for (const v of resumeVersions) {
+  assert.equal(new Set(resumeDocuments.map((v) => v.id)).size, resumeDocuments.length);
+  for (const v of resumeDocuments) {
     const files = resumeFiles(v.id);
     assert.ok(existsSync(`public${files.pdf}`), `${v.id} PDF missing: run npm run resume -- --publish`);
     assert.ok(existsSync(`public${files.html}`), `${v.id} web version missing: run npm run resume -- --publish`);
   }
   // The old single-file address stays, for links already shared.
   assert.ok(existsSync("public/Bracho_Joshua_Ryle_Resume.pdf"));
+});
+
+test("the published CV covers every project and keeps private details out", () => {
+  const html = readFileSync(`public${resumeFiles(cv.id).html}`, "utf8");
+  for (const p of projects) assert.ok(html.includes(`/projects/${p.slug}"`), `CV lacks ${p.slug}: add it to resume/cv-content.mjs`);
+  // Only my own address and the listed referees' may appear.
+  const emails = new Set(html.match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g));
+  assert.deepEqual([...emails].sort(), [profile.emailParts.join("@"), ...references.map((r: { email: string }) => r.email)].sort());
+  assert.doesNotMatch(html, /Block \d+ Lot \d+/i, "home address in the CV");
 });
 
 test("every certification has its badge image, a real date and a Credly link", () => {
@@ -109,7 +120,7 @@ test("every certification has its badge image, a real date and a Credly link", (
     assert.ok(!Number.isNaN(Date.parse(c.issued)), c.issued);
     assert.match(badgeUrl(c), /^https:\/\/www\.credly\.com\/badges\/[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}\/public_url$/);
     // The resumes print from the same list; this catches a forgotten --publish.
-    for (const v of resumeVersions) assert.ok(readFileSync(`public${resumeFiles(v.id).html}`, "utf8").includes(badgeUrl(c)), `${v.id} resume lacks ${c.id}: run npm run resume -- --publish`);
+    for (const v of resumeDocuments) assert.ok(readFileSync(`public${resumeFiles(v.id).html}`, "utf8").includes(badgeUrl(c)), `${v.id} resume lacks ${c.id}: run npm run resume -- --publish`);
   }
 });
 

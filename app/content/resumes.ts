@@ -33,9 +33,23 @@ export const resumeVersions: ResumeVersion[] = [
   },
 ];
 
+/**
+ * The curriculum vitae: the full record, several pages long. Its wording lives
+ * in resume/cv-content.mjs; it is built and published with the resumes.
+ */
+export const cv: ResumeVersion = {
+  id: "curriculum-vitae",
+  short: "Full CV",
+  title: "Curriculum Vitae",
+  forWho: "The full record: every project with its stack, all skills, teaching, academic projects, education and honours.",
+};
+
+/** Everything offered on /resume and in the reader's switcher. */
+export const resumeDocuments: ResumeVersion[] = [...resumeVersions, cv];
+
 /** Where the published files live under public/. */
 export const resumeFiles = (id: string) => ({
-  pdf: `/resumes/Bracho_Joshua_Ryle_Resume_${id}.pdf`,
+  pdf: id === cv.id ? "/resumes/Bracho_Joshua_Ryle_Curriculum_Vitae.pdf" : `/resumes/Bracho_Joshua_Ryle_Resume_${id}.pdf`,
   html: `/resumes/${id}.html`,
 });
 

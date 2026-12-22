@@ -8,10 +8,13 @@ Three one-page resumes, one per target role, built from the same verified data a
 | AI Implementation Specialist | `resume-ai-implementation.md` | `dist/Bracho_Joshua_Ryle_Resume_ai-implementation.pdf` |
 | Full-Stack & Mobile Software Engineer | `resume-fullstack-mobile.md` | `dist/Bracho_Joshua_Ryle_Resume_fullstack-mobile.pdf` |
 
+The full curriculum vitae is built alongside them: `curriculum-vitae.md` and
+`dist/Bracho_Joshua_Ryle_Curriculum_Vitae.pdf`. It has no one-page limit.
+
 ## Build
 
 ```sh
-npm run resume              # Markdown, print HTML and one-page PDFs
+npm run resume              # Markdown, print HTML and PDFs
 npm run resume -- --no-pdf  # skip the PDFs
 npm run resume -- --publish # also copy PDFs and web versions into public/resumes/
 ```
@@ -34,6 +37,14 @@ Each version is its own pitch, not a reshuffle:
 - **Angle-specific bullets:** the same project told for that role, and an earlier-role
   line written for each track.
 
+## The CV
+
+`cv-content.mjs` holds only the CV's own wording: project bullets, academic projects, pre-professional
+experience, education and honours. Jobs, contacts, the degree and badges come from `content.mjs`;
+project names, dates and stacks, and the whole skills list, come from the site. The build stops if
+a site project is missing from it. The home address stays out, because the file and the published CV
+are public. List only referees who agreed to have their details online.
+
 ## Editing
 
 Change `content.mjs`, never the generated `.md` files. Credly badges are the exception: they come from
@@ -45,7 +56,7 @@ Change `content.mjs`, never the generated `.md` files. Credly badges are the exc
 - a bullet states a build duration ("in 12 days"),
 - an internal system name appears,
 - a skill has no resume label in `skillLabels`, or a bullet has no `lead`,
-- a PDF runs past one page.
+- a resume PDF runs past one page.
 
 Each bullet starts with a bold lead-in and ends with a quiet grey code such as `↗ fo-mcp`; a key
 line under the summary says codes open at `rlx-dev.com/r/<code>`. Clicked, a code goes straight to

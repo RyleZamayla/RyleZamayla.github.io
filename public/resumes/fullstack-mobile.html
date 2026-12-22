@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Joshua Ryle Zamayla Bracho – Full-Stack &amp; Mobile Software Engineer – Resume</title>
-<style>/* One-page A4 resume. Single column, no tables, no images, no icons:
+<style>/* One-page A4 resumes, and the CV over several pages. Single column, no tables, no images, no icons:
    applicant tracking systems read it top to bottom as plain text.
    On screen it shows as a page on a desk with a small toolbar; in print and
    in the PDF only the page itself is shown. */
@@ -132,6 +132,22 @@ a.cs::before { content: "\2197\00a0"; } /* north-east arrow, decorative */
 .stack { margin: 2pt 0 0; }
 .dot { color: #9aa3af; }
 .key { margin: 1pt 0 0; font-size: 7.6pt; color: #6b6b6b; }
+
+/* ---------- CV: the same page design, with room for several pages ---------- */
+@page cv {
+  margin: 12mm 15mm 14mm;
+  @bottom-left { content: "Joshua Ryle Zamayla Bracho · Curriculum Vitae"; font: 7.6pt "Helvetica Neue", Helvetica, Arial, sans-serif; color: #6b6b6b; }
+  @bottom-right { content: counter(page) " / " counter(pages); font: 7.6pt "Helvetica Neue", Helvetica, Arial, sans-serif; color: #6b6b6b; }
+}
+.cv { page: cv; }
+.cv h2 { margin-top: 9pt; }
+.cv .job { margin-top: 5pt; }
+.cv .project { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 6pt; margin: 4.5pt 0 0; font-size: 9.6pt; }
+.uses { margin: 0; font-size: 8.4pt; color: var(--muted); }
+/* Headings stay with what follows, and no bullet is split across pages. */
+.cv h2, .cv h3, .cv h4, .cv .uses, .cv .school { break-after: avoid; }
+.cv li, .cv .job, .cv .project, .cv .stack, .refs { break-inside: avoid; }
+.cv ul > li:first-child:not(:last-child) { break-after: avoid; }
 
 /* ---------- Screen only: the online reader ----------
    A dark desk in the site's colours, a sticky bar with a version switcher, and
@@ -287,11 +303,12 @@ a.cs::before { content: "\2197\00a0"; } /* north-east arrow, decorative */
 <div class="reader-bar">
 <div class="reader-bar__inner">
 <a class="rbtn rbtn--exit" id="exit" href="https://rlx-dev.com/resume" aria-label="Close the reader (Esc)" title="Close the reader (Esc)"><svg viewBox="0 0 16 16" aria-hidden="true" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3 5 8l5 5"/></svg><span class="rbtn__label">Back</span></a>
-<a class="brand" href="https://rlx-dev.com/resume" title="All resume versions"><span class="brand__badge" aria-hidden="true">RZ</span><span class="brand__text">Resume<span class="brand__sub"> · Ryle Zamayla</span></span></a>
-<nav class="versions" aria-label="Resume versions">
+<a class="brand" href="https://rlx-dev.com/resume" title="All resume versions and the CV"><span class="brand__badge" aria-hidden="true">RZ</span><span class="brand__text">Resume<span class="brand__sub"> · Ryle Zamayla</span></span></a>
+<nav class="versions" aria-label="Resume versions and CV">
 <a href="systems-integrator.html">Systems Integrator</a>
 <a href="ai-implementation.html">AI Implementation</a>
 <a href="fullstack-mobile.html" aria-current="page">Full-Stack &amp; Mobile</a>
+<a href="curriculum-vitae.html">Full CV</a>
 </nav>
 <div class="reader-actions">
 <button type="button" class="rbtn" onclick="window.print()">Print</button>
