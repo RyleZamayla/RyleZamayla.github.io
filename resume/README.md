@@ -45,6 +45,13 @@ project names, dates and stacks, and the whole skills list, come from the site. 
 a site project is missing from it. The home address stays out, because the file and the published CV
 are public. List only referees who agreed to have their details online.
 
+## The portrait and palette
+
+`portrait.jpg` is a head-and-shoulders crop of the site's `public/profile.webp`, printed at the top
+of every resume and the CV. The accent, ink and tint at the top of `print.css` are taken from it
+(burgundy backdrop, charcoal jacket). If the site's portrait changes, crop the new one to 4:5, save
+it over `portrait.jpg`, and revisit those colours.
+
 ## Editing
 
 Change `content.mjs`, never the generated `.md` files. Credly badges are the exception: they come from

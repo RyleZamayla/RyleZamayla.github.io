@@ -227,6 +227,8 @@ function cvMarkdown() {
 /* ---------- HTML (single column, real text, standard headings: ATS-safe) ---------- */
 
 const css = readFileSync(join(here, "print.css"), "utf8");
+// Head-and-shoulders crop of the site's portrait, inlined so each document stays one self-contained file.
+const portrait = `data:image/jpeg;base64,${readFileSync(join(here, "portrait.jpg")).toString("base64")}`;
 
 // Pieces both kinds of document use.
 const link = (b) => {
@@ -246,9 +248,12 @@ const masthead = (title) => {
     .map((c) => `<span class="ci">${c.href ? `<a href="${esc(c.href)}">${esc(c.text)}</a>` : esc(c.text)}</span>`)
     .join('<span class="sep"> | </span>');
   return `<header class="masthead">
+<div class="masthead__text">
 <h1>${esc(content.person.name)} <span class="alias">(${esc(content.person.alias)})</span></h1>
 <p class="title">${esc(title)}</p>
 <p class="contact">${contactLine}</p>
+</div>
+<img class="portrait" src="${portrait}" alt="${esc(profile.avatar.alt)}" width="376" height="470">
 </header>`;
 };
 
