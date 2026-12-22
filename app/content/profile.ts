@@ -17,7 +17,7 @@ export const profile = {
   /** When Ryle started freelancing (December 2021), as shown on the site. */
   freelanceSince: "2021",
   /** The resume page: three one-page resumes and the full CV (see app/content/resumes.ts). */
-  resume: { href: "/resume", label: "Resume" },
+  resume: { href: "/resume", label: "Resume & CV" },
   avatar: {
     src: "/profile.webp",
     width: 640,

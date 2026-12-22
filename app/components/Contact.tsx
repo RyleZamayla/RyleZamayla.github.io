@@ -47,7 +47,7 @@ export function Contact() {
             {status.kind === "copied" ? "Email copied" : "Copy my email"}
           </button>
           <Link className="btn btn--quiet" viewTransition to={profile.resume.href}>
-            Resumes and CV
+            {profile.resume.label}
           </Link>
           <Link className="btn btn--quiet" viewTransition to="/projects">
             All projects

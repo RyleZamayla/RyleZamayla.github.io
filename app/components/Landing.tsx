@@ -96,7 +96,7 @@ export function Hero() {
                 <path d="M4 2h5l3 3v9H4z" />
                 <path d="M9 2v3h3M6 8.5h4M6 11h4" />
               </svg>
-              Resume
+              {profile.resume.label}
             </Link>
           </p>
         </div>
@@ -181,7 +181,7 @@ export function About() {
               GitHub
             </a>
             <Link viewTransition to={profile.resume.href}>
-              Resume
+              {profile.resume.label}
             </Link>
           </p>
         </article>

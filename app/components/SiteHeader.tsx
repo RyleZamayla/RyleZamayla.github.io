@@ -53,7 +53,7 @@ export function SiteHeader() {
         </nav>
         <div className="site-header__end">
           <Link className="btn btn--sm" viewTransition to={profile.resume.href}>
-            Resume
+            {profile.resume.label}
           </Link>
         </div>
       </div>
