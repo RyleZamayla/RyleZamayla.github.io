@@ -61,7 +61,7 @@ export const earlierRoles = [
 
 export const freelance = {
   name: "Freelance",
-  role: "Web & Mobile Developer",
+  role: "Web & Mobile Engineer",
   period: "Dec 2021 – Present",
   // From the site's "Freelance developer since 2021" achievement.
   intro: "Web and mobile software for clients on a project basis, plus my own products:",

@@ -97,7 +97,7 @@ Develop, integrate and support six business systems, from the operations platfor
 
 - Taught Systems Integration & Architecture, Web Systems and Programming 1.
 
-### Freelance — Web & Mobile Developer
+### Freelance — Web & Mobile Engineer
 
 *Dec 2021 – Present*
 

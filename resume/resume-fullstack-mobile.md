@@ -45,7 +45,7 @@ Full-stack and mobile engineer who owns features from database to phone: Laravel
 
 - Taught Systems Integration & Architecture, Web Systems and Programming 1.
 
-### Freelance — Web & Mobile Developer
+### Freelance — Web & Mobile Engineer
 
 *Dec 2021 – Present*
 

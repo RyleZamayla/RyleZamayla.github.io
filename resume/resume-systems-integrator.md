@@ -48,7 +48,7 @@ Systems integrator who makes business systems talk to each other reliably: Micro
 
 - Taught Systems Integration & Architecture, Web Systems and Programming 1.
 
-### Freelance — Web & Mobile Developer
+### Freelance — Web & Mobile Engineer
 
 *Dec 2021 – Present*
 

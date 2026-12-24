@@ -44,7 +44,7 @@ Developer who connects AI assistants to real business data without opening secur
 
 - Taught Systems Integration & Architecture, Web Systems and Programming 1.
 
-### Freelance — Web & Mobile Developer
+### Freelance — Web & Mobile Engineer
 
 *Dec 2021 – Present*
 
