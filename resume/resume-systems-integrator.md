@@ -38,7 +38,7 @@ Systems integrator who makes business systems talk to each other reliably: Micro
 
 ### Cerebro Diagnostic System — Mid Level Developer
 
-*Aug 2024 – Aug 2025*
+*Aug 2023 – Aug 2025*
 
 - Integrated MySQL, SQL Server and Interbase; ran DNS, SSL and SMS gateway setups; refactored legacy code.
 

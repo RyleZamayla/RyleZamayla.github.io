@@ -85,7 +85,7 @@ Develop, integrate and support six business systems, from the operations platfor
 
 ### Cerebro Diagnostic System — Mid Level Developer
 
-*Aug 2024 – Aug 2025*
+*Aug 2023 – Aug 2025*
 
 - Managed MySQL, SQL Server and Interbase integration; set up DNS, SSL and SMS gateways.
 - Refactored legacy code, ran unit and functional testing, and brought AI tooling into development.

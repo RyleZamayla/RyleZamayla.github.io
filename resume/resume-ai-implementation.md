@@ -34,7 +34,7 @@ Developer who connects AI assistants to real business data without opening secur
 
 ### Cerebro Diagnostic System — Mid Level Developer
 
-*Aug 2024 – Aug 2025*
+*Aug 2023 – Aug 2025*
 
 - Brought AI tooling into the development workflow, backed by unit and functional testing; managed MySQL, SQL Server and Interbase integration.
 

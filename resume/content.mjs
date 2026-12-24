@@ -43,7 +43,7 @@ export const earlierRoles = [
   {
     name: "Cerebro Diagnostic System",
     role: "Mid Level Developer",
-    period: "Aug 2024 – Aug 2025",
+    period: "Aug 2023 – Aug 2025",
     // One line per track, each told from that track's angle (all from your current resume).
     bullets: {
       "systems-integrator": ["Integrated MySQL, SQL Server and Interbase; ran DNS, SSL and SMS gateway setups; refactored legacy code."],

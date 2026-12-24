@@ -35,7 +35,7 @@ Full-stack and mobile engineer who owns features from database to phone: Laravel
 
 ### Cerebro Diagnostic System — Mid Level Developer
 
-*Aug 2024 – Aug 2025*
+*Aug 2023 – Aug 2025*
 
 - Refactored legacy code, ran unit and functional testing and mentored OJT trainees; managed MySQL, SQL Server and Interbase integration.
 
